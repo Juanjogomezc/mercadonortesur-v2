@@ -898,7 +898,10 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
     document.querySelectorAll(".cat-nav a[data-cat]").forEach(a=>{if(labels[a.dataset.cat])a.textContent=labels[a.dataset.cat];});
     document.querySelectorAll(".drawer-cats a[data-cat]").forEach(a=>{const key=a.dataset.cat;if(labels[key]){const count=a.querySelector("span");a.textContent=labels[key]+" ";if(count)a.appendChild(count);}});
     document.querySelectorAll("#catStrip .cat-chip[data-cat]").forEach(chip=>{const name=chip.querySelector(".name");if(name&&labels[chip.dataset.cat])name.textContent=labels[chip.dataset.cat];});
-    const rawMessages=Array.isArray(config.announcementMessages)?config.announcementMessages:[];\n    const messages=rawMessages.map(value=>String(value??"").trim()).filter(message=>message&&message.toLowerCase()!=="svg"&&!/<\\/?svg\\b/i.test(message));\n    const announcements=messages.length?messages:["Somos quienes conectamos · Desde el Norte al Sur"];\n    const bar=document.getElementById("announcementBar");
+    const rawMessages=Array.isArray(config.announcementMessages)?config.announcementMessages:[];
+    const messages=rawMessages.map(value=>String(value??"").trim()).filter(message=>message&&message.toLowerCase()!=="svg"&&!/<\/?svg\b/i.test(message));
+    const announcements=messages.length?messages:["Somos quienes conectamos · Desde el Norte al Sur"];
+    const bar=document.getElementById("announcementBar");
     if(bar&&announcements.length){
       let n=0;
       const showAnnouncementMessage=message=>{
@@ -908,14 +911,14 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
         Array.from(message).forEach((character,index)=>{
           const letter=document.createElement("span");
           letter.className="announce-letter";
-          letter.textContent=character===" "?"\\u00A0":character;
+          letter.textContent=character===" "?"\u00A0":character;
           letter.style.animationDelay=(Math.min(index,42)*0.028)+"s";
           text.appendChild(letter);
         });
         bar.replaceChildren(text);
       };
-      showAnnouncementMessage(messages[0]);
-      if(messages.length>1)setInterval(()=>{n=(n+1)%messages.length;showAnnouncementMessage(messages[n]);},6500);
+      showAnnouncementMessage(announcements[0]);
+      if(announcements.length>1)setInterval(()=>{n=(n+1)%announcements.length;showAnnouncementMessage(announcements[n]);},6500);
     }
     const groups=config.footerGroups||[],footer=document.getElementById("siteFooterGrid");
     if(footer&&groups.length){
