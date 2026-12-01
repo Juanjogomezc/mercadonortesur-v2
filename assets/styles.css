@@ -17,9 +17,9 @@
   --forest: #223B2C;
   --forest-soft: #DCE6DD;
   --amber: #9A6B12;
-  --amber-soft: #FBEED2;
+  --amber-soft: #FBE9DE;
   --red: #B3261E;
-  --red-soft: #FBE2E0;
+  --red-soft: #FBE9DE;
   --line: #E7E2D8;
   --card-bg: #FFFFFF;
   --radius: 10px;
@@ -225,8 +225,8 @@ table.data-table{width:100%; border-collapse:collapse; font-size:13.5px;}
 .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
 
 /* ---------- FOOTER ---------- */
-footer.site{background:#12313A; color:#FFFFFF; padding:40px 0 24px; margin-top:60px;}
-footer.site .wrap{display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#51401F; flex-wrap:wrap; gap:10px;}
+footer.site{background:#223B2C; color:#FFFFFF; padding:40px 0 24px; margin-top:60px;}
+footer.site .wrap{display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#635E55; flex-wrap:wrap; gap:10px;}
 footer.site a{color:#1B1A17;}
 
 @media (max-width:960px){
@@ -247,9 +247,9 @@ button,a{touch-action:manipulation}
 
 
 /* Identidad visual — paleta de referencia Mercado Norte Sur */
-footer.site{background:var(--forest);color:#D7DFD9;}
-footer.site .wrap{color:#8A968E;opacity:1;}
-footer.site a{color:#D7DFD9;}
+footer.site{background:var(--forest);color:#DCE6DD;}
+footer.site .wrap{color:#96907F;opacity:1;}
+footer.site a{color:#DCE6DD;}
 .pill-toggle button.on{background:var(--ink);color:#fff;}
 .toast{background:var(--ink);color:#fff;}
 .contact-btn,.add-cart-btn{background:var(--rust);color:#fff;}
