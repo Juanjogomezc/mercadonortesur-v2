@@ -539,7 +539,7 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
           <div class="section-head"><h2>Pie de página</h2><span class="card-sub">Edita títulos, textos y destinos de cada enlace</span></div>
           <div id="siteFooterFields"></div>
         </section>
-        <div class="blog-form-actions" style="margin-bottom:24px"><button class="btn-primary" id="siteContentSave" type="button">Guardar cambios del sitio</button><button class="btn-ghost" id="siteContentReload" type="button">Descartar cambios</button></div>
+        <div class="blog-form-actions" style="margin-bottom:24px"><button class="btn-primary" id="siteContentSave" type="button" disabled>Guardar cambios del sitio</button><button class="btn-ghost" id="siteContentReload" type="button">Descartar cambios</button></div>
         <p class="hint" id="siteContentStatus" role="status" aria-live="polite">Los cambios se reflejarán en la portada después de guardar.</p>
         <div class="divider" style="height:1px;background:var(--line);margin:28px 0"></div>
         <div class="blog-admin-intro"><div><div class="eyebrow">Páginas informativas</div><h2>Crear y editar páginas</h2><p>Administra páginas como Sobre nosotros, Comisiones, Guía de envíos, Contacto, Centro de ayuda y políticas.</p></div></div>
@@ -956,24 +956,45 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
   $("heroSaveBtn").addEventListener("click",async()=>{const b=$("heroSaveBtn");b.disabled=true;b.textContent="Guardando…";try{const rows=[...$("heroSlidesEditor").querySelectorAll("section")],next=[];for(let i=0;i<rows.length;i++){const row=rows[i],item={...heroAdminSlides[i]};row.querySelectorAll("[data-hero-field]").forEach(el=>item[el.dataset.heroField]=el.value.trim());const file=row.querySelector("[data-hero-file]")?.files?.[0],mobileFile=row.querySelector("[data-hero-mobile-file]")?.files?.[0];if(file){$("heroEditorStatus").textContent="Subiendo banner de escritorio "+(i+1)+"…";item.image=await uploadHeroBanner(adminUser.uid,file,i+"-desktop");}if(mobileFile){$("heroEditorStatus").textContent="Subiendo banner móvil "+(i+1)+"…";item.imageMobile=await uploadHeroBanner(adminUser.uid,mobileFile,i+"-mobile");}next.push(item);}heroAdminSlides=await saveHeroSlides(next,adminUser,adminProfile);renderHeroEditor();$("heroEditorStatus").textContent="Banner guardado. Los cambios ya están disponibles para la portada.";showToast("Banner principal actualizado");}catch(e){$("heroEditorStatus").textContent=friendlyError(e);showToast(friendlyError(e));}finally{b.disabled=false;b.textContent="Guardar banner";}});
 
   /* ---------- Contenido general del sitio ---------- */
-  let siteContentDraft=null, sitePagesCache=[];
+  let siteContentDraft=null, sitePagesCache=[], siteContentLoaded=false;
   const SITE_CATEGORY_KEYS=["all","camping","escalada","trekking","surf","pesca","ciclismo","nieve","navegacion","servicios"];
   async function loadSiteEditor(){
+    const saveButton=$("siteContentSave");
+    siteContentLoaded=false;
+    if(saveButton)saveButton.disabled=true;
     $("siteContentStatus").textContent="Cargando configuración…";
     try{
-      siteContentDraft=await fetchSiteContent();
-      await ensureDefaultContentPages(adminUser,adminProfile);
-      $("siteMessages").value=(siteContentDraft.announcementMessages||[]).join("\n");
-      $("siteCategoryFields").innerHTML=SITE_CATEGORY_KEYS.map(key=>'<div class="field"><label>'+esc(key==="all"?"Todos":key.charAt(0).toUpperCase()+key.slice(1))+'</label><input data-site-category="'+key+'" maxlength="40" value="'+esc(siteContentDraft.categoryLabels?.[key]||"")+'"></div>').join("");
-      $("siteFooterFields").innerHTML=(siteContentDraft.footerGroups||[]).map((group,gi)=>'<section style="padding:14px 0;border-bottom:1px solid var(--line)"><div class="field"><label>Nombre de columna '+(gi+1)+'</label><input data-footer-title="'+gi+'" maxlength="50" value="'+esc(group.title)+'"></div><div class="blog-fields-row">'+(group.links||[]).map((link,li)=>'<div class="field"><label>Enlace '+(li+1)+' · texto</label><input data-footer-label="'+gi+'-'+li+'" maxlength="70" value="'+esc(link.label)+'"><label style="margin-top:7px">Destino (URL o ruta)</label><input data-footer-url="'+gi+'-'+li+'" maxlength="300" value="'+esc(link.url)+'"></div>').join("")+'</div></section>').join("");
+      const config=await fetchSiteContent();
+      if(!config||!Array.isArray(config.footerGroups)||!config.categoryLabels)throw new Error("La configuración recibida está incompleta. Vuelve a cargarla.");
+      siteContentDraft=config;
+      $("siteMessages").value=(config.announcementMessages||[]).join("\n");
+      $("siteCategoryFields").innerHTML=SITE_CATEGORY_KEYS.map(key=>'<div class="field"><label>'+esc(key==="all"?"Todos":key.charAt(0).toUpperCase()+key.slice(1))+'</label><input data-site-category="'+key+'" maxlength="40" value="'+esc(config.categoryLabels?.[key]||"")+'"></div>').join("");
+      $("siteFooterFields").innerHTML=config.footerGroups.map((group,gi)=>'<section style="padding:14px 0;border-bottom:1px solid var(--line)"><div class="field"><label>Nombre de columna '+(gi+1)+'</label><input data-footer-title="'+gi+'" maxlength="50" value="'+esc(group.title||"")+'"></div><div class="blog-fields-row">'+(group.links||[]).map((link,li)=>'<div class="field"><label>Enlace '+(li+1)+' · texto</label><input data-footer-label="'+gi+'-'+li+'" maxlength="70" value="'+esc(link.label||"")+'"><label style="margin-top:7px">Destino (URL o ruta)</label><input data-footer-url="'+gi+'-'+li+'" maxlength="300" value="'+esc(link.url||"")+'"></div>').join("")+'</div></section>').join("");
+      siteContentLoaded=true;
+      if(saveButton)saveButton.disabled=false;
       $("siteContentStatus").textContent="Configuración cargada. Edita los campos y guarda.";
+    }catch(error){
+      siteContentDraft=null;
+      $("siteContentStatus").textContent="No se pudo cargar la configuración: "+friendlyError(error)+" Pulsa «Descartar cambios» para reintentar. No guardes hasta que la configuración esté cargada.";
+      return;
+    }
+    try{
+      await ensureDefaultContentPages(adminUser,adminProfile);
       await loadSitePages();
-    }catch(error){$("siteContentStatus").textContent=friendlyError(error);}
+    }catch(error){
+      $("sitePageStatusMsg").textContent="No se pudieron cargar las páginas informativas: "+friendlyError(error);
+    }
   }
   $("siteContentSave").addEventListener("click",async()=>{
-    const button=$("siteContentSave");button.disabled=true;
+    const button=$("siteContentSave");
+    if(!siteContentLoaded||!siteContentDraft||!Array.isArray(siteContentDraft.footerGroups)){
+      $("siteContentStatus").textContent="La configuración aún no está cargada. Pulsa «Descartar cambios» para volver a intentarlo.";
+      button.disabled=true;
+      return;
+    }
+    button.disabled=true;
     try{
-      const next={announcementMessages:$("siteMessages").value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean),categoryLabels:{},footerGroups:siteContentDraft.footerGroups.map((group,gi)=>({title:document.querySelector('[data-footer-title="'+gi+'"]').value,links:group.links.map((link,li)=>({label:document.querySelector('[data-footer-label="'+gi+'-'+li+'"]').value,url:document.querySelector('[data-footer-url="'+gi+'-'+li+'"]').value,action:link.action||""}))}))};
+      const next={announcementMessages:$("siteMessages").value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean),categoryLabels:{},footerGroups:siteContentDraft.footerGroups.map((group,gi)=>({title:document.querySelector('[data-footer-title="'+gi+'"]').value,links:(group.links||[]).map((link,li)=>({label:document.querySelector('[data-footer-label="'+gi+'-'+li+'"]').value,url:document.querySelector('[data-footer-url="'+gi+'-'+li+'"]').value,action:link.action||""}))}))};
       $("siteCategoryFields").querySelectorAll("[data-site-category]").forEach(input=>next.categoryLabels[input.dataset.siteCategory]=input.value);
       siteContentDraft=await saveSiteContent(next,adminUser,adminProfile);
       $("siteContentStatus").textContent="Cambios guardados. La portada, navegación y pie de página ya pueden mostrar el nuevo contenido.";
