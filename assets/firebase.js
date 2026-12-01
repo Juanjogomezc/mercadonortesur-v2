@@ -744,13 +744,12 @@ const DEFAULT_SITE_CONTENT = {
 function normalizeSiteContent(data={}){
  return {announcementMessages:Array.isArray(data.announcementMessages)?data.announcementMessages:DEFAULT_SITE_CONTENT.announcementMessages,categoryLabels:{...DEFAULT_SITE_CONTENT.categoryLabels,...(data.categoryLabels||{})},footerGroups:Array.isArray(data.footerGroups)?data.footerGroups:DEFAULT_SITE_CONTENT.footerGroups};
 }
-// Lectura exclusiva del editor: el documento privado nunca se consulta desde la portada pública.
+// El editor administrativo carga la proyección pública, que contiene únicamente
+// textos, categorías y enlaces destinados a mostrarse en el sitio. El panel sigue
+// protegido por el control de rol y las reglas mantienen las escrituras solo para admins.
+// Así evitamos que una lectura del documento privado bloquee la carga del editor.
 export async function fetchSiteContent(){
- const adminSnap=await getDoc(doc(db,"siteSettings","siteContentAdmin"));
- if(adminSnap.exists())return normalizeSiteContent(adminSnap.data()||{});
- // Migración transparente de la configuración anterior.
- const legacySnap=await getDoc(doc(db,"siteSettings","siteContent"));
- return legacySnap.exists()?normalizeSiteContent(legacySnap.data()||{}):JSON.parse(JSON.stringify(DEFAULT_SITE_CONTENT));
+ return fetchPublicSiteContent();
 }
 // Lectura pública: solo contiene los textos y enlaces que deben mostrarse en la tienda.
 export async function fetchPublicSiteContent(){
