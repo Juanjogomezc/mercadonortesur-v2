@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#12313A">
+  <meta name="theme-color" content="#223B2C">
 <title>Panel de administración · Mercado Norte Sur</title>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -17,20 +17,20 @@
 
 :root{
   --bg: #FFFFFF;
-  --bg-subtle: #F3FBFD;
-  --ink: #12313A;
-  --ink-soft: #52656C;
-  --ink-faint: #7A9097;
-  --rust: #F5AD27;
-  --rust-dark: #D9910D;
-  --rust-soft: #FFF3D8;
-  --forest: #27D3F5;
-  --forest-soft: #E5FAFE;
+  --bg-subtle: #F6F4EF;
+  --ink: #1B1A17;
+  --ink-soft: #635E55;
+  --ink-faint: #96907F;
+  --rust: #D2551F;
+  --rust-dark: #B5461A;
+  --rust-soft: #FBE9DE;
+  --forest: #D2551F;
+  --forest-soft: #DCE6DD;
   --amber: #9A6B12;
-  --amber-soft: #FBEED2;
+  --amber-soft: #FBE9DE;
   --red: #B3261E;
-  --red-soft: #FBE2E0;
-  --line: #DCE8EC;
+  --red-soft: #FBE9DE;
+  --line: #E7E2D8;
   --card-bg: #FFFFFF;
   --radius: 10px;
   --shadow: 0 1px 2px rgba(27,26,23,0.04), 0 8px 24px rgba(27,26,23,0.05);
@@ -63,7 +63,7 @@ h1,h2,h3{font-family:'Roboto', sans-serif; margin:0; letter-spacing:-0.01em;}
 /* ---------- LOGO ---------- */
 .logo{display:flex; align-items:center; gap:9px; font-weight:700; font-size:18px; flex-shrink:0;}
 .logo-mark{
-  width:30px; height:30px; border-radius:8px; background:#27D3F5;
+  width:30px; height:30px; border-radius:8px; background:#D2551F;
   display:flex; align-items:center; justify-content:center; flex-shrink:0;
 }
 
@@ -265,8 +265,8 @@ table.data-table{width:100%; border-collapse:collapse; font-size:13.5px;}
 @media(max-width:600px){.toast{bottom:14px;width:calc(100vw - 28px);}}
 
 /* ---------- FOOTER ---------- */
-footer.site{background:#12313A; color:#FFFFFF; padding:40px 0 24px; margin-top:60px;}
-footer.site .wrap{display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#51401F; flex-wrap:wrap; gap:10px;}
+footer.site{background:#223B2C; color:#FFFFFF; padding:40px 0 24px; margin-top:60px;}
+footer.site .wrap{display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#635E55; flex-wrap:wrap; gap:10px;}
 footer.site a{color:#1B1A17;}
 
 @media (max-width:960px){
@@ -275,17 +275,17 @@ footer.site a{color:#1B1A17;}
 
 
 /* Identidad visual 03 — Marketplace dinámico */
-:root{--bg-subtle:#F3FBFD;--ink:#12313A;--ink-soft:#52656C;--ink-faint:#7A9097;--rust:#F5AD27;--rust-dark:#D9910D;--rust-soft:#FFF3D8;--forest:#27D3F5;--forest-soft:#E5FAFE;--line:#DCE8EC;}
-footer,footer.site{background:#12313A!important;color:#FFFFFF!important;}
+:root{--bg-subtle:#F6F4EF;--ink:#1B1A17;--ink-soft:#635E55;--ink-faint:#96907F;--rust:#D2551F;--rust-dark:#B5461A;--rust-soft:#FBE9DE;--forest:#D2551F;--forest-soft:#DCE6DD;--line:#E7E2D8;}
+footer,footer.site{background:#223B2C!important;color:#FFFFFF!important;}
 footer .footer-brand .logo,footer .footer-col h4,footer .footer-col a,footer .footer-bottom,footer.site a{color:#FFFFFF!important;}
-footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#D3E4E8!important;}
-.contact-btn,.add-cart-btn{background:#F5AD27!important;color:#12313A!important;}
-.contact-btn:hover,.add-cart-btn:hover{background:#D9910D!important;color:#12313A!important;}
-.btn-primary,.btn-sell{color:#12313A;}
+footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!important;}
+.contact-btn,.add-cart-btn{background:#D2551F!important;color:#223B2C!important;}
+.contact-btn:hover,.add-cart-btn:hover{background:#B5461A!important;color:#223B2C!important;}
+.btn-primary,.btn-sell{color:#223B2C;}
 
 /* Accesibilidad de contraste para controles */
-.pill-toggle button.on{background:#12313A;color:#FFFFFF;}
-.toast{background:#12313A;color:#FFFFFF;}
+.pill-toggle button.on{background:#223B2C;color:#FFFFFF;}
+.toast{background:#223B2C;color:#FFFFFF;}
 </style>
 <style>
   body{background:var(--bg-subtle);}
@@ -399,7 +399,7 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
 .blog-admin-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:18px;align-items:start}
 .blog-editor{min-width:0}.blog-fields-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .blog-form-actions{display:flex;gap:10px;flex-wrap:wrap}.blog-form-actions button{min-height:44px}
-.blog-form-actions #blogSaveBtn{background:#27D3F5!important;color:#1B1A17!important;border:1px solid #00AFCF!important;font-weight:800;min-width:170px;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.10)}.blog-form-actions #blogSaveBtn:hover{background:#00AFCF!important;color:#fff!important}.blog-form-actions #blogSaveBtn:disabled{opacity:.72;cursor:wait}
+.blog-form-actions #blogSaveBtn{background:#D2551F!important;color:#1B1A17!important;border:1px solid #D2551F!important;font-weight:800;min-width:170px;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.10)}.blog-form-actions #blogSaveBtn:hover{background:#D2551F!important;color:#fff!important}.blog-form-actions #blogSaveBtn:disabled{opacity:.72;cursor:wait}
 .blog-posts-list{display:grid;gap:10px}.blog-admin-item{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .blog-admin-item img{width:78px;height:78px;object-fit:cover;border-radius:7px;background:var(--bg-subtle);flex-shrink:0}
 .blog-admin-item .meta{font-size:12px;color:var(--ink-soft);margin:4px 0 8px}.blog-admin-item .actions{display:flex;gap:6px;flex-wrap:wrap}
@@ -898,7 +898,7 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
 
     drawChart('chartCategorias', {
       type: 'bar',
-      data: { labels: r.categories.map(c => c.label), datasets: [{ data: r.categories.map(c => c.count), backgroundColor: '#27D3F5', borderRadius: 5, maxBarThickness: 36 }] },
+      data: { labels: r.categories.map(c => c.label), datasets: [{ data: r.categories.map(c => c.count), backgroundColor: '#D2551F', borderRadius: 5, maxBarThickness: 36 }] },
       options: {
         plugins: {
           legend: { display: false },
@@ -911,7 +911,7 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
       type: 'doughnut',
       data: {
         labels: ['Aprobadas', 'En revisión', 'Rechazadas', 'Pausadas'],
-        datasets: [{ data: [t.approved, t.pending, t.rejected, t.paused], backgroundColor: ['#F5AD27', '#9A6B12', '#B3261E', '#96907F'] }]
+        datasets: [{ data: [t.approved, t.pending, t.rejected, t.paused], backgroundColor: ['#D2551F', '#9A6B12', '#B3261E', '#96907F'] }]
       },
       options: { plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11.5 } } } } }
     });
@@ -919,7 +919,7 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
       type: 'line',
       data: {
         labels: r.usersByMonth.labels,
-        datasets: [{ data: r.usersByMonth.data, borderColor: '#27D3F5', backgroundColor: 'rgba(210,85,31,0.08)', fill: true, tension: 0.35, pointRadius: 3 }]
+        datasets: [{ data: r.usersByMonth.data, borderColor: '#D2551F', backgroundColor: 'rgba(210,85,31,0.08)', fill: true, tension: 0.35, pointRadius: 3 }]
       },
       options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
     });
@@ -948,8 +948,8 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
    const heroPositionOptions=value=>heroPositions.map(([v,l])=>'<option value="'+v+'" '+((value||"50% 50%")===v?"selected":"")+'>'+l+'</option>').join("");
    const heroCats=[["all","Todas"],["camping","Camping"],["escalada","Escalada"],["trekking","Trekking"],["surf","Surf"],["pesca","Pesca"],["ciclismo","Ciclismo"],["nieve","Nieve"],["navegacion","Navegación"],["servicios","Servicios"]];
   function renderHeroEditor(){
-   $("heroSlidesEditor").innerHTML=heroAdminSlides.map((s,i)=>'<section class="card" style="display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:14px;margin-bottom:14px"><div>'+(s.image?'<img class="hero-preview-img" src="'+esc(safeUrl(s.image))+'" alt="Banner escritorio '+(i+1)+'" style="width:100%;aspect-ratio:16/9;object-fit:contain;background:#102c34;border-radius:8px">':'<div style="aspect-ratio:16/9;display:grid;place-items:center;background:var(--bg-subtle)">Sin imagen de escritorio</div>')+'<div class="field"><label>Banner escritorio (1920 × 650 px)</label><input type="file" accept="image/jpeg,image/png,image/webp" data-hero-file="'+i+'"></div>'+(s.imageMobile?'<img class="hero-preview-mobile-img" src="'+esc(safeUrl(s.imageMobile))+'" alt="Banner móvil '+(i+1)+'" style="width:100%;max-height:150px;object-fit:contain;background:#102c34;border-radius:8px;margin-top:8px">':'<div class="hero-preview-mobile-img" style="font-size:12px;color:var(--text-muted);padding:8px 0">Sin versión móvil: se usará la imagen de escritorio</div>')+'<div class="field"><label>Banner móvil (900 × 1200 px, opcional)</label><input type="file" accept="image/jpeg,image/png,image/webp" data-hero-mobile-file="'+i+'"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="field"><label>Encuadre escritorio</label><select data-hero-field="objectPosition">'+heroPositionOptions(s.objectPosition)+'</select><small>Selecciona qué zona de la foto debe quedar visible.</small></div><div class="field"><label>Encuadre móvil</label><select data-hero-field="objectPositionMobile">'+heroPositionOptions(s.objectPositionMobile||s.objectPosition)+'</select></div><div class="field"><label>Etiqueta superior</label><input maxlength="60" data-hero-field="eyebrow" value="'+esc(s.eyebrow)+'"></div><div class="field"><label>Título / marca</label><input maxlength="60" data-hero-field="brand" value="'+esc(s.brand)+'"></div><div class="field" style="grid-column:1/-1"><label>Descripción</label><input maxlength="120" data-hero-field="tagline" value="'+esc(s.tagline)+'"></div><div class="field"><label>Categoría del botón</label><select data-hero-field="category">'+heroCats.map(([v,l])=>'<option value="'+v+'" '+(s.category===v?'selected':'')+'>'+l+'</option>').join("")+'</select></div></div></section>').join("");
-   $("heroSlidesEditor").querySelectorAll("[data-hero-file],[data-hero-mobile-file]").forEach(input=>input.addEventListener("change",()=>{const f=input.files?.[0],section=input.closest("section"),mobile=input.hasAttribute("data-hero-mobile-file");if(!f)return;let img=section.querySelector(mobile?".hero-preview-mobile-img":".hero-preview-img");if(img&&img.tagName==="IMG")img.src=URL.createObjectURL(f);else if(img){const preview=document.createElement("img");preview.className=mobile?"hero-preview-mobile-img":"hero-preview-img";preview.alt=mobile?"Vista previa móvil":"Vista previa escritorio";preview.style.cssText=mobile?"width:100%;max-height:150px;object-fit:contain;background:#102c34;border-radius:8px;margin-top:8px":"width:100%;aspect-ratio:16/9;object-fit:contain;background:#102c34;border-radius:8px";preview.src=URL.createObjectURL(f);img.replaceWith(preview);}}));
+   $("heroSlidesEditor").innerHTML=heroAdminSlides.map((s,i)=>'<section class="card" style="display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:14px;margin-bottom:14px"><div>'+(s.image?'<img class="hero-preview-img" src="'+esc(safeUrl(s.image))+'" alt="Banner escritorio '+(i+1)+'" style="width:100%;aspect-ratio:16/9;object-fit:contain;background:#1B1A17;border-radius:8px">':'<div style="aspect-ratio:16/9;display:grid;place-items:center;background:var(--bg-subtle)">Sin imagen de escritorio</div>')+'<div class="field"><label>Banner escritorio (1920 × 650 px)</label><input type="file" accept="image/jpeg,image/png,image/webp" data-hero-file="'+i+'"></div>'+(s.imageMobile?'<img class="hero-preview-mobile-img" src="'+esc(safeUrl(s.imageMobile))+'" alt="Banner móvil '+(i+1)+'" style="width:100%;max-height:150px;object-fit:contain;background:#1B1A17;border-radius:8px;margin-top:8px">':'<div class="hero-preview-mobile-img" style="font-size:12px;color:var(--text-muted);padding:8px 0">Sin versión móvil: se usará la imagen de escritorio</div>')+'<div class="field"><label>Banner móvil (900 × 1200 px, opcional)</label><input type="file" accept="image/jpeg,image/png,image/webp" data-hero-mobile-file="'+i+'"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="field"><label>Encuadre escritorio</label><select data-hero-field="objectPosition">'+heroPositionOptions(s.objectPosition)+'</select><small>Selecciona qué zona de la foto debe quedar visible.</small></div><div class="field"><label>Encuadre móvil</label><select data-hero-field="objectPositionMobile">'+heroPositionOptions(s.objectPositionMobile||s.objectPosition)+'</select></div><div class="field"><label>Etiqueta superior</label><input maxlength="60" data-hero-field="eyebrow" value="'+esc(s.eyebrow)+'"></div><div class="field"><label>Título / marca</label><input maxlength="60" data-hero-field="brand" value="'+esc(s.brand)+'"></div><div class="field" style="grid-column:1/-1"><label>Descripción</label><input maxlength="120" data-hero-field="tagline" value="'+esc(s.tagline)+'"></div><div class="field"><label>Categoría del botón</label><select data-hero-field="category">'+heroCats.map(([v,l])=>'<option value="'+v+'" '+(s.category===v?'selected':'')+'>'+l+'</option>').join("")+'</select></div></div></section>').join("");
+   $("heroSlidesEditor").querySelectorAll("[data-hero-file],[data-hero-mobile-file]").forEach(input=>input.addEventListener("change",()=>{const f=input.files?.[0],section=input.closest("section"),mobile=input.hasAttribute("data-hero-mobile-file");if(!f)return;let img=section.querySelector(mobile?".hero-preview-mobile-img":".hero-preview-img");if(img&&img.tagName==="IMG")img.src=URL.createObjectURL(f);else if(img){const preview=document.createElement("img");preview.className=mobile?"hero-preview-mobile-img":"hero-preview-img";preview.alt=mobile?"Vista previa móvil":"Vista previa escritorio";preview.style.cssText=mobile?"width:100%;max-height:150px;object-fit:contain;background:#1B1A17;border-radius:8px;margin-top:8px":"width:100%;aspect-ratio:16/9;object-fit:contain;background:#1B1A17;border-radius:8px";preview.src=URL.createObjectURL(f);img.replaceWith(preview);}}));
   }
   async function loadHeroEditor(){ $("heroEditorStatus").textContent="Cargando banner…";try{const saved=await fetchHeroSlides();heroAdminSlides=(saved.length?saved:HERO_SEED).slice(0,6).map(s=>({...s}));renderHeroEditor();$("heroEditorStatus").textContent=saved.length?"Reemplaza imágenes o edita textos y guarda los cambios.":"Configura tus banners y guarda para publicarlos.";}catch(e){$("heroEditorStatus").textContent=friendlyError(e);} }
   $("heroReloadBtn").addEventListener("click",loadHeroEditor);
@@ -1077,7 +1077,7 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
     const cover=post ? safeUrl(post.coverImage) : ($("blogCoverPreview").style.display!=="none" ? $("blogCoverPreview").src : editingCoverUrl);
     const win=window.open("","_blank");
     if(!win){showToast("Permite las ventanas emergentes para ver la vista previa.");return;}
-    win.document.write('<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vista previa · '+esc(title)+'</title><style>body{margin:0;font:16px/1.7 Roboto,Arial;color:#1B1A17;background:#F6F4EF}.wrap{max-width:800px;margin:35px auto;padding:24px;background:white;border-radius:14px}img{width:100%;max-height:360px;object-fit:cover;border-radius:10px}small{color:#00AFCF;font-weight:bold}h1{font-size:36px;line-height:1.15}p{white-space:pre-wrap}</style><main class="wrap">'+(cover?'<img src="'+esc(cover)+'" alt="">':'')+'<small>'+esc(category)+'</small><h1>'+esc(title)+'</h1><p>'+esc(excerpt)+'</p><hr><p>'+esc(body)+'</p></main></html>');
+    win.document.write('<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vista previa · '+esc(title)+'</title><style>body{margin:0;font:16px/1.7 Roboto,Arial;color:#1B1A17;background:#F6F4EF}.wrap{max-width:800px;margin:35px auto;padding:24px;background:white;border-radius:14px}img{width:100%;max-height:360px;object-fit:cover;border-radius:10px}small{color:#D2551F;font-weight:bold}h1{font-size:36px;line-height:1.15}p{white-space:pre-wrap}</style><main class="wrap">'+(cover?'<img src="'+esc(cover)+'" alt="">':'')+'<small>'+esc(category)+'</small><h1>'+esc(title)+'</h1><p>'+esc(excerpt)+'</p><hr><p>'+esc(body)+'</p></main></html>');
     win.document.close();
   }
   $("blogStatus").addEventListener("change",updateBlogStatusHint);
