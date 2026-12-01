@@ -107,10 +107,13 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Configuración pública del sitio: lectura abierta, cambios solo por admins.
+    // Configuración de banners: los datos publicados se leen desde la web;
+    // la edición y el guardado siguen siendo exclusivos de administradores.
+    // siteContent es la proyección pública (solo textos/enlaces publicados).
+    // siteContentAdmin es la fuente privada del editor administrativo.
     match /siteSettings/{settingId} {
-      allow read: if settingId in ['homepage', 'siteContent'];
-      allow create, update: if settingId in ['homepage', 'siteContent'] && isAdmin();
+      allow read: if settingId in ['homepage', 'siteContent'] || (settingId == 'siteContentAdmin' && isAdmin());
+      allow create, update: if settingId in ['homepage', 'siteContent', 'siteContentAdmin'] && isAdmin();
       allow delete: if isAdmin();
     }
 

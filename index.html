@@ -1071,7 +1071,7 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#D3E4E8!
 
 
 <script type="module">
-  import { watchUser, logout, fetchApprovedListings, safeUrl, fetchFavoriteIds, toggleFavorite, fetchHeroSlides, fetchSiteContent } from "./assets/firebase.js";
+  import { watchUser, logout, fetchApprovedListings, safeUrl, fetchFavoriteIds, toggleFavorite, fetchHeroSlides, fetchPublicSiteContent } from "./assets/firebase.js";
 
   // El catálogo público se alimenta exclusivamente desde publicaciones aprobadas en Firestore.
 
@@ -1092,7 +1092,7 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#D3E4E8!
 
   (async () => {
     try {
-      try { const siteContent = await fetchSiteContent(); window.mnsApplySiteContent?.(siteContent); }
+      try { const siteContent = await fetchPublicSiteContent(); window.mnsApplySiteContent?.(siteContent); }
       catch (contentError) { console.warn("No se pudo cargar la personalización del sitio; se mantienen los textos predeterminados:", contentError); }
       const hero = await fetchHeroSlides();
       if (window.mnsRenderHero) window.mnsRenderHero(hero);

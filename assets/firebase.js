@@ -741,11 +741,21 @@ const DEFAULT_SITE_CONTENT = {
   {title:"Soporte",links:[{label:"Centro de ayuda",url:"pagina.html?slug=centro-de-ayuda"},{label:"Contacto",url:"pagina.html?slug=contacto"},{label:"Términos y condiciones",url:"pagina.html?slug=terminos-y-condiciones"},{label:"Política de privacidad",url:"pagina.html?slug=politica-de-privacidad"}]}
  ]
 };
-export async function fetchSiteContent(){
- const snap=await getDoc(doc(db,"siteSettings","siteContent"));
- if(!snap.exists())return JSON.parse(JSON.stringify(DEFAULT_SITE_CONTENT));
- const data=snap.data()||{};
+function normalizeSiteContent(data={}){
  return {announcementMessages:Array.isArray(data.announcementMessages)?data.announcementMessages:DEFAULT_SITE_CONTENT.announcementMessages,categoryLabels:{...DEFAULT_SITE_CONTENT.categoryLabels,...(data.categoryLabels||{})},footerGroups:Array.isArray(data.footerGroups)?data.footerGroups:DEFAULT_SITE_CONTENT.footerGroups};
+}
+// Lectura exclusiva del editor: el documento privado nunca se consulta desde la portada pública.
+export async function fetchSiteContent(){
+ const adminSnap=await getDoc(doc(db,"siteSettings","siteContentAdmin"));
+ if(adminSnap.exists())return normalizeSiteContent(adminSnap.data()||{});
+ // Migración transparente de la configuración anterior.
+ const legacySnap=await getDoc(doc(db,"siteSettings","siteContent"));
+ return legacySnap.exists()?normalizeSiteContent(legacySnap.data()||{}):JSON.parse(JSON.stringify(DEFAULT_SITE_CONTENT));
+}
+// Lectura pública: solo contiene los textos y enlaces que deben mostrarse en la tienda.
+export async function fetchPublicSiteContent(){
+ const snap=await getDoc(doc(db,"siteSettings","siteContent"));
+ return snap.exists()?normalizeSiteContent(snap.data()||{}):JSON.parse(JSON.stringify(DEFAULT_SITE_CONTENT));
 }
 export async function saveSiteContent(content,user,profile){
  if(!user||profile?.role!=="admin")throw new Error("Solo un administrador puede editar el contenido del sitio.");
@@ -755,8 +765,12 @@ export async function saveSiteContent(content,user,profile){
  for(const key of keys){const value=String(content.categoryLabels?.[key]||"").trim().slice(0,40);if(!value)throw new Error("Completa el nombre de todas las categorías.");labels[key]=value;}
  const groups=(content.footerGroups||[]).slice(0,4).map(group=>({title:String(group.title||"").trim().slice(0,50),links:(group.links||[]).slice(0,8).map(link=>({label:String(link.label||"").trim().slice(0,70),url:String(link.url||"#").trim().slice(0,300),action:String(link.action||"").slice(0,30)}))}));
  if(groups.length!==4||groups.some(g=>!g.title||g.links.some(l=>!l.label||!l.url)))throw new Error("Revisa los títulos y enlaces del pie de página.");
- await setDoc(doc(db,"siteSettings","siteContent"),{announcementMessages:messages,categoryLabels:labels,footerGroups:groups,updatedAt:serverTimestamp(),updatedBy:user.uid});
- return {announcementMessages:messages,categoryLabels:labels,footerGroups:groups};
+ const published={announcementMessages:messages,categoryLabels:labels,footerGroups:groups};
+ const metadata={updatedAt:serverTimestamp(),updatedBy:user.uid};
+ // La copia privada es la fuente del editor; la copia pública solo alimenta la presentación del sitio.
+ await setDoc(doc(db,"siteSettings","siteContentAdmin"),{...published,...metadata});
+ await setDoc(doc(db,"siteSettings","siteContent"),{...published,...metadata});
+ return published;
 }
 export async function ensureDefaultContentPages(user,profile){
  if(!user||profile?.role!=="admin")throw new Error("Solo un administrador puede preparar las páginas del sitio.");
