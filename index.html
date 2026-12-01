@@ -898,8 +898,8 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
     document.querySelectorAll(".cat-nav a[data-cat]").forEach(a=>{if(labels[a.dataset.cat])a.textContent=labels[a.dataset.cat];});
     document.querySelectorAll(".drawer-cats a[data-cat]").forEach(a=>{const key=a.dataset.cat;if(labels[key]){const count=a.querySelector("span");a.textContent=labels[key]+" ";if(count)a.appendChild(count);}});
     document.querySelectorAll("#catStrip .cat-chip[data-cat]").forEach(chip=>{const name=chip.querySelector(".name");if(name&&labels[chip.dataset.cat])name.textContent=labels[chip.dataset.cat];});
-    const messages=(config.announcementMessages||[]).filter(Boolean),bar=document.getElementById("announcementBar");
-    if(bar&&messages.length){
+    const rawMessages=Array.isArray(config.announcementMessages)?config.announcementMessages:[];\n    const messages=rawMessages.map(value=>String(value??"").trim()).filter(message=>message&&message.toLowerCase()!=="svg"&&!/<\\/?svg\\b/i.test(message));\n    const announcements=messages.length?messages:["Somos quienes conectamos · Desde el Norte al Sur"];\n    const bar=document.getElementById("announcementBar");
+    if(bar&&announcements.length){
       let n=0;
       const showAnnouncementMessage=message=>{
         bar.setAttribute("aria-label",message);
