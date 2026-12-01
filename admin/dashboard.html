@@ -649,7 +649,7 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
     removeListing, setAdminContactPhone, esc, safeUrl, ms, friendlyError,
     fetchAdminBlogPosts, saveBlogPost, deleteBlogPost, uploadBlogCover, deleteBlogCover,
     fetchHeroSlides, saveHeroSlides, uploadHeroBanner,
-    fetchSiteContent, saveSiteContent, fetchContentPages, saveContentPage
+    fetchSiteContent, saveSiteContent, fetchContentPages, saveContentPage, ensureDefaultContentPages
   } from "../assets/firebase.js";
   import { CAT_LABELS, computeReport, toCSV, reportRows } from "../assets/reports.js";
 
@@ -962,6 +962,7 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
     $("siteContentStatus").textContent="Cargando configuración…";
     try{
       siteContentDraft=await fetchSiteContent();
+      await ensureDefaultContentPages(adminUser,adminProfile);
       $("siteMessages").value=(siteContentDraft.announcementMessages||[]).join("\n");
       $("siteCategoryFields").innerHTML=SITE_CATEGORY_KEYS.map(key=>'<div class="field"><label>'+esc(key==="all"?"Todos":key.charAt(0).toUpperCase()+key.slice(1))+'</label><input data-site-category="'+key+'" maxlength="40" value="'+esc(siteContentDraft.categoryLabels?.[key]||"")+'"></div>').join("");
       $("siteFooterFields").innerHTML=(siteContentDraft.footerGroups||[]).map((group,gi)=>'<section style="padding:14px 0;border-bottom:1px solid var(--line)"><div class="field"><label>Nombre de columna '+(gi+1)+'</label><input data-footer-title="'+gi+'" maxlength="50" value="'+esc(group.title)+'"></div><div class="blog-fields-row">'+(group.links||[]).map((link,li)=>'<div class="field"><label>Enlace '+(li+1)+' · texto</label><input data-footer-label="'+gi+'-'+li+'" maxlength="70" value="'+esc(link.label)+'"><label style="margin-top:7px">Destino (URL o ruta)</label><input data-footer-url="'+gi+'-'+li+'" maxlength="300" value="'+esc(link.url)+'"></div>').join("")+'</div></section>').join("");
