@@ -972,7 +972,7 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
   $("siteContentSave").addEventListener("click",async()=>{
     const button=$("siteContentSave");button.disabled=true;
     try{
-      const next={announcementMessages:$("siteMessages").value.split(/\\r?\\n/).map(v=>v.trim()).filter(Boolean),categoryLabels:{},footerGroups:siteContentDraft.footerGroups.map((group,gi)=>({title:$('[data-footer-title="'+gi+'"]').value,links:group.links.map((link,li)=>({label:$('[data-footer-label="'+gi+'-'+li+'"]').value,url:$('[data-footer-url="'+gi+'-'+li+'"]').value,action:link.action||""}))}))};
+      const next={announcementMessages:$("siteMessages").value.split(/\\r?\\n/).map(v=>v.trim()).filter(Boolean),categoryLabels:{},footerGroups:siteContentDraft.footerGroups.map((group,gi)=>({title:document.querySelector('[data-footer-title="'+gi+'"]').value,links:group.links.map((link,li)=>({label:document.querySelector('[data-footer-label="'+gi+'-'+li+'"]').value,url:document.querySelector('[data-footer-url="'+gi+'-'+li+'"]').value,action:link.action||""}))}))};
       $("siteCategoryFields").querySelectorAll("[data-site-category]").forEach(input=>next.categoryLabels[input.dataset.siteCategory]=input.value);
       siteContentDraft=await saveSiteContent(next,adminUser,adminProfile);
       $("siteContentStatus").textContent="Cambios guardados. La portada, navegación y pie de página ya pueden mostrar el nuevo contenido.";
