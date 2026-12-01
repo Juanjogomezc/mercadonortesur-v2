@@ -7,20 +7,20 @@
 
 :root{
   --bg: #FFFFFF;
-  --bg-subtle: #F3FBFD;
-  --ink: #12313A;
-  --ink-soft: #52656C;
-  --ink-faint: #7A9097;
-  --rust: #F5AD27;
-  --rust-dark: #D9910D;
-  --rust-soft: #FFF3D8;
-  --forest: #27D3F5;
-  --forest-soft: #E5FAFE;
+  --bg-subtle: #F6F4EF;
+  --ink: #1B1A17;
+  --ink-soft: #635E55;
+  --ink-faint: #96907F;
+  --rust: #D2551F;
+  --rust-dark: #B5461A;
+  --rust-soft: #FBE9DE;
+  --forest: #223B2C;
+  --forest-soft: #DCE6DD;
   --amber: #9A6B12;
   --amber-soft: #FBEED2;
   --red: #B3261E;
   --red-soft: #FBE2E0;
-  --line: #DCE8EC;
+  --line: #E7E2D8;
   --card-bg: #FFFFFF;
   --radius: 10px;
   --shadow: 0 1px 2px rgba(27,26,23,0.04), 0 8px 24px rgba(27,26,23,0.05);
@@ -80,7 +80,7 @@ header.site{
 .header-actions{display:flex; align-items:center; gap:18px; flex-shrink:0;}
 .icon-btn{display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; color:var(--ink); position:relative;}
 .cart-dot{
-  position:absolute; top:-6px; right:-9px; background:var(--rust); color:#1B1A17;
+  position:absolute; top:-6px; right:-9px; background:var(--rust); color:#fff;
   font-size:9.5px; font-weight:700; width:15px; height:15px; border-radius:50%;
   display:flex; align-items:center; justify-content:center;
 }
@@ -92,7 +92,7 @@ header.site{
   border:1px solid var(--line); border-radius:100px; background:#fff;
 }
 .avatar{
-  width:26px; height:26px; border-radius:50%; background:var(--forest); color:#1B1A17;
+  width:26px; height:26px; border-radius:50%; background:var(--forest); color:#fff;
   display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700;
 }
 .avatar-name{font-size:13px; font-weight:600;}
@@ -153,10 +153,10 @@ header.site{
   display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700;
   font-family:'Roboto',sans-serif; padding:4px 9px; border-radius:5px; letter-spacing:0.02em;
 }
-.badge.aprobado{background:var(--forest-soft); color:#1B1A17;}
+ .badge.aprobado{background:var(--forest-soft); color:var(--forest);}
 .badge.revision{background:var(--amber-soft); color:var(--amber);}
 .badge.rechazado{background:var(--red-soft); color:var(--red);}
-.badge.nuevo{background:var(--forest-soft); color:#1B1A17;}
+ .badge.nuevo{background:var(--forest-soft); color:var(--forest);}
 .badge.usado{background:#EFE9DA; color:var(--ink-soft);}
 
 /* ---------- CARDS / TABLE / TABS ---------- */
@@ -213,7 +213,7 @@ table.data-table{width:100%; border-collapse:collapse; font-size:13.5px;}
 .pill-toggle button{
   flex:1; padding:10px; font-size:13px; font-weight:600; border:none; background:#fff; color:var(--ink-soft); cursor:pointer;
 }
-.pill-toggle button.on{background:var(--ink); color:#1B1A17;}
+ .pill-toggle button.on{background:var(--ink); color:#fff;}
 
 /* ---------- TOAST ---------- */
 .toast{
@@ -246,12 +246,12 @@ button,a{touch-action:manipulation}
 @media(max-width:680px){body{font-size:16px;line-height:1.6}.wrap{padding-left:16px;padding-right:16px}:where(.section-head h2,.page-head h1){font-size:22px}:where(.empty-state,.notice,.description,.field .hint){font-size:15px}:where(.btn-primary,.btn-ghost,.btn-sell,.btn-google){min-height:46px;padding:12px 16px;font-size:15px}:where(.field input,.field select,.field textarea){font-size:16px;min-height:46px}}
 
 
-/* Identidad visual 03 — Marketplace dinámico */
-footer.site{background:#12313A;color:#FFFFFF;}
-footer.site .wrap,footer.site a{color:#FFFFFF;}
-footer.site .wrap{opacity:1;}
-.pill-toggle button.on{background:#12313A;color:#FFFFFF;}
-.toast{background:#12313A;color:#FFFFFF;}
-.contact-btn,.add-cart-btn{background:#F5AD27;color:#12313A;}
-.contact-btn:hover,.add-cart-btn:hover{background:#D9910D;color:#12313A;}
-.btn-primary,.btn-sell{color:#12313A;}
+/* Identidad visual — paleta de referencia Mercado Norte Sur */
+footer.site{background:var(--forest);color:#D7DFD9;}
+footer.site .wrap{color:#8A968E;opacity:1;}
+footer.site a{color:#D7DFD9;}
+.pill-toggle button.on{background:var(--ink);color:#fff;}
+.toast{background:var(--ink);color:#fff;}
+.contact-btn,.add-cart-btn{background:var(--rust);color:#fff;}
+.contact-btn:hover,.add-cart-btn:hover{background:var(--rust-dark);color:#fff;}
+.btn-primary,.btn-sell{color:#fff;}
