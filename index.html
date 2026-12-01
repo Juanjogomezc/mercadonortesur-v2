@@ -854,6 +854,7 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#D3E4E8!
     const labels=config.categoryLabels||{};
     Object.assign(CAT_LABELS,labels);
     document.querySelectorAll(".cat-nav a[data-cat]").forEach(a=>{if(labels[a.dataset.cat])a.textContent=labels[a.dataset.cat];});
+    document.querySelectorAll(".drawer-cats a[data-cat]").forEach(a=>{const key=a.dataset.cat;if(labels[key]){const count=a.querySelector("span");a.textContent=labels[key]+" ";if(count)a.appendChild(count);}});
     document.querySelectorAll("#catStrip .cat-chip[data-cat]").forEach(chip=>{const name=chip.querySelector(".name");if(name&&labels[chip.dataset.cat])name.textContent=labels[chip.dataset.cat];});
     const messages=(config.announcementMessages||[]).filter(Boolean),bar=document.getElementById("announcementBar");
     if(bar&&messages.length){let n=0;bar.textContent=messages[0];if(messages.length>1)setInterval(()=>{n=(n+1)%messages.length;bar.textContent=messages[n];},5000);}
@@ -1091,8 +1092,8 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#D3E4E8!
 
   (async () => {
     try {
-      const siteContent = await fetchSiteContent();
-      window.mnsApplySiteContent?.(siteContent);
+      try { const siteContent = await fetchSiteContent(); window.mnsApplySiteContent?.(siteContent); }
+      catch (contentError) { console.warn("No se pudo cargar la personalización del sitio; se mantienen los textos predeterminados:", contentError); }
       const hero = await fetchHeroSlides();
       if (window.mnsRenderHero) window.mnsRenderHero(hero);
       const list = await fetchApprovedListings();
