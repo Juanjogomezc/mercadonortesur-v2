@@ -555,7 +555,7 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#D3E4E8!
 </head>
 <body>
 
-<div class="announce">🚚 <b>Envío gratis</b> en compras sobre $50.000 · Devolución fácil en 15 días</div>
+<div class="announce" id="announcementBar">🚚 Envío gratis en compras sobre $50.000 · Devolución fácil en 15 días</div>
 
 <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
 <aside class="cat-drawer" id="catDrawer">
@@ -778,7 +778,7 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#D3E4E8!
 
 <footer>
   <div class="wrap">
-    <div class="footer-grid">
+    <div class="footer-grid" id="siteFooterGrid">
       <div class="footer-brand">
         <a href="#" class="logo" data-cat="all">
           <span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 20L9 8L13 15L16 10L21 20H3Z" fill="white"/></svg></span>
@@ -849,6 +849,22 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#D3E4E8!
     servicios: 'Servicios y arriendos'
   };
 
+  window.mnsApplySiteContent = function(config){
+    if(!config)return;
+    const labels=config.categoryLabels||{};
+    Object.assign(CAT_LABELS,labels);
+    document.querySelectorAll(".cat-nav a[data-cat]").forEach(a=>{if(labels[a.dataset.cat])a.textContent=labels[a.dataset.cat];});
+    document.querySelectorAll("#catStrip .cat-chip[data-cat]").forEach(chip=>{const name=chip.querySelector(".name");if(name&&labels[chip.dataset.cat])name.textContent=labels[chip.dataset.cat];});
+    const messages=(config.announcementMessages||[]).filter(Boolean),bar=document.getElementById("announcementBar");
+    if(bar&&messages.length){let n=0;bar.textContent=messages[0];if(messages.length>1)setInterval(()=>{n=(n+1)%messages.length;bar.textContent=messages[n];},5000);}
+    const groups=config.footerGroups||[],footer=document.getElementById("siteFooterGrid");
+    if(footer&&groups.length){
+      const brand=footer.querySelector(".footer-brand");
+      const safeHref=value=>/^(javascript:|data:)/i.test(String(value||""))?"#":String(value||"#");
+      footer.innerHTML=(brand?brand.outerHTML:"")+groups.map(group=>'<div class="footer-col"><h4>'+esc(group.title)+'</h4><ul>'+((group.links||[]).map(link=>'<li><a href="'+esc(safeHref(link.url))+'"'+(link.action==="all"?' data-footer-action="all"':'')+'>'+esc(link.label)+'</a></li>').join(""))+'</ul></div>').join("");
+      footer.querySelectorAll('[data-footer-action="all"]').forEach(link=>link.addEventListener("click",e=>{e.preventDefault();window.selectCategory?.("all");}));
+    }
+  };
   let PRODUCTS = [];
 
   let currentCat = 'all';
@@ -1054,7 +1070,7 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#D3E4E8!
 
 
 <script type="module">
-  import { watchUser, logout, fetchApprovedListings, safeUrl, fetchFavoriteIds, toggleFavorite, fetchHeroSlides } from "./assets/firebase.js";
+  import { watchUser, logout, fetchApprovedListings, safeUrl, fetchFavoriteIds, toggleFavorite, fetchHeroSlides, fetchSiteContent } from "./assets/firebase.js";
 
   // El catálogo público se alimenta exclusivamente desde publicaciones aprobadas en Firestore.
 
@@ -1075,6 +1091,8 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#D3E4E8!
 
   (async () => {
     try {
+      const siteContent = await fetchSiteContent();
+      window.mnsApplySiteContent?.(siteContent);
       const hero = await fetchHeroSlides();
       if (window.mnsRenderHero) window.mnsRenderHero(hero);
       const list = await fetchApprovedListings();
