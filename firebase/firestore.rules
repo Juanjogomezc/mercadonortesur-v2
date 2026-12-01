@@ -109,8 +109,24 @@ service cloud.firestore {
 
     // Configuración pública del sitio: lectura abierta, cambios solo por admins.
     match /siteSettings/{settingId} {
-      allow read: if settingId == 'homepage';
-      allow create, update: if settingId == 'homepage' && isAdmin();
+      allow read: if settingId in ['homepage', 'siteContent'];
+      allow create, update: if settingId in ['homepage', 'siteContent'] && isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // ---------- Páginas informativas editables ----------
+    // Visitantes leen solo páginas publicadas; escritura exclusiva de administradores.
+    match /contentPages/{slug} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.slug == slug
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 140
+        && request.resource.data.description is string
+        && request.resource.data.content is string
+        && request.resource.data.content.size() <= 50000
+        && request.resource.data.status in ['draft', 'published'];
       allow delete: if isAdmin();
     }
 

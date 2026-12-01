@@ -729,3 +729,63 @@ export async function fetchFavoriteListings(uid) {
   const listings = await Promise.all(ids.map(id => fetchListing(id).catch(() => null)));
   return listings.filter(item => item && item.status === "approved");
 }
+
+/* ---------- Editor del contenido general del sitio ---------- */
+const DEFAULT_SITE_CONTENT = {
+ announcementMessages:["🚚 Envío gratis en compras sobre $50.000 · Devolución fácil en 15 días"],
+ categoryLabels:{all:"Todos",camping:"Camping",escalada:"Escalada",trekking:"Trekking",surf:"Surf",pesca:"Pesca",ciclismo:"Ciclismo",nieve:"Nieve",navegacion:"Navegación",servicios:"Servicios y arriendos"},
+ footerGroups:[
+  {title:"Marketplace",links:[{label:"Explorar productos",url:"#",action:"all"},{label:"Categorías",url:"#catStrip"},{label:"Ofertas",url:"#productGrid"},{label:"Nuevos productos",url:"#productGrid"}]},
+  {title:"Vendedores",links:[{label:"Comenzar a vender",url:"cuenta/publicar.html"},{label:"Centro de vendedores",url:"cuenta/dashboard.html"},{label:"Comisiones",url:"pagina.html?slug=comisiones"},{label:"Guía de envíos",url:"pagina.html?slug=guia-de-envios"}]},
+  {title:"Empresa",links:[{label:"Sobre nosotros",url:"pagina.html?slug=sobre-nosotros"},{label:"Blog",url:"blog.html"},{label:"Prensa",url:"pagina.html?slug=prensa"},{label:"Trabaja con nosotros",url:"pagina.html?slug=trabaja-con-nosotros"}]},
+  {title:"Soporte",links:[{label:"Centro de ayuda",url:"pagina.html?slug=centro-de-ayuda"},{label:"Contacto",url:"pagina.html?slug=contacto"},{label:"Términos y condiciones",url:"pagina.html?slug=terminos-y-condiciones"},{label:"Política de privacidad",url:"pagina.html?slug=politica-de-privacidad"}]}
+ ]
+};
+export async function fetchSiteContent(){
+ const snap=await getDoc(doc(db,"siteSettings","siteContent"));
+ if(!snap.exists())return JSON.parse(JSON.stringify(DEFAULT_SITE_CONTENT));
+ const data=snap.data()||{};
+ return {announcementMessages:Array.isArray(data.announcementMessages)?data.announcementMessages:DEFAULT_SITE_CONTENT.announcementMessages,categoryLabels:{...DEFAULT_SITE_CONTENT.categoryLabels,...(data.categoryLabels||{})},footerGroups:Array.isArray(data.footerGroups)?data.footerGroups:DEFAULT_SITE_CONTENT.footerGroups};
+}
+export async function saveSiteContent(content,user,profile){
+ if(!user||profile?.role!=="admin")throw new Error("Solo un administrador puede editar el contenido del sitio.");
+ const messages=(content.announcementMessages||[]).map(v=>String(v||"").trim().slice(0,180)).filter(Boolean).slice(0,8);
+ if(!messages.length)throw new Error("Agrega al menos un mensaje para la barra superior.");
+ const keys=["all","camping","escalada","trekking","surf","pesca","ciclismo","nieve","navegacion","servicios"],labels={};
+ for(const key of keys){const value=String(content.categoryLabels?.[key]||"").trim().slice(0,40);if(!value)throw new Error("Completa el nombre de todas las categorías.");labels[key]=value;}
+ const groups=(content.footerGroups||[]).slice(0,4).map(group=>({title:String(group.title||"").trim().slice(0,50),links:(group.links||[]).slice(0,8).map(link=>({label:String(link.label||"").trim().slice(0,70),url:String(link.url||"#").trim().slice(0,300),action:String(link.action||"").slice(0,30)}))}));
+ if(groups.length!==4||groups.some(g=>!g.title||g.links.some(l=>!l.label||!l.url)))throw new Error("Revisa los títulos y enlaces del pie de página.");
+ await setDoc(doc(db,"siteSettings","siteContent"),{announcementMessages:messages,categoryLabels:labels,footerGroups:groups,updatedAt:serverTimestamp(),updatedBy:user.uid});
+ return {announcementMessages:messages,categoryLabels:labels,footerGroups:groups};
+}
+export async function ensureDefaultContentPages(user,profile){
+ if(!user||profile?.role!=="admin")throw new Error("Solo un administrador puede preparar las páginas del sitio.");
+ const defaults=[
+  ["comisiones","Comisiones"],["guia-de-envios","Guía de envíos"],["sobre-nosotros","Sobre nosotros"],["prensa","Prensa"],
+  ["trabaja-con-nosotros","Trabaja con nosotros"],["centro-de-ayuda","Centro de ayuda"],["contacto","Contacto"],
+  ["terminos-y-condiciones","Términos y condiciones"],["politica-de-privacidad","Política de privacidad"]
+ ];
+ for(const [slug,title] of defaults){
+  const pageRef=doc(db,"contentPages",slug),snap=await getDoc(pageRef);
+  if(!snap.exists())await setDoc(pageRef,{slug,title,description:"Completa una breve descripción desde el administrador.",content:"Esta página está creada como borrador. Edita este texto desde Administración → Contenido del sitio y publícala cuando esté lista.",status:"draft",createdAt:serverTimestamp(),updatedAt:serverTimestamp(),updatedBy:user.uid});
+ }
+}
+export async function fetchContentPages(){
+ const snap=await getDocs(collection(db,"contentPages"));
+ return snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.title||"").localeCompare(String(b.title||""),"es"));
+}
+export async function fetchPublishedContentPage(slug){
+ const key=String(slug||"").toLowerCase();
+ if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(key))return null;
+ const snap=await getDoc(doc(db,"contentPages",key));
+ if(!snap.exists())return null;
+ const data=snap.data();return data.status==="published"?{id:snap.id,...data}:null;
+}
+export async function saveContentPage(page,user,profile){
+ if(!user||profile?.role!=="admin")throw new Error("Solo un administrador puede editar páginas.");
+ const slug=String(page.slug||"").trim().toLowerCase(),title=String(page.title||"").trim().slice(0,140),description=String(page.description||"").trim().slice(0,300),content=String(page.content||"").trim().slice(0,50000),status=page.status==="draft"?"draft":"published";
+ if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))throw new Error("La URL debe usar minúsculas, números y guiones.");
+ if(title.length<3||!content)throw new Error("Completa un título y el contenido de la página.");
+ await setDoc(doc(db,"contentPages",slug),{title,slug,description,content,status,updatedAt:serverTimestamp(),updatedBy:user.uid,createdAt:page.createdAt||serverTimestamp()});
+ return {title,slug,description,content,status};
+}
