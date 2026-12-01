@@ -758,6 +758,18 @@ export async function saveSiteContent(content,user,profile){
  await setDoc(doc(db,"siteSettings","siteContent"),{announcementMessages:messages,categoryLabels:labels,footerGroups:groups,updatedAt:serverTimestamp(),updatedBy:user.uid});
  return {announcementMessages:messages,categoryLabels:labels,footerGroups:groups};
 }
+export async function ensureDefaultContentPages(user,profile){
+ if(!user||profile?.role!=="admin")throw new Error("Solo un administrador puede preparar las páginas del sitio.");
+ const defaults=[
+  ["comisiones","Comisiones"],["guia-de-envios","Guía de envíos"],["sobre-nosotros","Sobre nosotros"],["prensa","Prensa"],
+  ["trabaja-con-nosotros","Trabaja con nosotros"],["centro-de-ayuda","Centro de ayuda"],["contacto","Contacto"],
+  ["terminos-y-condiciones","Términos y condiciones"],["politica-de-privacidad","Política de privacidad"]
+ ];
+ for(const [slug,title] of defaults){
+  const pageRef=doc(db,"contentPages",slug),snap=await getDoc(pageRef);
+  if(!snap.exists())await setDoc(pageRef,{slug,title,description:"Completa una breve descripción desde el administrador.",content:"Esta página está creada como borrador. Edita este texto desde Administración → Contenido del sitio y publícala cuando esté lista.",status:"draft",createdAt:serverTimestamp(),updatedAt:serverTimestamp(),updatedBy:user.uid});
+ }
+}
 export async function fetchContentPages(){
  const snap=await getDocs(collection(db,"contentPages"));
  return snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.title||"").localeCompare(String(b.title||""),"es"));
