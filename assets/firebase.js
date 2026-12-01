@@ -735,7 +735,7 @@ const DEFAULT_SITE_CONTENT = {
  announcementMessages:["🚚 Envío gratis en compras sobre $50.000 · Devolución fácil en 15 días"],
  categoryLabels:{all:"Todos",camping:"Camping",escalada:"Escalada",trekking:"Trekking",surf:"Surf",pesca:"Pesca",ciclismo:"Ciclismo",nieve:"Nieve",navegacion:"Navegación",servicios:"Servicios y arriendos"},
  footerGroups:[
-  {title:"Marketplace",links:[{label:"Explorar productos",url:"#",action:"all"},{label:"Categorías",url:"#categorias"},{label:"Ofertas",url:"#ofertas"},{label:"Nuevos productos",url:"#nuevos"}]},
+  {title:"Marketplace",links:[{label:"Explorar productos",url:"#",action:"all"},{label:"Categorías",url:"#catStrip"},{label:"Ofertas",url:"#productGrid"},{label:"Nuevos productos",url:"#productGrid"}]},
   {title:"Vendedores",links:[{label:"Comenzar a vender",url:"cuenta/publicar.html"},{label:"Centro de vendedores",url:"cuenta/dashboard.html"},{label:"Comisiones",url:"pagina.html?slug=comisiones"},{label:"Guía de envíos",url:"pagina.html?slug=guia-de-envios"}]},
   {title:"Empresa",links:[{label:"Sobre nosotros",url:"pagina.html?slug=sobre-nosotros"},{label:"Blog",url:"blog.html"},{label:"Prensa",url:"pagina.html?slug=prensa"},{label:"Trabaja con nosotros",url:"pagina.html?slug=trabaja-con-nosotros"}]},
   {title:"Soporte",links:[{label:"Centro de ayuda",url:"pagina.html?slug=centro-de-ayuda"},{label:"Contacto",url:"pagina.html?slug=contacto"},{label:"Términos y condiciones",url:"pagina.html?slug=terminos-y-condiciones"},{label:"Política de privacidad",url:"pagina.html?slug=politica-de-privacidad"}]}
