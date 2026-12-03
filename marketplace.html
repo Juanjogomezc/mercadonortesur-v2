@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#223B2C">
+<title>Mercado Norte Sur — Marketplace</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+
+  :root{
+    --bg: #FFFFFF;
+    --bg-subtle: #F6F4EF;
+    --ink: #1B1A17;
+    --ink-soft: #635E55;
+    --ink-faint: #96907F;
+    --rust: #D2551F;
+    --rust-dark: #B5461A;
+    --forest: #D2551F;
+    --forest-soft: #DCE6DD;
+    --line: #E7E2D8;
+    --card-bg: #FFFFFF;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(27,26,23,0.04), 0 8px 24px rgba(27,26,23,0.05);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Roboto', -apple-system, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none; cursor:pointer;}
+  ul{list-style:none; margin:0; padding:0;}
+  img{max-width:100%; display:block;}
+
+  .price{font-family:'Roboto', sans-serif; font-weight:600; letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:'Roboto', sans-serif;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    font-weight:600;
+  }
+  h1,h2,h3{font-family:'Roboto', sans-serif; margin:0; letter-spacing:-0.01em;}
+
+  .wrap{max-width:1280px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- ANNOUNCEMENT BAR ---------- */
+  .announce{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:36px;
+    width:100%;
+    overflow:hidden;
+    background:#223B2C;
+    color:#FFFFFF;
+    font-size:13px;
+    font-weight:600;
+    text-align:center;
+    padding:8px 16px;
+    letter-spacing:0.035em;
+    line-height:1.3;
+    border-bottom:2px solid #D2551F;
+  }
+  .announce-text{display:inline-block;white-space:pre-wrap;}
+  .announce-letter{
+    display:inline-block;
+    opacity:0;
+    animation:announceLetterIn .48s cubic-bezier(.2,.75,.25,1) forwards;
+    will-change:transform,opacity;
+  }
+  @keyframes announceLetterIn{
+    from{opacity:0;transform:translateY(9px);filter:blur(3px);}
+    to{opacity:1;transform:translateY(0);filter:blur(0);}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .announce-letter{opacity:1;animation:none;filter:none;transform:none;}
+  }
+  .announce::before,
+  .announce::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:#D2551F;
+    transform:translateY(-50%);
+  }
+  .announce::before{left:18px;}
+  .announce::after{right:18px;}
+  @media(max-width:680px){
+    .announce{min-height:34px;font-size:11.5px;padding:8px 28px;letter-spacing:.02em;}
+    .announce::before{left:10px;}
+    .announce::after{right:10px;}
+  }
+   .announce b{color:#1B1A17;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-top{
+    display:flex; align-items:center; gap:28px;
+    padding:14px 32px;
+    max-width:1280px; margin:0 auto;
+  }
+  .logo{display:flex; align-items:center; gap:9px; font-weight:700; font-size:18px; flex-shrink:0;}
+  .logo-mark{
+    width:30px; height:30px; border-radius:8px;
+    background:var(--rust);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .search-bar{
+    flex:1; display:flex; align-items:center;
+    background:var(--bg-subtle);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:0 14px;
+    height:42px;
+    max-width:620px;
+  }
+  .search-bar input{
+    border:none; background:transparent; outline:none;
+    font-family:'Roboto',sans-serif; font-size:14px; flex:1; color:var(--ink);
+  }
+  .search-bar input::placeholder{color:var(--ink-faint);}
+  .header-actions{display:flex; align-items:center; gap:18px; flex-shrink:0;}
+  .icon-btn{
+    display:flex; align-items:center; gap:6px;
+    font-size:13.5px; font-weight:600; color:var(--ink);
+    position:relative;
+  }
+  .cart-dot{
+    position:absolute; top:-6px; right:-9px;
+    background:var(--rust); color:#1B1A17; font-size:9.5px; font-weight:700;
+    width:15px; height:15px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .btn-sell{
+    background:var(--rust); color:#1B1A17; font-weight:700; font-size:13.5px;
+    padding:10px 18px; border-radius:7px;
+    display:flex; align-items:center; gap:7px;
+    transition:background .15s ease;
+    border:none; font-family:'Roboto',sans-serif;
+  }
+   .btn-sell:hover{background:var(--rust-dark); color:#1B1A17;}
+
+  .cat-nav{
+    border-top:1px solid var(--line);
+    display:flex; align-items:center; gap:2px;
+    max-width:1280px; margin:0 auto; padding:0 32px;
+    overflow-x:auto;
+  }
+  .cat-nav a{
+    font-size:13px; font-weight:600; color:var(--ink-soft);
+    padding:11px 14px; white-space:nowrap;
+    border-bottom:2px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .cat-nav a:hover{color:var(--rust); border-color:var(--rust);}
+  .cat-nav a.active{color:var(--ink); border-color:var(--ink);}
+
+  /* ---------- BUTTONS (reused across sections) ---------- */
+  .btn-primary{
+    background:var(--rust); color:#1B1A17; font-weight:700; font-size:14px;
+    padding:12px 20px; border-radius:7px; display:inline-flex; align-items:center; gap:8px;
+    border:none; font-family:'Roboto',sans-serif; cursor:pointer;
+  }
+   .btn-primary:hover{background:var(--rust-dark); color:#1B1A17;}
+  .btn-ghost{
+    background:transparent; color:var(--ink); font-weight:700; font-size:14px;
+    padding:12px 20px; border-radius:7px; border:1.5px solid var(--ink); cursor:pointer;
+  }
+  .tag{
+    font-size:12.5px; font-weight:600; color:var(--ink-soft);
+    border:1px solid var(--line); background:#fff;
+    padding:6px 12px; border-radius:100px;
+  }
+
+  /* ---------- HERO CAROUSEL ---------- */
+  .hero-carousel{
+    position:relative; overflow:hidden; background:var(--bg-subtle);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-carousel[hidden]{display:none!important;}
+  .hero-track{position:relative; width:100%; aspect-ratio:1920/650; max-height:520px; overflow:hidden; background:#1B1A17;}
+  .hero-slide{
+    position:absolute; inset:0; height:100%; display:flex; opacity:0; pointer-events:none;
+    transition:opacity .45s ease;
+  }
+  .hero-slide.active{opacity:1; pointer-events:auto;}
+  .hero-slide .h-img{flex:1; position:relative; overflow:hidden; height:100%;}
+  .hero-slide .h-img img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; display:block;}
+  .hero-slide .h-img img{object-position:var(--hero-position,50% 50%);}
+  @media(max-width:680px){.hero-slide .h-img img{object-position:var(--hero-position-mobile,var(--hero-position,50% 50%));}}
+  .hero-copy{
+    position:absolute; inset:0; z-index:2;
+    display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start;
+    padding:0 6% 36px; gap:10px;
+    background:linear-gradient(0deg, rgba(10,12,8,0.78) 0%, rgba(10,12,8,0.42) 42%, rgba(10,12,8,0) 72%);
+  }
+  .hero-copy .eyebrow-pill{
+    display:inline-flex; align-items:center; gap:6px; background:var(--rust); color:#1B1A17;
+    font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+    padding:5px 11px; border-radius:5px;
+  }
+  .hero-copy .brand{
+    font-family:'Roboto', sans-serif; font-weight:900; font-size:44px; color:#fff;
+    letter-spacing:-0.01em; line-height:1; text-transform:uppercase;
+  }
+  .hero-copy .tagline{font-size:16px; font-weight:500; color:#F6F4EF; line-height:1.3;}
+  .hero-copy .btn-hero{
+    margin-top:6px; background:#fff; color:var(--ink); font-weight:700; font-size:14px;
+    padding:12px 22px; border-radius:6px; border:none; cursor:pointer;
+  }
+  .hero-copy .btn-hero:hover{background:#F6F4EF;}
+
+  .hero-arrow{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:5;
+    width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.9);
+    border:none; display:flex; align-items:center; justify-content:center; cursor:pointer;
+    color:var(--ink); transition:background .15s ease;
+  }
+  .hero-arrow:hover{background:#fff;}
+  .hero-arrow.prev{left:16px;}
+  .hero-arrow.next{right:16px;}
+
+  .hero-dots{
+    position:absolute; bottom:16px; left:50%; transform:translateX(-50%); z-index:5;
+    display:flex; gap:7px;
+  }
+  .hero-dot{
+    width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.45); border:none; cursor:pointer;
+    padding:0; transition:background .15s ease, width .15s ease;
+  }
+  .hero-dot.active{background:#fff; width:20px; border-radius:4px;}
+
+  /* ---------- QUICK CATEGORY ROW ---------- */
+  section{padding:44px 0;}
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom:22px; gap:16px;
+  }
+  .section-head h2{font-size:24px;}
+  .section-head .see-all{
+    font-size:13px; font-weight:700; color:var(--rust);
+    display:flex; align-items:center; gap:5px; white-space:nowrap;
+    background:none; border:none; font-family:'Roboto',sans-serif; cursor:pointer;
+  }
+
+  .cat-strip{
+    display:grid; grid-template-columns:repeat(9,1fr); gap:10px;
+  }
+  .cat-chip{
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    padding:16px 8px; border:1px solid var(--line); border-radius:9px;
+    background:#fff; transition:border-color .15s ease, transform .15s ease;
+    text-align:center;
+  }
+  .cat-chip:hover{border-color:var(--rust); transform:translateY(-2px);}
+  .cat-chip.active{border-color:var(--rust); background:#FFF4D9;}
+  .cat-chip .ic{
+    width:34px; height:34px; border-radius:8px;
+    background:var(--bg-subtle);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--rust);
+  }
+  .cat-chip .name{font-size:12.5px; font-weight:700;}
+  .cat-chip .count{font-size:11px; color:var(--ink-faint); font-family:'Roboto',sans-serif;}
+
+  /* ---------- PRODUCT GRID ---------- */
+  .filters-row{
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+    flex-wrap:wrap;
+  }
+  .chip-filter{
+    font-size:12.5px; font-weight:600; padding:7px 13px; border-radius:100px;
+    border:1px solid var(--line); color:var(--ink-soft); display:flex; align-items:center; gap:6px;
+    background:#fff; cursor:pointer; font-family:'Roboto',sans-serif;
+  }
+  .chip-filter.on{background:var(--ink); color:#fff; border-color:var(--ink);}
+
+  .product-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:18px;
+  }
+  .empty-state{
+    border:1px dashed var(--line); border-radius:var(--radius);
+    padding:50px 20px; text-align:center; color:var(--ink-soft);
+    grid-column:1/-1; font-size:14px;
+  }
+  .p-card{
+    border:1px solid var(--line); border-radius:var(--radius);
+    background:var(--card-bg); overflow:hidden;
+    transition:box-shadow .18s ease, transform .18s ease, border-color .18s ease;
+    display:flex; flex-direction:column;
+  }
+  .p-card:hover{box-shadow:var(--shadow); transform:translateY(-3px); border-color:#DCD5C6;}
+  .p-media{
+    aspect-ratio:1/1; position:relative; overflow:hidden;
+    background:#F1F3F3;
+  }
+  .p-media img{width:100%; height:100%; object-fit:contain; padding:8px;}
+  .p-badge{
+    position:absolute; top:10px; left:10px; z-index:2;
+    font-size:10.5px; font-weight:700; font-family:'Roboto',sans-serif;
+    padding:4px 8px; border-radius:5px; letter-spacing:0.02em;
+  }
+  .p-badge.usado{background:#EFE9DA; color:var(--ink-soft);}
+  .p-badge.nuevo{background:var(--forest-soft); color:var(--forest);}
+   .p-badge.servicio{background:#D2551F; color:#1B1A17;}
+  .p-fav{
+    position:absolute; top:10px; right:10px; z-index:2;
+    width:28px; height:28px; border-radius:50%;
+    background:rgba(255,255,255,0.9); display:flex; align-items:center; justify-content:center;
+    color:var(--ink-soft);
+  }
+  .p-body{padding:13px 14px 15px;}
+  .p-cat{font-size:10.5px; color:var(--ink-faint); font-weight:600; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px;}
+  .p-name{font-size:14px; font-weight:600; margin-bottom:8px; line-height:1.3;}
+  .p-price-row{display:flex; align-items:baseline; gap:8px; margin-bottom:9px;}
+  .p-price{font-size:17px;}
+  .p-price-old{font-size:12.5px; color:var(--ink-faint); text-decoration:line-through;}
+  .p-unit{font-size:11.5px; color:var(--ink-faint); font-weight:600; margin-left:2px;}
+  .p-seller{
+    display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--ink-soft);
+    border-top:1px solid var(--line); padding-top:9px;
+  }
+  .p-seller .dot{width:6px; height:6px; border-radius:50%; background:var(--forest); flex-shrink:0;}
+
+  /* ---------- TRUST ROW ---------- */
+  .trust-row{
+    background:var(--bg-subtle); border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:0;
+  }
+  .trust-inner{
+    max-width:1280px; margin:0 auto; padding:22px 32px;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+  }
+  .trust-item{display:flex; align-items:center; gap:11px;}
+  .trust-item .ic{color:var(--rust); flex-shrink:0;}
+  .trust-item .t{font-size:13px; font-weight:700;}
+  .trust-item .d{font-size:11.5px; color:var(--ink-soft);}
+
+  /* ---------- SELLER BAND ---------- */
+  .seller-band{
+    background:#fff; padding:56px 0;
+  }
+  .seller-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;
+  }
+  .seller-copy .eyebrow{margin-bottom:10px; display:block;}
+  .seller-copy h2{font-size:30px; line-height:1.15; margin-bottom:14px;}
+  .seller-copy p{font-size:14.5px; color:var(--ink-soft); line-height:1.6; margin-bottom:20px; max-width:440px;}
+  .seller-list{display:flex; flex-direction:column; gap:11px; margin-bottom:26px;}
+  .seller-list li{display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:500;}
+  .seller-list .ic{
+    width:22px; height:22px; border-radius:6px; background:var(--forest-soft); color:var(--forest);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .seller-ctas{display:flex; gap:12px;}
+
+  .stat-card{
+    background:var(--forest); border-radius:14px; padding:26px;
+    display:grid; grid-template-columns:1fr 1fr; gap:1px;
+    position:relative; overflow:hidden;
+  }
+  .stat-card::before{
+    content:''; position:absolute; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg fill='none' stroke='%231B1A17' stroke-width='1' opacity='0.10'%3E%3Ccircle cx='150' cy='150' r='60'/%3E%3Ccircle cx='150' cy='150' r='100'/%3E%3Ccircle cx='150' cy='150' r='140'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:300px;
+  }
+  .stat{padding:14px; position:relative; z-index:1;}
+  .stat .num{font-family:'Roboto',sans-serif; font-size:26px; color:#1B1A17; font-weight:600;}
+  .stat .lbl{font-size:11.5px; color:#635E55; margin-top:2px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#223B2C; color:#FFFFFF; padding:52px 0 0;}
+  .footer-grid{
+    display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:32px;
+    padding-bottom:40px; border-bottom:1px solid rgba(27,26,23,0.18);
+  }
+  .footer-brand .logo{color:#1B1A17; margin-bottom:10px;}
+  .footer-brand p{font-size:13px; line-height:1.6; color:#635E55; max-width:260px; margin-bottom:16px;}
+  .footer-col h4{font-family:'Roboto',sans-serif; font-size:12.5px; font-weight:700; color:#1B1A17; margin-bottom:14px; letter-spacing:0.02em;}
+  .footer-col ul{display:flex; flex-direction:column; gap:9px;}
+  .footer-col a{font-size:13px; color:#635E55;}
+  .footer-col a:hover{color:#1B1A17;}
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 0; font-size:12px; color:#635E55;
+  }
+  .social{display:flex; gap:10px;}
+  .social a{
+    width:30px; height:30px; border-radius:50%; background:rgba(27,26,23,0.10);
+    display:flex; align-items:center; justify-content:center; color:#1B1A17;
+  }
+
+  .mock-note{
+    max-width:1280px; margin:0 auto; padding:10px 32px;
+    font-size:11.5px; color:var(--ink-faint); text-align:center;
+  }
+
+  @media (max-width:960px){
+    .hero-track{height:auto;}
+    .hero-copy .brand{font-size:34px;}
+    .cat-strip{grid-template-columns:repeat(4,1fr);}
+    .product-grid{grid-template-columns:repeat(2,1fr);}
+    .trust-inner{grid-template-columns:repeat(2,1fr);}
+    .seller-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:repeat(2,1fr);}
+  }
+
+  /* ---------- MOBILE (phones) ---------- */
+  @media (max-width:680px){
+    .wrap{padding:0 16px;}
+    .announce{font-size:11px; padding:6px 10px;}
+
+    .header-top{
+      flex-wrap:wrap; gap:10px 14px; padding:12px 16px;
+    }
+    .logo{font-size:16px; order:1;}
+    .header-actions{order:2; margin-left:auto; gap:12px;}
+    .search-bar{order:3; width:100%; max-width:none; flex-basis:100%;}
+    .lbl-text{display:none;}
+    .icon-btn{padding:6px; }
+    .btn-sell{padding:9px 12px;}
+
+    .cat-nav{padding:0 16px 2px; -ms-overflow-style:none; scrollbar-width:none;}
+    .cat-nav::-webkit-scrollbar{display:none;}
+    .cat-nav a{padding:9px 11px; font-size:12.5px;}
+
+    .hero-track{height:auto;}
+    .hero-copy{
+      padding:0 18px 20px; gap:6px;
+    }
+    .hero-copy .brand{font-size:26px;}
+    .hero-copy .tagline{font-size:13.5px;}
+    .hero-copy .btn-hero{padding:10px 16px; font-size:12.5px;}
+    .hero-arrow{width:32px; height:32px;}
+
+    section{padding:30px 0;}
+    .section-head{margin-bottom:16px;}
+    .section-head h2{font-size:19px;}
+
+    .cat-strip{
+      display:flex; overflow-x:auto; gap:8px; grid-template-columns:none;
+      -ms-overflow-style:none; scrollbar-width:none; margin:0 -16px; padding:0 16px 4px;
+    }
+    .cat-strip::-webkit-scrollbar{display:none;}
+    .cat-chip{flex:0 0 84px; padding:12px 6px;}
+    .cat-chip .name{font-size:11.5px;}
+
+    .filters-row{
+      flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px;
+      -ms-overflow-style:none; scrollbar-width:none; margin:0 -16px; padding-left:16px; padding-right:16px;
+    }
+    .filters-row::-webkit-scrollbar{display:none;}
+    .chip-filter{flex-shrink:0;}
+
+    .product-grid{grid-template-columns:repeat(2,1fr); gap:11px;}
+    .p-name{font-size:13px;}
+    .p-price{font-size:15px;}
+    .p-body{padding:10px 11px 12px;}
+
+    .trust-inner{grid-template-columns:1fr 1fr; gap:14px; padding:16px;}
+    .trust-item{gap:8px;}
+    .trust-item .t{font-size:12px;}
+    .trust-item .d{font-size:10.5px;}
+
+    .seller-band{padding:36px 0;}
+    .seller-copy h2{font-size:24px;}
+    .seller-ctas{flex-direction:column;}
+    .seller-ctas .btn-primary, .seller-ctas .btn-ghost{width:100%; justify-content:center;}
+    .stat-card{grid-template-columns:1fr 1fr; padding:18px;}
+    .stat .num{font-size:20px;}
+
+    .footer-grid{grid-template-columns:1fr 1fr; gap:22px 16px;}
+    .footer-bottom{flex-direction:column; gap:6px; text-align:center;}
+  }
+
+  @media (max-width:420px){
+    .footer-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- HAMBURGER + DRAWER (categorías) ---------- */
+  .hamburger-btn{
+    display:none; background:none; border:none; padding:6px; margin-right:2px; color:var(--ink); cursor:pointer;
+  }
+  .drawer-overlay, .sheet-overlay{
+    display:none; position:fixed; inset:0; background:rgba(20,18,14,0.45); z-index:120;
+  }
+  .drawer-overlay.open, .sheet-overlay.open{display:block;}
+  .cat-drawer{
+    position:fixed; top:0; left:0; height:100vh; width:82%; max-width:320px; background:#fff; z-index:121;
+    transform:translateX(-100%); transition:transform .22s ease; overflow-y:auto; padding:18px 16px 30px;
+    box-shadow:0 0 30px rgba(0,0,0,0.15);
+  }
+  .cat-drawer.open{transform:translateX(0);}
+  .drawer-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
+  .drawer-close{background:none; border:none; color:var(--ink-soft); padding:6px; cursor:pointer;}
+  .drawer-account-row{display:flex; gap:8px; margin-bottom:20px;}
+  .drawer-account-row a{padding:9px 10px; font-size:12.5px;}
+  .drawer-section-label{
+    font-family:'Roboto',sans-serif; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--ink-faint); margin:18px 4px 8px;
+  }
+  .drawer-cats{display:flex; flex-direction:column;}
+  .drawer-cats a{
+    display:flex; align-items:center; justify-content:space-between; padding:11px 8px; font-size:14px; font-weight:600;
+    border-bottom:1px solid var(--line);
+  }
+  .drawer-cats a span{font-size:11px; font-weight:600; color:var(--ink-faint); font-family:'Roboto',sans-serif;}
+  .drawer-cats a.active{color:var(--rust);}
+
+  /* ---------- BOTTOM SHEET (filtros) ---------- */
+  .bottom-sheet{
+    position:fixed; left:0; right:0; bottom:0; background:#fff; z-index:121;
+    border-radius:16px 16px 0 0; padding:10px 20px 24px; transform:translateY(100%);
+    transition:transform .22s ease; box-shadow:0 -8px 30px rgba(0,0,0,0.15);
+  }
+  .bottom-sheet.open{transform:translateY(0);}
+  .sheet-handle{width:36px; height:4px; background:var(--line); border-radius:10px; margin:4px auto 14px;}
+  .sheet-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .sheet-head h3{font-size:17px;}
+  .sheet-options{display:flex; flex-direction:column; gap:2px; margin-bottom:18px;}
+  .sheet-option{display:flex; align-items:center; gap:10px; padding:11px 4px; font-size:14px; font-weight:600; border-bottom:1px solid var(--line);}
+  .sheet-option input{width:17px; height:17px; accent-color:var(--rust);}
+
+  .mobile-search-inline{display:none;}
+  .desktop-only{display:flex;}
+  .mobile-filter-bar{display:none;}
+
+  @media (max-width:680px){
+    .hamburger-btn{display:flex;}
+    .header-top{flex-wrap:nowrap; gap:10px;}
+    .search-bar{display:none;}
+    .desktop-only{display:none !important;}
+    .search-toggle-btn{background:none; border:none; padding:6px; cursor:pointer;}
+
+    .mobile-search-inline{
+      display:none; align-items:center; gap:8px; background:var(--bg-subtle); border:1px solid var(--line);
+      border-radius:8px; padding:0 12px; height:40px; margin:0 16px 10px;
+    }
+    .mobile-search-inline.open{display:flex;}
+    .mobile-search-inline input{border:none; background:transparent; outline:none; font-size:14px; flex:1; color:var(--ink);}
+
+    .cat-nav{display:none;}
+
+    .filters-row{display:none;}
+    .mobile-filter-bar{display:flex; gap:8px; margin-bottom:16px;}
+    .sort-btn{
+      flex:1; display:flex; align-items:center; justify-content:center; gap:7px;
+      border:1px solid var(--line); border-radius:8px; padding:10px; font-size:12.5px; font-weight:700;
+      background:#fff; color:var(--ink); cursor:pointer;
+    }
+    #mobileFilterLabel{color:var(--rust);}
+  }
+.p-card{cursor:pointer}.p-fav{position:absolute;top:12px;right:12px;cursor:pointer;z-index:3;border:0;background:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;color:#635E55;box-shadow:0 2px 8px rgba(0,0,0,.12)}.p-fav.is-favorite{color:#D2551F}.p-fav.is-favorite svg{fill:#D2551F}.p-fav:focus-visible{outline:2px solid #D2551F;outline-offset:2px}
+body{font-size:15.5px;line-height:1.55}.announce{font-size:13.5px}.cat-nav a,.icon-btn{font-size:14.5px}
+.search-bar input,.mobile-search-inline input{font-size:16px}.cat-chip .name{font-size:13.5px}.cat-chip .count{font-size:12px}
+.chip-filter{font-size:14px}.p-name{font-size:15px;line-height:1.4}.p-price{font-size:18px}.p-cat{font-size:12px}
+.p-seller{font-size:12.5px;line-height:1.45}.trust-item .t{font-size:14px}.trust-item .d{font-size:12.5px;line-height:1.4}
+.footer-col a,.footer-brand p{font-size:14px;line-height:1.5}
+@media(max-width:680px){.header-top{gap:10px;padding:12px 14px}.logo{font-size:16px}.header-actions{gap:10px}.icon-btn{min-width:36px;min-height:40px;justify-content:center}.hero-track{height:auto;aspect-ratio:3/4;max-height:none}.hero-copy .brand{font-size:28px}.hero-copy .tagline{font-size:15px}.hero-copy .btn-hero{font-size:14px;min-height:44px}section{padding:28px 0}.section-head h2{font-size:21px}.cat-chip{flex-basis:90px;min-height:104px}.cat-chip .name{font-size:12.5px}.product-grid{gap:10px}.p-name{font-size:14px;line-height:1.35}.p-price{font-size:16.5px}.p-body{padding:11px 10px 13px}.p-seller{font-size:11.5px}.trust-inner{gap:16px;padding:18px 16px}.trust-item .t{font-size:13px}.trust-item .d{font-size:12px}.seller-copy p,.seller-list li{font-size:15px;line-height:1.5}.footer-col a{font-size:14px}.btn-primary,.btn-ghost,.btn-sell{min-height:44px;font-size:14px}}
+@media(max-width:380px){.logo{font-size:14px;gap:6px}.header-actions{gap:6px}.p-name{font-size:13.5px}.product-grid{gap:8px}}
+.p-media.no-image{display:grid;place-items:center;background:#F6F4EF;color:#68757A}.p-media.no-image:after{content:'📷 Foto no disponible';font-size:13px;font-weight:600}
+.p-media img{min-width:100%;min-height:100%}.photo-card-placeholder{display:grid;place-items:center;height:100%;font-size:13px;color:var(--ink-soft)}
+
+
+/* Identidad visual 03 — Marketplace dinámico */
+:root{--bg-subtle:#F6F4EF;--ink:#1B1A17;--ink-soft:#635E55;--ink-faint:#96907F;--rust:#D2551F;--rust-dark:#B5461A;--rust-soft:#FBE9DE;--forest:#D2551F;--forest-soft:#DCE6DD;--line:#E7E2D8;}
+footer,footer.site{background:#223B2C!important;color:#FFFFFF!important;}
+footer .footer-brand .logo,footer .footer-col h4,footer .footer-col a,footer .footer-bottom,footer.site a{color:#FFFFFF!important;}
+footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!important;}
+.contact-btn,.add-cart-btn{background:#D2551F!important;color:#223B2C!important;}
+.contact-btn:hover,.add-cart-btn:hover{background:#B5461A!important;color:#223B2C!important;}
+.btn-primary,.btn-sell{color:#223B2C;}
+
+/* Accesibilidad de contraste para controles */
+.pill-toggle button.on{background:#223B2C;color:#FFFFFF;}
+.toast{background:#223B2C;color:#FFFFFF;}
+</style>
+<script src="assets/access-gate.js" data-entry="index.html"></script>
+</head>
+<body>
+
+<div class="announce" id="announcementBar" aria-label="Somos quienes conectamos, desde el Norte al Sur"><span class="announce-text">Somos quienes conectamos · Desde el Norte al Sur</span></div>
+
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<aside class="cat-drawer" id="catDrawer">
+  <div class="drawer-head">
+    <a href="#" class="logo" data-cat="all" onclick="closeDrawer()">
+      <span class="logo-mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 20L9 8L13 15L16 10L21 20H3Z" fill="white"/></svg></span>
+      Mercado Norte Sur
+    </a>
+    <button class="drawer-close" onclick="closeDrawer()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-account-row" id="drawerAccountRow">
+    <a href="auth/login.html" class="btn-ghost" style="flex:1; justify-content:center;">Iniciar sesión</a>
+    <a href="auth/register.html" class="btn-primary" style="flex:1; justify-content:center;">Crear cuenta</a>
+  </div>
+  <div class="drawer-section-label">Categorías</div>
+  <nav class="drawer-cats">
+    <a href="#" class="drawer-cat-link active" data-cat="all" onclick="drawerSelect('all')">Todos los productos</a>
+    <a href="#" class="drawer-cat-link" data-cat="camping" onclick="drawerSelect('camping')">⛺ Camping <span>2.4K</span></a>
+    <a href="#" class="drawer-cat-link" data-cat="escalada" onclick="drawerSelect('escalada')">🧗 Escalada <span>1.8K</span></a>
+    <a href="#" class="drawer-cat-link" data-cat="trekking" onclick="drawerSelect('trekking')">🥾 Trekking <span>3.2K</span></a>
+    <a href="#" class="drawer-cat-link" data-cat="surf" onclick="drawerSelect('surf')">🏄 Surf <span>980</span></a>
+    <a href="#" class="drawer-cat-link" data-cat="pesca" onclick="drawerSelect('pesca')">🎣 Pesca <span>1.5K</span></a>
+    <a href="#" class="drawer-cat-link" data-cat="ciclismo" onclick="drawerSelect('ciclismo')">🚵 Ciclismo <span>2.1K</span></a>
+    <a href="#" class="drawer-cat-link" data-cat="nieve" onclick="drawerSelect('nieve')">❄️ Nieve <span>890</span></a>
+    <a href="#" class="drawer-cat-link" data-cat="navegacion" onclick="drawerSelect('navegacion')">🧭 Navegación <span>620</span></a>
+    <a href="#" class="drawer-cat-link" data-cat="servicios" onclick="drawerSelect('servicios')">🏕️ Servicios y arriendos <span>340</span></a>
+  </nav>
+  <div class="drawer-section-label">Cuenta</div>
+  <nav class="drawer-cats">
+    <a href="auth/login.html" id="drawerSell">Vender un producto</a>
+    <a href="#">Ayuda y contacto</a>
+  </nav>
+</aside>
+
+<div class="sheet-overlay" id="sheetOverlay" onclick="closeSheet()"></div>
+<div class="bottom-sheet" id="filterSheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-head">
+    <h3>Filtrar</h3>
+    <button class="drawer-close" onclick="closeSheet()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="sheet-options">
+    <label class="sheet-option"><input type="radio" name="sheetFilter" value="all" checked> Todos</label>
+    <label class="sheet-option"><input type="radio" name="sheetFilter" value="nuevo"> Nuevo</label>
+    <label class="sheet-option"><input type="radio" name="sheetFilter" value="usado"> Usado</label>
+    <label class="sheet-option"><input type="radio" name="sheetFilter" value="oferta"> Con descuento</label>
+  </div>
+  <button class="btn-primary" style="width:100%; justify-content:center;" onclick="applySheetFilter()">Ver resultados</button>
+</div>
+
+<header>
+  <div class="header-top">
+    <button class="hamburger-btn" onclick="openDrawer()">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a href="#" class="logo" data-cat="all">
+      <span class="logo-mark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 20L9 8L13 15L16 10L21 20H3Z" fill="white"/></svg>
+      </span>
+      Mercado Norte Sur
+    </a>
+    <div class="search-bar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#96907F" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" id="searchInput" placeholder="Buscar carpas, mochilas, botas de trekking...">
+    </div>
+    <div class="header-actions">
+      <a href="cuenta/favoritos.html" class="icon-btn desktop-only" aria-label="Mis favoritos">♡ <span>Favoritos</span></a>
+      <a href="auth/register.html" class="icon-btn desktop-only" id="hdrAccount">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="lbl-text" id="hdrAccountLbl">Crea tu cuenta</span>
+      </a>
+      <button class="icon-btn search-toggle-btn" onclick="toggleMobileSearch()">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <a href="cuenta/carrito.html" class="icon-btn" aria-label="Ver carrito">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-dot">0</span>
+      </a>
+      <a href="auth/login.html" class="btn-sell desktop-only" id="hdrSell">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        <span class="lbl-text">Vender</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="mobile-search-inline" id="mobileSearchInline">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#96907F" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input type="text" id="searchInputMobile" placeholder="Buscar carpas, mochilas, botas...">
+  </div>
+
+  <nav class="cat-nav" id="catNav">
+    <a href="#" class="active" data-cat="all">Todos</a>
+    <a href="#" data-cat="camping">Camping</a>
+    <a href="#" data-cat="escalada">Escalada</a>
+    <a href="#" data-cat="trekking">Trekking</a>
+    <a href="#" data-cat="surf">Surf</a>
+    <a href="#" data-cat="pesca">Pesca</a>
+    <a href="#" data-cat="ciclismo">Ciclismo</a>
+    <a href="#" data-cat="nieve">Nieve</a>
+    <a href="#" data-cat="navegacion">Navegación</a>
+    <a href="#" data-cat="servicios">Servicios y arriendos</a>
+  </nav>
+</header>
+
+<section class="hero-carousel" id="heroCarousel" hidden>
+  <div class="hero-track" id="heroTrack" aria-label="Banners principales"></div>
+</section>
+
+<div class="wrap">
+
+<section>
+  <div class="section-head">
+    <h2>Explora por categoría</h2>
+  </div>
+  <div class="cat-strip" id="catStrip">
+    <div class="cat-chip" data-cat="camping"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18L12 4z"/><path d="M9 13h6"/></svg></div><span class="name">Camping</span><span class="count">2.4K</span></div>
+    <div class="cat-chip" data-cat="escalada"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21l4-13 4 13M5 13l3-9M19 13l-3-9"/></svg></div><span class="name">Escalada</span><span class="count">1.8K</span></div>
+    <div class="cat-chip" data-cat="trekking"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-6 4 4 5-7 4 6"/></svg></div><span class="name">Trekking</span><span class="count">3.2K</span></div>
+    <div class="cat-chip" data-cat="surf"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M4 8c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/></svg></div><span class="name">Surf</span><span class="count">980</span></div>
+    <div class="cat-chip" data-cat="pesca"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div><span class="name">Pesca</span><span class="count">1.5K</span></div>
+    <div class="cat-chip" data-cat="ciclismo"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 100-2 1 1 0 000 2zM12 17.5V14l-3-3 4-3 2 3h3"/></svg></div><span class="name">Ciclismo</span><span class="count">2.1K</span></div>
+    <div class="cat-chip" data-cat="nieve"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1M2 12h20"/></svg></div><span class="name">Nieve</span><span class="count">890</span></div>
+    <div class="cat-chip" data-cat="navegacion"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M16 8l-3 6-6 2 3-6z"/></svg></div><span class="name">Navegación</span><span class="count">620</span></div>
+    <div class="cat-chip" data-cat="servicios"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg></div><span class="name">Servicios</span><span class="count">340</span></div>
+  </div>
+</section>
+
+<section id="gridSection">
+  <div class="section-head">
+    <h2 id="gridTitle">Recién publicados</h2>
+    <button class="see-all" onclick="selectCategory('all')">Ver todos los productos →</button>
+  </div>
+  <div class="filters-row">
+    <button class="chip-filter on" data-filter="all">Todos</button>
+    <button class="chip-filter" data-filter="nuevo">Nuevo</button>
+    <button class="chip-filter" data-filter="usado">Usado</button>
+    <button class="chip-filter" data-filter="oferta">Con descuento</button>
+  </div>
+  <div class="mobile-filter-bar" id="mobileFilterBar">
+    <button class="sort-btn" onclick="openSheet()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      Filtrar <span id="mobileFilterLabel"></span>
+    </button>
+    <button class="sort-btn" onclick="document.getElementById('catStrip').scrollIntoView({behavior:'smooth'})">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      Categorías
+    </button>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+</div>
+
+<div class="trust-row">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg></span>
+      <div><div class="t">Pagos seguros</div><div class="d">Retenidos hasta confirmar entrega</div></div>
+    </div>
+    <div class="trust-item">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg></span>
+      <div><div class="t">Vendedores verificados</div><div class="d">Identidad validada</div></div>
+    </div>
+    <div class="trust-item">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v13H3zM3 16l4 5M21 16l-4 5"/></svg></span>
+      <div><div class="t">Envío a todo Chile</div><div class="d">Coordinado entre las partes</div></div>
+    </div>
+    <div class="trust-item">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3M12 22a10 10 0 100-20 10 10 0 000 20z"/></svg></span>
+      <div><div class="t">Devolución fácil</div><div class="d">15 días si el ítem no calza</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+<section class="seller-band">
+  <div class="seller-grid">
+    <div class="seller-copy">
+      <span class="eyebrow">Para vendedores</span>
+      <h2>Vende tu equipo a miles de aventureros</h2>
+      <p>Únete a la comunidad de vendedores más grande de equipamiento outdoor en Latinoamérica. Publica gratis y llega a compradores apasionados.</p>
+      <ul class="seller-list">
+        <li><span class="ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Acceso a +50.000 compradores activos</li>
+        <li><span class="ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Comisiones competitivas del mercado</li>
+        <li><span class="ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Pagos seguros garantizados</li>
+        <li><span class="ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Panel de vendedor profesional</li>
+      </ul>
+      <div class="seller-ctas">
+        <a href="#" class="btn-primary">Comenzar a vender</a>
+        <a href="#" class="btn-ghost">Conocer más</a>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat"><div class="num price">$2.5M</div><div class="lbl">Vendidos este mes</div></div>
+      <div class="stat"><div class="num price">5,200+</div><div class="lbl">Vendedores activos</div></div>
+      <div class="stat"><div class="num price">4.8/5</div><div class="lbl">Satisfacción promedio</div></div>
+      <div class="stat"><div class="num price">48h</div><div class="lbl">Tiempo prom. de venta</div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+
+<style>
+.blog-home{padding:58px 0;background:#F6F4EF}.blog-home .section-head{align-items:flex-end;margin-bottom:24px}.blog-home h2{font-size:30px;margin:6px 0 8px}.blog-home .blog-lead{color:#635E55;font-size:14px;max-width:620px;margin:0}
+.blog-home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.blog-home-card{background:#fff;border:1px solid #E7E2D8;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .18s ease,box-shadow .18s ease}.blog-home-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(27,26,23,.08)}
+.blog-home-card .cover{width:100%;aspect-ratio:16/9;object-fit:cover;background:#DCE6DD}.blog-home-card .body{padding:17px;display:flex;flex-direction:column;flex:1}.blog-home-card .category{font-size:11px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:#D2551F}.blog-home-card h3{font-size:18px;line-height:1.3;margin:8px 0}.blog-home-card p{font-size:13px;line-height:1.55;color:#635E55;margin:0 0 16px}.blog-home-card .meta{font-size:11px;color:#96907F;margin-top:auto}.blog-home-card .read{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:#1B1A17}.blog-home-empty{grid-column:1/-1;padding:30px;border:1px dashed #E7E2D8;border-radius:12px;text-align:center;color:#635E55;background:#fff}
+@media(max-width:800px){.blog-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.blog-home h2{font-size:25px}}@media(max-width:560px){.blog-home{padding:42px 0}.blog-home .section-head{align-items:flex-start;flex-direction:column}.blog-home-grid{grid-template-columns:1fr}.blog-home-card .cover{aspect-ratio:16/9}}
+</style>
+<section class="blog-home">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Comunidad y conocimiento</span><h2>Ideas para tu próxima aventura</h2><p class="blog-lead">Reseñas, guías, cursos y novedades para disfrutar más del mundo outdoor.</p></div><a class="btn-ghost" href="blog.html">Ver todo el Blog →</a></div>
+    <div class="blog-home-grid" id="homeBlogGrid"><div class="blog-home-empty">Descubre pronto nuestras reseñas, guías y novedades.</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid" id="siteFooterGrid">
+      <div class="footer-brand">
+        <a href="#" class="logo" data-cat="all">
+          <span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 20L9 8L13 15L16 10L21 20H3Z" fill="white"/></svg></span>
+          Mercado Norte Sur
+        </a>
+        <p>El marketplace outdoor más grande de Latinoamérica. Conectamos aventureros de norte a sur.</p>
+        <div class="social">
+          <a href="#">ig</a><a href="#">fb</a><a href="#">tw</a><a href="#">yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Marketplace</h4>
+        <ul>
+          <li><a href="#" onclick="selectCategory('all')">Explorar productos</a></li>
+          <li><a href="#" onclick="document.getElementById('catStrip').scrollIntoView()">Categorías</a></li>
+          <li><a href="#" data-filter-shortcut="oferta">Ofertas</a></li>
+          <li><a href="#" onclick="selectCategory('all')">Nuevos productos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Vendedores</h4>
+        <ul>
+          <li><a href="#">Comenzar a vender</a></li>
+          <li><a href="#">Centro de vendedores</a></li>
+          <li><a href="#">Comisiones</a></li>
+          <li><a href="#">Guía de envíos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#">Sobre nosotros</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="#">Prensa</a></li>
+          <li><a href="#">Trabaja con nosotros</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Soporte</h4>
+        <ul>
+          <li><a href="#">Centro de ayuda</a></li>
+          <li><a href="#">Contacto</a></li>
+          <li><a href="#">Términos y condiciones</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Mercado Norte Sur. Todos los derechos reservados.</span>
+      <span>Visa · Mastercard · Webpay</span>
+    </div>
+  </div>
+</footer>
+
+
+
+<script>
+  const CAT_LABELS = {
+    all: 'Todas las categorías',
+    camping: 'Camping',
+    escalada: 'Escalada',
+    trekking: 'Trekking',
+    surf: 'Surf',
+    pesca: 'Pesca',
+    ciclismo: 'Ciclismo',
+    nieve: 'Nieve',
+    navegacion: 'Navegación',
+    servicios: 'Servicios y arriendos'
+  };
+
+  window.mnsApplySiteContent = function(config){
+    if(!config)return;
+    const labels=config.categoryLabels||{};
+    Object.assign(CAT_LABELS,labels);
+    document.querySelectorAll(".cat-nav a[data-cat]").forEach(a=>{if(labels[a.dataset.cat])a.textContent=labels[a.dataset.cat];});
+    document.querySelectorAll(".drawer-cats a[data-cat]").forEach(a=>{const key=a.dataset.cat;if(labels[key]){const count=a.querySelector("span");a.textContent=labels[key]+" ";if(count)a.appendChild(count);}});
+    document.querySelectorAll("#catStrip .cat-chip[data-cat]").forEach(chip=>{const name=chip.querySelector(".name");if(name&&labels[chip.dataset.cat])name.textContent=labels[chip.dataset.cat];});
+    const rawMessages=Array.isArray(config.announcementMessages)?config.announcementMessages:[];
+    const messages=rawMessages.map(value=>String(value??"").trim()).filter(message=>message&&message.toLowerCase()!=="svg"&&!/<\/?svg\b/i.test(message));
+    const announcements=messages.length?messages:["Somos quienes conectamos · Desde el Norte al Sur"];
+    const bar=document.getElementById("announcementBar");
+    if(bar&&announcements.length){
+      let n=0;
+      const showAnnouncementMessage=message=>{
+        bar.setAttribute("aria-label",message);
+        const text=document.createElement("span");
+        text.className="announce-text";
+        Array.from(message).forEach((character,index)=>{
+          const letter=document.createElement("span");
+          letter.className="announce-letter";
+          letter.textContent=character===" "?"\u00A0":character;
+          letter.style.animationDelay=(Math.min(index,42)*0.028)+"s";
+          text.appendChild(letter);
+        });
+        bar.replaceChildren(text);
+      };
+      showAnnouncementMessage(announcements[0]);
+      if(announcements.length>1)setInterval(()=>{n=(n+1)%announcements.length;showAnnouncementMessage(announcements[n]);},6500);
+    }
+    const groups=config.footerGroups||[],footer=document.getElementById("siteFooterGrid");
+    if(footer&&groups.length){
+      const brand=footer.querySelector(".footer-brand");
+      const safeHref=value=>/^(javascript:|data:)/i.test(String(value||""))?"#":String(value||"#");
+      footer.innerHTML=(brand?brand.outerHTML:"")+groups.map(group=>'<div class="footer-col"><h4>'+esc(group.title)+'</h4><ul>'+((group.links||[]).map(link=>'<li><a href="'+esc(safeHref(link.url))+'"'+(link.action==="all"?' data-footer-action="all"':'')+'>'+esc(link.label)+'</a></li>').join(""))+'</ul></div>').join("");
+      footer.querySelectorAll('[data-footer-action="all"]').forEach(link=>link.addEventListener("click",e=>{e.preventDefault();window.selectCategory?.("all");}));
+    }
+  };
+  let PRODUCTS = [];
+
+  let currentCat = 'all';
+  let currentFilter = 'all';
+
+  function money(n){ return '$' + n.toLocaleString('es-CL'); }
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+
+  function cardHTML(p){
+    const cond = ['nuevo','usado','servicio'].includes(p.cond) ? p.cond : 'usado';
+    const isService = cond === 'servicio';
+    const badgeLabel = isService ? 'SERVICIO' : (cond === 'nuevo' ? 'NUEVO' : 'USADO');
+    return `
+      <div class="p-card" data-product-id="${esc(p.id)}" role="link" tabindex="0" aria-label="Ver ${esc(p.name)}">
+        <div class="p-media ${p.img ? "" : "no-image"}">
+          <span class="p-badge ${cond}">${badgeLabel}</span>
+          <button class="p-fav" type="button" data-favorite="${esc(p.id)}" aria-label="Guardar ${esc(p.name)}" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 000-7.8z"/></svg></button>
+          ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove();this.parentElement.classList.add('no-image')">` : ''}
+        </div>
+        <div class="p-body">
+          <div class="p-cat">${esc(CAT_LABELS[p.cat] || p.cat)}</div>
+          <div class="p-name">${esc(p.name)}</div>
+          <div class="p-price-row">
+            <span class="price p-price">${money(p.price)}${p.unit ? `<span class="p-unit">${esc(p.unit)}</span>` : ''}</span>
+            ${p.oldPrice ? `<span class="p-price-old">${money(p.oldPrice)}</span>` : ''}
+          </div>
+          <div class="p-seller"><span class="dot"></span> ${isService ? 'Ofrecido por' : 'Vendido por'} ${esc(p.seller)} · ${esc(p.loc)}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Reemplaza el catálogo (lo llama el módulo de Firebase al cargar las publicaciones aprobadas)
+  function setProducts(list){
+    PRODUCTS = list;
+    const counts = { all: list.length };
+    list.forEach(p => { counts[p.cat] = (counts[p.cat] || 0) + 1; });
+    document.querySelectorAll('#catStrip .cat-chip').forEach(chip => {
+      const el = chip.querySelector('.count');
+      if(el) el.textContent = counts[chip.dataset.cat] || 0;
+    });
+    document.querySelectorAll('.drawer-cat-link').forEach(a => {
+      const el = a.querySelector('span');
+      if(el) el.textContent = counts[a.dataset.cat] || 0;
+    });
+    renderGrid();
+    if (window.mnsRefreshFavorites) window.mnsRefreshFavorites();
+  }
+
+  function renderGrid(){
+    let items = PRODUCTS.filter(p => currentCat === 'all' || p.cat === currentCat);
+    if(currentFilter === 'nuevo') items = items.filter(p => p.cond === 'nuevo');
+    if(currentFilter === 'usado') items = items.filter(p => p.cond === 'usado');
+    if(currentFilter === 'oferta') items = items.filter(p => p.oldPrice);
+
+    const grid = document.getElementById('productGrid');
+    if(items.length === 0){
+      grid.innerHTML = `<div class="empty-state">Aún no hay productos publicados en esta categoría.<br>¡Sé el primero en publicar!</div>`;
+    } else {
+      grid.innerHTML = items.map(cardHTML).join('');
+    }
+    document.getElementById('gridTitle').textContent =
+      currentCat === 'all' ? 'Recién publicados' : 'Productos en ' + CAT_LABELS[currentCat];
+  }
+
+  document.addEventListener('click', (event) => {
+    const fav = event.target.closest('[data-favorite]');
+    if (fav) { event.preventDefault(); event.stopPropagation(); window.mnsToggleFavorite && window.mnsToggleFavorite(fav.dataset.favorite, fav); return; }
+    const card = event.target.closest('.p-card[data-product-id]');
+    if (card) location.href = 'producto.html?id=' + encodeURIComponent(card.dataset.productId);
+  });
+  document.addEventListener('keydown', (event) => {
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('.p-card[data-product-id]')) { event.preventDefault(); event.target.click(); }
+  });
+  function selectCategory(cat){
+    currentCat = cat;
+    document.querySelectorAll('#catNav a').forEach(a => a.classList.toggle('active', a.dataset.cat === cat));
+    document.querySelectorAll('#catStrip .cat-chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+    document.querySelectorAll('.drawer-cat-link').forEach(a => a.classList.toggle('active', a.dataset.cat === cat));
+    renderGrid();
+    document.getElementById('gridSection').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  document.querySelectorAll('#catNav a[data-cat]').forEach(a=>{
+    a.addEventListener('click', e=>{ e.preventDefault(); selectCategory(a.dataset.cat); });
+  });
+  document.querySelectorAll('#catStrip .cat-chip').forEach(c=>{
+    c.addEventListener('click', ()=> selectCategory(c.dataset.cat));
+  });
+  document.querySelectorAll('.logo[data-cat]').forEach(l=>{
+    l.addEventListener('click', e=>{ e.preventDefault(); selectCategory('all'); });
+  });
+  document.querySelectorAll('.chip-filter').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll('.chip-filter').forEach(b=>b.classList.toggle('on', b === btn));
+      renderGrid();
+    });
+  });
+  document.querySelector('[data-filter-shortcut="oferta"]').addEventListener('click', e=>{
+    e.preventDefault();
+    currentFilter = 'oferta';
+    document.querySelectorAll('.chip-filter').forEach(b=>b.classList.toggle('on', b.dataset.filter==='oferta'));
+    selectCategory('all');
+  });
+
+  function runSearch(value){
+    const q = value.toLowerCase().trim();
+    const grid = document.getElementById('productGrid');
+    if(!q){ renderGrid(); return; }
+    const items = PRODUCTS.filter(p => p.name.toLowerCase().includes(q));
+    grid.innerHTML = items.length
+      ? items.map(cardHTML).join('')
+      : `<div class="empty-state">No encontramos resultados para "${value}".</div>`;
+    document.getElementById('gridTitle').textContent = 'Resultados de búsqueda';
+  }
+  document.getElementById('searchInput').addEventListener('input', (e)=> runSearch(e.target.value));
+  document.getElementById('searchInputMobile').addEventListener('input', (e)=> runSearch(e.target.value));
+
+  /* ---------- Mobile: hamburger drawer ---------- */
+  /* ---------- Hero carousel dinámico ---------- */
+  let heroIndex=0,heroTimer=null,heroSlides=[],heroDots=[];
+  function refreshHeroNodes(){heroSlides=[...document.querySelectorAll('.hero-slide')];heroDots=[...document.querySelectorAll('.hero-dot')];}
+  function heroGoTo(i){refreshHeroNodes();if(!heroSlides.length)return;heroIndex=(i+heroSlides.length)%heroSlides.length;heroSlides.forEach((s,n)=>s.classList.toggle('active',n===heroIndex));heroDots.forEach((d,n)=>d.classList.toggle('active',n===heroIndex));resetHeroAutoplay();}
+  function heroNext(){heroGoTo(heroIndex+1)} function heroPrev(){heroGoTo(heroIndex-1)}
+  function resetHeroAutoplay(){clearInterval(heroTimer);refreshHeroNodes();if(heroSlides.length>1)heroTimer=setInterval(heroNext,6000);}
+  window.mnsRenderHero=function(slides){
+    const track=document.getElementById("heroTrack"),carousel=document.getElementById("heroCarousel");
+    if(!track||!carousel)return;
+    clearInterval(heroTimer);track.replaceChildren();heroIndex=0;
+    const valid=Array.isArray(slides)?slides.filter(item=>item&&item.image).slice(0,6):[];
+    if(!valid.length){carousel.hidden=true;refreshHeroNodes();return;}
+    valid.forEach((item,i)=>{
+      const slide=document.createElement("div");slide.className="hero-slide"+(i===0?" active":"");
+      slide.style.setProperty("--hero-position",item.objectPosition||"50% 50%");slide.style.setProperty("--hero-position-mobile",item.objectPositionMobile||item.objectPosition||"50% 50%");
+      const wrap=document.createElement("div");wrap.className="h-img";
+      const picture=document.createElement("picture");
+      if(item.imageMobile){const source=document.createElement("source");source.media="(max-width: 680px)";source.srcset=item.imageMobile;picture.append(source);}
+      const img=document.createElement("img");img.src=item.image;img.alt=item.brand||"Mercado Norte Sur";img.loading=i===0?"eager":"lazy";img.decoding="async";picture.append(img);wrap.append(picture);
+      const copy=document.createElement("div");copy.className="hero-copy";
+      for(const [cls,val] of [["eyebrow-pill",item.eyebrow],["brand",item.brand],["tagline",item.tagline]]){const el=document.createElement("div");el.className=cls;el.textContent=val||"";copy.append(el);}
+      const btn=document.createElement("button");btn.className="btn-hero";btn.type="button";btn.textContent="Ver colección";btn.addEventListener("click",()=>selectCategory(item.category||"all"));copy.append(btn);
+      slide.append(wrap,copy);track.append(slide);
+    });
+    if(valid.length>1){
+      const prev=document.createElement("button"),next=document.createElement("button"),dots=document.createElement("div");
+      prev.className="hero-arrow prev";prev.type="button";prev.setAttribute("aria-label","Banner anterior");prev.textContent="‹";prev.addEventListener("click",heroPrev);
+      next.className="hero-arrow next";next.type="button";next.setAttribute("aria-label","Banner siguiente");next.textContent="›";next.addEventListener("click",heroNext);
+      dots.className="hero-dots";dots.id="heroDots";
+      valid.forEach((_,i)=>{const d=document.createElement("button");d.className="hero-dot"+(i===0?" active":"");d.type="button";d.setAttribute("aria-label","Ir al banner "+(i+1));d.addEventListener("click",()=>heroGoTo(i));dots.append(d);});
+      track.append(prev,next,dots);
+    }
+    carousel.hidden=false;refreshHeroNodes();resetHeroAutoplay();
+  };
+  refreshHeroNodes();resetHeroAutoplay();const heroCarouselEl=document.querySelector('.hero-carousel');if(heroCarouselEl){heroCarouselEl.addEventListener('mouseenter',()=>clearInterval(heroTimer));heroCarouselEl.addEventListener('mouseleave',resetHeroAutoplay);}
+
+  function openDrawer(){
+    document.getElementById('catDrawer').classList.add('open');
+    document.getElementById('drawerOverlay').classList.add('open');
+  }
+  function closeDrawer(){
+    document.getElementById('catDrawer').classList.remove('open');
+    document.getElementById('drawerOverlay').classList.remove('open');
+  }
+  function drawerSelect(cat){
+    closeDrawer();
+    selectCategory(cat);
+  }
+
+  /* ---------- Mobile: expandable search ---------- */
+  function toggleMobileSearch(){
+    document.getElementById('mobileSearchInline').classList.toggle('open');
+    if(document.getElementById('mobileSearchInline').classList.contains('open')){
+      document.getElementById('searchInputMobile').focus();
+    }
+  }
+
+  /* ---------- Mobile: filter bottom sheet ---------- */
+  function openSheet(){
+    document.getElementById('filterSheet').classList.add('open');
+    document.getElementById('sheetOverlay').classList.add('open');
+    document.querySelector('input[name="sheetFilter"][value="'+currentFilter+'"]').checked = true;
+  }
+  function closeSheet(){
+    document.getElementById('filterSheet').classList.remove('open');
+    document.getElementById('sheetOverlay').classList.remove('open');
+  }
+  function applySheetFilter(){
+    const val = document.querySelector('input[name="sheetFilter"]:checked').value;
+    currentFilter = val;
+    document.querySelectorAll('.chip-filter').forEach(b=>b.classList.toggle('on', b.dataset.filter===val));
+    const labels = {all:'', nuevo:'· Nuevo', usado:'· Usado', oferta:'· Con descuento'};
+    document.getElementById('mobileFilterLabel').textContent = labels[val];
+    renderGrid();
+    closeSheet();
+  }
+
+  renderGrid();
+</script>
+
+
+<script type="module">
+  import { watchUser, logout, fetchApprovedListings, safeUrl, fetchFavoriteIds, toggleFavorite, fetchHeroSlides, fetchPublicSiteContent } from "./assets/firebase.js";
+
+  // El catálogo público se alimenta exclusivamente desde publicaciones aprobadas en Firestore.
+
+  function toProduct(l) {
+    return {
+      id: l.id,
+      cat: l.category,
+      name: l.title,
+      price: l.price,
+      oldPrice: l.oldPrice || null,
+      cond: l.condition,
+      unit: l.unit ? '/' + l.unit : '',
+      seller: l.sellerName,
+      loc: l.location,
+      img: safeUrl(l.images && l.images[0])
+    };
+  }
+
+  (async () => {
+    try {
+      try { const siteContent = await fetchPublicSiteContent(); window.mnsApplySiteContent?.(siteContent); }
+      catch (contentError) { console.warn("No se pudo cargar la personalización del sitio; se mantienen los textos predeterminados:", contentError); }
+      const hero = await fetchHeroSlides();
+      if (window.mnsRenderHero) window.mnsRenderHero(hero);
+      const list = await fetchApprovedListings();
+      window.setProducts(list.map(toProduct));
+    } catch (err) {
+      console.error('No se pudieron cargar las publicaciones:', err);
+      if (window.mnsRenderHero) window.mnsRenderHero([]);
+      window.setProducts([]);
+    }
+  })();
+
+  let currentUid = null;
+  window.mnsRefreshFavorites = async () => {
+    if (!currentUid) return;
+    try { const ids = new Set(await fetchFavoriteIds(currentUid)); document.querySelectorAll("[data-favorite]").forEach(btn => { const saved = ids.has(btn.dataset.favorite); btn.classList.toggle("is-favorite", saved); btn.setAttribute("aria-pressed", String(saved)); }); } catch (e) { console.warn("No se pudieron cargar favoritos", e); }
+  };
+  window.mnsToggleFavorite = async (id, button) => {
+    if (!currentUid) { location.href = "auth/login.html?next=" + encodeURIComponent(location.pathname + location.search); return; }
+    button.disabled = true;
+    try {
+      const saved = await toggleFavorite(currentUid, id);
+      button.classList.toggle("is-favorite", saved);
+      button.setAttribute("aria-pressed", String(saved));
+    } catch (e) { alert("No pudimos actualizar tus favoritos. Inténtalo nuevamente."); }
+    finally { button.disabled = false; }
+  };
+  watchUser(async (user, profile) => {
+    currentUid = user?.uid || null;
+    if (currentUid) {
+      try {
+        const ids = new Set(await fetchFavoriteIds(currentUid));
+        document.querySelectorAll('[data-favorite]').forEach(btn => {
+          const saved = ids.has(btn.dataset.favorite);
+          btn.classList.toggle("is-favorite", saved);
+          btn.setAttribute("aria-pressed", String(saved));
+        });
+      } catch (e) { console.warn("No se pudieron cargar favoritos", e); }
+    }
+    const acc = document.getElementById('hdrAccount');
+    const sell = document.getElementById('hdrSell');
+    const drawerSell = document.getElementById('drawerSell');
+    const drawerRow = document.getElementById('drawerAccountRow');
+    let desktopLogout = document.getElementById('hdrLogout');
+    if (!user || !profile) {
+      desktopLogout?.remove();
+      acc.href = 'auth/login.html';
+      document.getElementById('hdrAccountLbl').textContent = 'Iniciar sesión';
+      sell.href = 'auth/login.html';
+      drawerSell.href = 'auth/login.html';
+      drawerRow.innerHTML =
+        '<a href="auth/login.html" class="btn-ghost" style="flex:1; justify-content:center;">Iniciar sesión</a>' +
+        '<a href="auth/register.html" class="btn-primary" style="flex:1; justify-content:center;">Crear cuenta</a>';
+      return;
+    }
+    if (!desktopLogout) {
+      desktopLogout = document.createElement('a');
+      desktopLogout.id = 'hdrLogout';
+      desktopLogout.className = 'icon-btn desktop-only';
+      desktopLogout.href = '#';
+      desktopLogout.textContent = 'Cerrar sesión';
+      desktopLogout.addEventListener('click', async event => {
+        event.preventDefault();
+        desktopLogout.textContent = 'Cerrando sesión…';
+        try { await logout(); location.reload(); }
+        catch (error) { console.error('No se pudo cerrar la sesión', error); desktopLogout.textContent = 'Cerrar sesión'; }
+      });
+      sell.parentNode.appendChild(desktopLogout);
+    }
+    const first = (profile.name || '').split(' ')[0] || 'Mi cuenta';
+    const isAdmin = profile.role === 'admin';
+    acc.href = isAdmin ? 'admin/dashboard.html' : 'cuenta/dashboard.html';
+    document.getElementById('hdrAccountLbl').textContent = isAdmin ? 'Administración' : first;
+    sell.href = 'cuenta/publicar.html';
+    drawerSell.href = 'cuenta/publicar.html';
+    drawerRow.innerHTML =
+      (isAdmin ? '<a href="admin/dashboard.html" class="btn-ghost" style="flex:1; justify-content:center;">Panel admin</a>' : '<a href="cuenta/dashboard.html" class="btn-ghost" style="flex:1; justify-content:center;">Mi cuenta</a>') +
+      '<a href="cuenta/publicar.html" class="btn-primary" style="flex:1; justify-content:center;">Publicar</a>' +
+      (isAdmin ? '<a href="cuenta/dashboard.html" class="btn-ghost" style="flex:1; justify-content:center;">Mi cuenta</a>' : '') +
+      '<button id="drawerLogout" class="btn-ghost" style="flex:1; justify-content:center;">Cerrar sesión</button>';
+    document.getElementById('drawerLogout')?.addEventListener('click', async () => {
+      try { await logout(); location.reload(); }
+      catch (error) { console.error('No se pudo cerrar la sesión', error); }
+    });
+  });
+</script>
+<script src="assets/app.js"></script>
+
+<script type="module">
+  import { fetchPublishedBlogPosts, safeUrl, esc, ms } from "./assets/firebase.js";
+  const grid=document.getElementById("homeBlogGrid");
+  const dateLabel=value=>{const d=value?.toDate?value.toDate():value?new Date(value):null;return d&&!Number.isNaN(d.getTime())?d.toLocaleDateString("es-CL"):"Mercado Norte Sur";};
+  try{
+    const posts=await fetchPublishedBlogPosts(3);
+    if(posts.length)grid.innerHTML=posts.map(post=>{
+      const image=safeUrl(post.coverImage);
+      return '<a class="blog-home-card" href="blog-post.html?slug='+encodeURIComponent(post.slug)+'">'+(image?'<img class="cover" src="'+esc(image)+'" alt="'+esc(post.title)+'" loading="lazy">':'<div class="cover"></div>')+'<div class="body"><span class="category">'+esc(post.category||"Blog")+'</span><h3>'+esc(post.title)+'</h3><p>'+esc(post.excerpt||"")+'</p><div class="meta">'+dateLabel(post.publishedAt||post.createdAt)+' · '+Math.max(1,Number(post.readingTime)||1)+' min de lectura</div><span class="read">Leer artículo →</span></div></a>';
+    }).join("");
+  }catch(error){
+    console.error("No se pudo cargar el Blog en el inicio:",error);
+    grid.innerHTML='<div class="blog-home-empty">No pudimos cargar los artículos en este momento. Inténtalo nuevamente más tarde.</div>';
+  }
+</script>
+
+</body>
+</html>
