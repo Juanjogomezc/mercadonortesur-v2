@@ -82,7 +82,47 @@
     from{opacity:0;transform:translateY(9px);filter:blur(3px);}
     to{opacity:1;transform:translateY(0);filter:blur(0);}
   }
-  @media(prefers-reduced-motion:reduce){
+  /* Ajuste visual mobile: categorías y cabecera del banner */
+@media(max-width:680px){
+  .cat-strip{
+    display:flex;align-items:stretch;gap:12px;overflow-x:auto;overflow-y:visible;
+    scroll-snap-type:x mandatory;scroll-padding-inline:16px;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain;
+    margin:0 -16px;padding:4px 16px 10px;
+  }
+  .cat-strip::-webkit-scrollbar{display:none}
+  .cat-chip{
+    position:relative;box-sizing:border-box;flex:0 0 116px;min-width:116px;min-height:142px;
+    justify-content:center;gap:10px;padding:16px 10px 14px;border:1.5px solid #E7E2D8;
+    border-radius:14px;background:#fff;scroll-snap-align:start;
+    transition:border-color .18s ease,background .18s ease,box-shadow .18s ease;
+  }
+  .cat-chip .ic{width:44px;height:44px;border-radius:12px;background:#F6F4EF}
+  .cat-chip .ic svg{width:22px;height:22px}
+  .cat-chip .name{font-size:14px;line-height:1.2;font-weight:700;white-space:normal}
+  .cat-chip .count{font-size:12px;line-height:1.2;color:#817B70}
+  .cat-chip.active{
+    border:2px solid #D2551F;background:#FFF4E8;
+    box-shadow:0 3px 12px rgba(210,85,31,.12);
+  }
+  .cat-chip.active .ic{background:#D2551F;color:#fff}
+  .cat-chip.active .name{color:#A63F16}
+  .cat-chip.active:after{
+    content:"✓";position:absolute;top:8px;right:8px;width:20px;height:20px;
+    display:grid;place-items:center;border-radius:50%;background:#D2551F;color:#fff;
+    font-size:12px;font-weight:800;
+  }
+  .hero-track{aspect-ratio:16/10!important;height:auto!important;max-height:none!important;overflow:hidden}
+  .hero-slide{inset:0}
+  .hero-arrow{display:none!important}
+  .hero-copy{padding:0 20px 34px;gap:8px}
+  .hero-dots{bottom:12px}
+}
+@media(max-width:380px){
+  .cat-chip{flex-basis:108px;min-width:108px;min-height:136px}
+  .hero-copy{padding:0 16px 32px}
+}
+@media(prefers-reduced-motion:reduce){
     .announce-letter{opacity:1;animation:none;filter:none;transform:none;}
   }
   .announce::before,
