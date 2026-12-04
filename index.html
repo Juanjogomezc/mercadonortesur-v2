@@ -3,100 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#223B2C">
+<meta name="theme-color" content="#8fd8a0">
 <meta name="robots" content="noindex,nofollow">
 <title>Acceso privado | Mercado Norte Sur</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F6F4EF;--ink:#1B1A17;--muted:#635E55;--faint:#96907F;--rust:#D2551F;--forest:#223B2C;--line:#E7E2D8}
+:root{--forest:#174b35;--leaf:#2d8a4b;--sun:#f5bd45;--ink:#173d2d}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
-.topline{height:5px;background:var(--rust)}
-header{width:min(1160px,100%);margin:0 auto;padding:28px 32px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:900;letter-spacing:.045em}
-.brand-mark{width:38px;height:38px;background:var(--rust);border-radius:10px;display:grid;place-items:center;color:#fff;font-size:20px;font-weight:900}
-.status{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700}
-main{flex:1;display:grid;place-items:center;padding:32px 20px 72px}
-.panel{width:min(100%,960px);min-height:510px;background:var(--forest);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.08fr .92fr;box-shadow:0 22px 65px rgba(27,26,23,.12)}
-.story{padding:clamp(34px,6vw,72px);display:flex;flex-direction:column;justify-content:center;color:#fff;position:relative;overflow:hidden}
-.story:before,.story:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.09);border-radius:50%;width:360px;height:360px;right:-180px;top:-150px}
-.story:after{width:520px;height:520px;right:-260px;top:-230px}
-.eyebrow{color:#E9B59A;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:24px}
-h1{font-size:clamp(36px,5vw,58px);line-height:1.03;letter-spacing:-.045em;margin:0 0 20px;max-width:520px;position:relative;z-index:1}
-.story p{color:#DCE6DD;font-size:15px;line-height:1.75;max-width:410px;margin:0;position:relative;z-index:1}
-.story-foot{margin-top:46px;color:#B9C8BC;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.form-side{background:#fff;padding:clamp(30px,5vw,58px);display:flex;flex-direction:column;justify-content:center}
-.lock{width:46px;height:46px;border-radius:12px;background:#FBE9DE;color:var(--rust);display:grid;place-items:center;margin-bottom:25px}
-.lock svg{width:22px;height:22px}
-.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);font-weight:900;margin:0 0 10px}
-h2{font-size:27px;letter-spacing:-.035em;margin:0 0 10px}
-.helper{font-size:13px;color:var(--muted);line-height:1.65;margin:0 0 28px}
-label{display:block;font-size:12px;font-weight:700;margin-bottom:9px}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Nunito,system-ui,sans-serif;background:#a9e5d0;color:var(--ink)}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none;cursor:grab}
+#world.dragging{cursor:grabbing}
+header{position:fixed;z-index:3;top:0;left:0;right:0;padding:20px clamp(18px,4vw,54px);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.brand,.status{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;color:#174b35;font-weight:900;letter-spacing:.07em;font-size:13px;text-shadow:0 1px 0 #fff9}
+.brand-mark{width:34px;height:34px;border:3px solid #fff;border-radius:10px;background:#27b9a0;display:grid;place-items:center;color:white;font-size:19px;box-shadow:0 3px 0 #226e4b}
+.status{padding:8px 13px;border:1px solid #ffffffa6;background:#f4fff0c9;border-radius:30px;color:#285a3c;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.intro{position:fixed;z-index:2;left:clamp(20px,5vw,72px);top:clamp(82px,13vh,140px);max-width:min(420px,48vw);pointer-events:none;text-shadow:0 2px 0 #ffffffb8}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#246b43;margin:0 0 12px}
+h1{font-size:clamp(30px,4.8vw,62px);line-height:.98;letter-spacing:-.055em;color:#174b35;margin:0 0 13px;font-weight:900}
+.intro p{font-size:clamp(12px,1.25vw,16px);line-height:1.55;color:#285b3e;font-weight:700;margin:0;max-width:360px}
+.hint{position:fixed;z-index:2;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 16px;border-radius:30px;background:#f4fff0dc;border:1px solid #fff;color:#24593b;font-size:12px;font-weight:900;box-shadow:0 5px 20px #174b3520;white-space:nowrap;pointer-events:none}
+.hint span{color:#d07825}
+.access{position:fixed;z-index:4;right:clamp(14px,3vw,38px);bottom:clamp(14px,3vw,34px);width:min(310px,calc(100vw - 28px));padding:20px 21px 17px;border-radius:18px;background:#fffef2f2;border:2px solid #fff;box-shadow:0 12px 40px #174b3530;backdrop-filter:blur(10px)}
+.access .kicker{margin:0 0 4px;color:#398354;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.access h2{margin:0 0 5px;font-size:22px;line-height:1.1;color:#174b35;letter-spacing:-.04em}
+.access .helper{margin:0 0 14px;color:#607765;font-size:11px;line-height:1.45}
+label{display:block;font-size:11px;font-weight:900;margin-bottom:6px;color:#28563b}
 .field{position:relative}
-input{width:100%;height:50px;border:1px solid var(--line);border-radius:8px;padding:0 46px 0 14px;font:14px Roboto,sans-serif;color:var(--ink);outline:none;background:#fff;transition:border-color .18s,box-shadow .18s}
-input:focus{border-color:var(--rust);box-shadow:0 0 0 3px rgba(210,85,31,.12)}
-.toggle{position:absolute;right:8px;top:7px;width:36px;height:36px;border:0;background:transparent;color:var(--muted);cursor:pointer;border-radius:6px}
-button.submit{width:100%;height:50px;border:0;border-radius:8px;background:var(--rust);color:#fff;font:700 13px Roboto,sans-serif;letter-spacing:.035em;margin-top:16px;cursor:pointer;transition:background .18s,transform .18s}
-button.submit:hover{background:#B5461A;transform:translateY(-1px)}
-.error{min-height:20px;margin:12px 0 0;color:#B5461A;font-size:12px;font-weight:600}
-.privacy{font-size:11px;color:var(--faint);line-height:1.55;margin-top:22px}
-footer{padding:0 20px 25px;text-align:center;color:var(--faint);font-size:11px;letter-spacing:.04em}
-@media(max-width:720px){header{padding:20px 20px}.status{font-size:9px}.panel{grid-template-columns:1fr;min-height:0;border-radius:16px}.story{padding:34px 28px 30px}.eyebrow{margin-bottom:17px}h1{font-size:38px;max-width:460px}.story p{font-size:13px}.story-foot{margin-top:24px}.form-side{padding:34px 28px 38px}main{padding:18px 14px 42px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+input{width:100%;height:42px;border:1px solid #cbdcc9;border-radius:9px;padding:0 43px 0 12px;font:700 13px Nunito,sans-serif;color:#173d2d;background:#fff;outline:none}
+input:focus{border-color:#398354;box-shadow:0 0 0 3px #39835420}
+.toggle{position:absolute;right:5px;top:4px;width:34px;height:34px;border:0;background:transparent;color:#55745e;cursor:pointer}
+.submit{width:100%;height:43px;border:0;border-radius:9px;background:#24844d;color:white;font:900 12px Nunito,sans-serif;letter-spacing:.04em;margin-top:10px;cursor:pointer;box-shadow:0 3px 0 #17613a;transition:transform .15s,background .15s}
+.submit:hover{background:#176c40;transform:translateY(-1px)}
+.error{min-height:15px;margin:7px 0 0;color:#b23c2b;font-size:11px;font-weight:800}
+.privacy{margin:5px 0 0;color:#819080;font-size:9px;line-height:1.4}
+@media(max-width:650px){header{padding:13px 14px}.brand{font-size:10px}.brand-mark{width:29px;height:29px}.status{font-size:8px;padding:7px 9px}.intro{top:76px;left:18px;max-width:78vw}h1{font-size:36px;max-width:300px}.intro p{max-width:270px;font-size:11px}.access{right:12px;bottom:12px;width:260px;padding:15px}.access h2{font-size:19px}.hint{bottom:245px;font-size:10px;padding:8px 11px;max-width:calc(100vw - 24px);white-space:normal;text-align:center}}
+@media(max-height:620px) and (min-width:651px){.intro{top:82px}h1{font-size:42px}.access{bottom:12px;padding:13px 16px}.hint{bottom:12px;left:42%;}}
+@media(prefers-reduced-motion:reduce){.submit{transition:none}}
 </style>
 </head>
 <body>
-<div class="topline"></div>
-<header>
-  <div class="brand"><span class="brand-mark">M</span><span>MERCADO NORTE SUR</span></div>
-  <span class="status">Acceso privado · Desarrollo</span>
-</header>
-<main>
-  <section class="panel" aria-labelledby="welcome-title">
-    <div class="story">
-      <div class="eyebrow">Marketplace en desarrollo</div>
-      <h1 id="welcome-title">Estamos preparando algo grande.</h1>
-      <p>Conectamos personas, marcas y oportunidades desde el Norte hasta el Sur. Muy pronto, un nuevo espacio para explorar, comprar y vender.</p>
-      <div class="story-foot">Desde el Norte al Sur</div>
-    </div>
-    <div class="form-side">
-      <div class="lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/><path d="M12 14v3"/></svg></div>
-      <p class="kicker">Acceso exclusivo</p>
-      <h2>Explora el desarrollo</h2>
-      <p class="helper">Ingresa la contraseña para acceder a la nueva experiencia de Mercado Norte Sur.</p>
-      <form id="accessForm">
-        <label for="accessPassword">Contraseña de acceso</label>
-        <div class="field">
-          <input id="accessPassword" name="password" type="password" placeholder="Escribe tu contraseña" autocomplete="current-password" required autofocus>
-          <button class="toggle" type="button" id="togglePassword" aria-label="Mostrar contraseña">◉</button>
-        </div>
-        <button class="submit" type="submit">INGRESAR AL MARKETPLACE <span aria-hidden="true">→</span></button>
-        <p class="error" id="errorMessage" role="alert" aria-live="polite"></p>
-      </form>
-      <p class="privacy">Acceso de revisión para el equipo de desarrollo. Esta pantalla es una barrera visual temporal y no sustituye la protección del servidor.</p>
-    </div>
-  </section>
-</main>
-<footer>MERCADO NORTE SUR © 2026 · DESDE EL NORTE AL SUR</footer>
+<canvas id="world" aria-label="Paisaje pixel art interactivo: arrastra a la exploradora por el sendero hasta la cima para verla volar en parapente"></canvas>
+<header><div class="brand"><span class="brand-mark">M</span><span>MERCADO NORTE SUR</span></div><span class="status">Acceso privado · Desarrollo</span></header>
+<section class="intro"><p class="eyebrow">Una aventura de norte a sur</p><h1>El camino<br>nos conecta.</h1><p>Explora la montaña, encuentra tu camino y alcanza nuevas alturas.</p></section>
+<div class="hint" id="hint">↗ <span>Arrastra a la exploradora</span> siguiendo el sendero hasta la cima</div>
+<aside class="access">
+<p class="kicker">Acceso exclusivo</p><h2>Explora el desarrollo</h2><p class="helper">Ingresa la contraseña para acceder a Mercado Norte Sur.</p>
+<form id="accessForm"><label for="accessPassword">Contraseña de acceso</label><div class="field"><input id="accessPassword" name="password" type="password" placeholder="Escribe tu contraseña" autocomplete="current-password" required><button class="toggle" type="button" id="togglePassword" aria-label="Mostrar contraseña">◉</button></div><button class="submit" type="submit">INGRESAR AL MARKETPLACE →</button><p class="error" id="errorMessage" role="alert" aria-live="polite"></p></form>
+<p class="privacy">Acceso de revisión para el equipo de desarrollo.</p>
+</aside>
 <script>
+(()=> {
+const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),hint=document.getElementById('hint');
+let W=0,H=0,DPR=1,progress=0,dragging=false,flying=false,flight=0,last=performance.now(),clouds=[];
+const path=[{x:.08,y:.91},{x:.19,y:.84},{x:.27,y:.77},{x:.34,y:.79},{x:.41,y:.68},{x:.48,y:.64},{x:.54,y:.54},{x:.62,y:.49},{x:.68,y:.40},{x:.76,y:.34},{x:.83,y:.25},{x:.89,y:.17}];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);clouds=Array.from({length:7},(_,i)=>({x:(i*173+80)%W,y:35+(i*79)%(H*.43),s:.65+(i%3)*.22,v:.12+(i%3)*.1}));}
+function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();}
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h));}
+function cloud(x,y,s){ctx.fillStyle='#f5fff0';ctx.fillRect(x,y+8*s,54*s,13*s);ctx.fillRect(x+10*s,y,20*s,15*s);ctx.fillRect(x+26*s,y+3*s,19*s,15*s);ctx.fillStyle='#d6f3d8';ctx.fillRect(x+5*s,y+18*s,42*s,4*s);}
+function mountain(cx,base,peak,width,color,shade,snow){poly([[cx-width,base],[cx-width*.52,base*.72],[cx-width*.25,base*.57],[cx,peak],[cx+width*.28,base*.59],[cx+width*.58,base*.77],[cx+width,base]],color);poly([[cx,peak],[cx+width*.28,base*.59],[cx+width*.58,base*.77],[cx+width,base],[cx+width*.15,base]],shade);poly([[cx,peak],[cx-width*.13,peak+base*.15],[cx-width*.03,peak+base*.12],[cx+width*.07,peak+base*.2],[cx+width*.17,peak+base*.15]],snow);}
+function tree(x,y,s=1){rect(x-3*s,y-20*s,6*s,22*s,'#815b3b');rect(x-10*s,y-28*s,20*s,12*s,'#28754a');rect(x-7*s,y-36*s,15*s,12*s,'#3c9855');rect(x-3*s,y-42*s,8*s,9*s,'#65b96b');rect(x-8*s,y-25*s,5*s,5*s,'#65b96b');}
+function scene(now){
+ctx.clearRect(0,0,W,H);
+const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#83d8e4');sky.addColorStop(.56,'#c4edc9');sky.addColorStop(1,'#e5f2b5');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+rect(W*.78,H*.12,54,54,'#ffe68b');rect(W*.8,H*.1,42,8,'#fff0b0');
+clouds.forEach(c=>{cloud(c.x,c.y,c.s);c.x+=c.v;if(c.x>W+70)c.x=-80;});
+mountain(W*.28,H*.78,H*.17,W*.43,'#75bd78','#4c9c62','#f1f5d8');
+mountain(W*.72,H*.78,H*.09,W*.42,'#6caf72','#478e5a','#f4f4d9');
+mountain(W*.53,H*.84,H*.29,W*.53,'#4f9b5d','#337c50','#f5f3d5');
+// foothills and forest
+poly([[0,H*.65],[W*.18,H*.55],[W*.34,H*.68],[W*.52,H*.57],[W*.7,H*.69],[W,H*.54],[W,H],[0,H]],'#70b96a');
+poly([[0,H*.77],[W*.2,H*.67],[W*.4,H*.78],[W*.63,H*.66],[W*.83,H*.78],[W,H*.68],[W,H],[0,H]],'#398d55');
+poly([[0,H*.88],[W*.23,H*.78],[W*.43,H*.88],[W*.65,H*.76],[W*.84,H*.88],[W,H*.78],[W,H],[0,H]],'#267448');
+for(let i=0;i<Math.ceil(W/42);i++){const x=i*42+((i%2)*13);tree(x,H*(.76+(i%4)*.035),.7+(i%3)*.16);tree(x+20,H*(.83+(i%3)*.025),.55+(i%2)*.18);}
+ // trail on mountain, drawn as broad light pixel path
+ctx.lineCap='square';ctx.lineJoin='round';ctx.strokeStyle='#d8c58c';ctx.lineWidth=Math.max(10,W*.012);ctx.beginPath();path.forEach((p,i)=>{const x=p.x*W,y=p.y*H;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+ctx.strokeStyle='#f1e2b5';ctx.lineWidth=Math.max(4,W*.004);ctx.stroke();
+path.forEach((p,i)=>{if(i%2===0){rect(p.x*W-4,p.y*H-2,8,4,'#c1a875');}});
+ // foreground meadow
+rect(0,H*.93,W,H*.07,'#2c814b');
+for(let i=0;i<W/24;i++){const x=i*24;rect(x,H*.93-(i%3)*3,3,8,'#67b85e');rect(x+7,H*.96,3,5,'#e7d77c');}
+}
+function pointAt(t){const n=path.length-1,v=clamp(t,0,.9999)*n,i=Math.floor(v),f=v-i;return{x:(path[i].x+(path[i+1].x-path[i].x)*f)*W,y:(path[i].y+(path[i+1].y-path[i].y)*f)*H};}
+function nearestProgress(x,y){let best=0,dist=Infinity;for(let i=0;i<=800;i++){const t=i/800,p=pointAt(t),d=(p.x-x)**2+(p.y-y)**2;if(d<dist){dist=d;best=t;}}return best;}
+function pixelPerson(x,y,scale,withCanopy){
+const s=scale;ctx.save();ctx.translate(Math.round(x),Math.round(y));if(withCanopy){ // paraglider canopy
+poly([[-31*s,-42*s],[-23*s,-57*s],[-10*s,-65*s],[0,-67*s],[13*s,-62*s],[26*s,-52*s],[32*s,-42*s],[20*s,-46*s],[8*s,-48*s],[0,-47*s],[-10*s,-48*s],[-23*s,-46*s]],'#e9a63d');
+poly([[-31*s,-42*s],[-10*s,-48*s],[0,-47*s],[0,-42*s],[-18*s,-39*s]],'#f6d36b');
+poly([[0,-47*s],[20*s,-46*s],[32*s,-42*s],[13*s,-38*s],[0,-42*s]],'#f3f0d0');
+ctx.strokeStyle='#5c5140';ctx.lineWidth=1.5*s;ctx.beginPath();ctx.moveTo(-22*s,-43*s);ctx.lineTo(-2*s,-8*s);ctx.lineTo(22*s,-43*s);ctx.stroke();}
+ // backpack and body
+rect(-8*s,-29*s,15*s,17*s,'#d88935');rect(-6*s,-31*s,10*s,8*s,'#f1b54b');
+rect(-5*s,-29*s,10*s,14*s,'#2d5d9b');rect(-9*s,-19*s,18*s,6*s,'#254c7b');
+rect(-7*s,-39*s,14*s,11*s,'#f0bd83');rect(-8*s,-43*s,16*s,8*s,'#493a32');rect(-9*s,-39*s,3*s,7*s,'#493a32');rect(6*s,-39*s,3*s,7*s,'#493a32');
+rect(-3*s,-34*s,2*s,2*s,'#2a2924');rect(3*s,-34*s,2*s,2*s,'#2a2924');
+rect(-8*s,-13*s,6*s,12*s,'#e9eee1');rect(2*s,-13*s,6*s,12*s,'#e9eee1');rect(-9*s,-2*s,8*s,4*s,'#6c4b35');rect(2*s,-2*s,9*s,4*s,'#6c4b35');
+ctx.restore();}
+function draw(now){const dt=Math.min((now-last)/1000,.04);last=now;scene(now);
+if(flying){flight+=dt*.22;const start=pointAt(1);const x=start.x+W*(flight*.68),y=start.y-H*(flight*.62)+Math.sin(flight*7)*18;pixelPerson(x,y,Math.max(.65,Math.min(1.15,W/1000)),true);if(flight>1.5){flying=false;flight=0;progress=0;hint.innerHTML='¡Nueva aventura! <span>Vuelve a llevarla a la cima</span>';}}
+else{const p=pointAt(progress);pixelPerson(p.x,p.y,Math.max(.65,Math.min(1.15,W/1000)),progress>.82);if(progress>=.999){flying=true;hint.innerHTML='<span>¡Llegaste a la cima!</span> Despegando en parapente…';}}
+requestAnimationFrame(draw);}
+function coords(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+canvas.addEventListener('pointerdown',e=>{const p=coords(e),c=pointAt(progress),scale=Math.max(.65,Math.min(1.15,W/1000));if(Math.hypot(p.x-c.x,p.y-(c.y-20*scale))<55*scale&&!flying){dragging=true;canvas.classList.add('dragging');canvas.setPointerCapture(e.pointerId);}});
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;const p=coords(e),next=nearestProgress(p.x,p.y);progress=Math.max(progress,clamp(next,0,1));if(progress>.04)hint.textContent='Sigue el sendero hasta la cima';});
+function stop(){dragging=false;canvas.classList.remove('dragging');}
+canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
+window.addEventListener('resize',resize);resize();requestAnimationFrame(draw);
+})();
 const ACCESS_HASH="ea1ac7876fd875cc59ef149a43dbbb8c8ee3099e24ea04573d79e8e44e374894";
 if(sessionStorage.getItem("mnsDevelopmentAccess")==="granted")location.replace("marketplace.html");
 document.getElementById("togglePassword").addEventListener("click",()=>{const input=document.getElementById("accessPassword");input.type=input.type==="password"?"text":"password";});
-document.getElementById("accessForm").addEventListener("submit",async event=>{
- event.preventDefault();
- const input=document.getElementById("accessPassword"),error=document.getElementById("errorMessage");
- try{
-  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(input.value));
-  const hash=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,"0")).join("");
-  if(hash!==ACCESS_HASH){error.textContent="La contraseña no es correcta. Inténtalo nuevamente.";input.select();return;}
-  sessionStorage.setItem("mnsDevelopmentAccess","granted");
-  location.assign("marketplace.html");
- }catch(e){error.textContent="No pudimos validar el acceso. Recarga la página e inténtalo nuevamente.";}
-});
+document.getElementById("accessForm").addEventListener("submit",async event=>{event.preventDefault();const input=document.getElementById("accessPassword"),error=document.getElementById("errorMessage");try{const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(input.value));const hash=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,"0")).join("");if(hash!==ACCESS_HASH){error.textContent="La contraseña no es correcta. Inténtalo nuevamente.";input.select();return;}sessionStorage.setItem("mnsDevelopmentAccess","granted");location.assign("marketplace.html");}catch(e){error.textContent="No pudimos validar el acceso. Recarga la página e inténtalo nuevamente.";}}); 
 </script>
 </body>
 </html>
