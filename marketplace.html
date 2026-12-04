@@ -593,6 +593,48 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
 /* Accesibilidad de contraste para controles */
 .pill-toggle button.on{background:#223B2C;color:#FFFFFF;}
 .toast{background:#223B2C;color:#FFFFFF;}
+
+/* Ajustes móviles: cabecera, acceso a cuenta y panel de sesión */
+.mobile-account-btn{display:none}
+.drawer-account-row{flex-wrap:wrap;align-items:stretch}
+.drawer-account-row a,.drawer-account-row button{min-width:0;min-height:42px;display:flex;align-items:center}
+@media(max-width:680px){
+  .mobile-account-btn{display:flex;align-items:center;justify-content:center;flex:0 0 36px;min-width:36px}
+  .header-top{min-width:0}
+  .header-actions{min-width:0;flex-shrink:0}
+  .header-actions .icon-btn{width:36px;min-width:36px;height:40px;padding:6px}
+  .header-actions .cart-dot{top:0;right:0}
+  .drawer-account-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}
+  .drawer-account-row a,.drawer-account-row button{width:100%;min-height:44px;padding:9px 7px;font-size:12px;white-space:normal;text-align:center}
+  .cat-drawer{width:min(88vw,340px);padding-top:max(18px,env(safe-area-inset-top))}
+  .bottom-sheet{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+  .mobile-search-inline{margin-left:14px;margin-right:14px}
+  .mobile-search-inline input{min-width:0}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p-card{min-width:0}
+  .p-name,.p-seller{overflow-wrap:anywhere}
+  .p-price-row{flex-wrap:wrap;gap:4px 7px}
+  .p-media{aspect-ratio:1/1}
+  .p-media img{object-fit:contain}
+  .hero-copy{max-width:100%}
+  .hero-copy .tagline{max-width:90%}
+  .blog-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+  .header-top{gap:6px;padding:10px 10px}
+  .logo{font-size:14px;gap:6px}
+  .logo-mark{width:30px;height:30px}
+  .header-actions{gap:4px}
+  .header-actions .icon-btn{width:32px;min-width:32px;height:36px;padding:4px}
+  .hamburger-btn{padding:4px;margin-right:0}
+  .mobile-search-inline{margin-left:10px;margin-right:10px}
+  .product-grid{gap:8px}
+  .p-body{padding:10px 8px 12px}
+  .blog-home-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .cat-drawer,.bottom-sheet,.p-card{transition:none}
+}
 </style>
 <script src="assets/access-gate.js" data-entry="index.html"></script>
 </head>
@@ -674,7 +716,10 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span class="lbl-text" id="hdrAccountLbl">Crea tu cuenta</span>
       </a>
-      <button class="icon-btn search-toggle-btn" onclick="toggleMobileSearch()">
+      <a href="auth/login.html" class="icon-btn mobile-account-btn" id="mobileAccount" aria-label="Iniciar sesión" title="Iniciar sesión">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <button class="icon-btn search-toggle-btn" onclick="toggleMobileSearch()" aria-label="Buscar productos">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       </button>
       <a href="cuenta/carrito.html" class="icon-btn" aria-label="Ver carrito">
@@ -1196,6 +1241,7 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
       } catch (e) { console.warn("No se pudieron cargar favoritos", e); }
     }
     const acc = document.getElementById('hdrAccount');
+    const mobileAcc = document.getElementById('mobileAccount');
     const sell = document.getElementById('hdrSell');
     const drawerSell = document.getElementById('drawerSell');
     const drawerRow = document.getElementById('drawerAccountRow');
@@ -1203,6 +1249,10 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
     if (!user || !profile) {
       desktopLogout?.remove();
       acc.href = 'auth/login.html';
+      mobileAcc.href = 'auth/login.html';
+      mobileAcc.setAttribute('aria-label','Iniciar sesión');
+      mobileAcc.title = 'Iniciar sesión';
+      mobileAcc.classList.remove('is-authenticated');
       document.getElementById('hdrAccountLbl').textContent = 'Iniciar sesión';
       sell.href = 'auth/login.html';
       drawerSell.href = 'auth/login.html';
@@ -1228,6 +1278,10 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
     const first = (profile.name || '').split(' ')[0] || 'Mi cuenta';
     const isAdmin = profile.role === 'admin';
     acc.href = isAdmin ? 'admin/dashboard.html' : 'cuenta/dashboard.html';
+    mobileAcc.href = isAdmin ? 'admin/dashboard.html' : 'cuenta/dashboard.html';
+    mobileAcc.setAttribute('aria-label',isAdmin ? 'Panel de administración' : 'Mi cuenta de ' + first);
+    mobileAcc.title = isAdmin ? 'Panel de administración' : 'Mi cuenta · ' + first;
+    mobileAcc.classList.add('is-authenticated');
     document.getElementById('hdrAccountLbl').textContent = isAdmin ? 'Administración' : first;
     sell.href = 'cuenta/publicar.html';
     drawerSell.href = 'cuenta/publicar.html';
