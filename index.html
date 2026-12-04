@@ -61,7 +61,7 @@ input:focus{border-color:#398354;box-shadow:0 0 0 3px #39835420}
 (()=> {
 const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),hint=document.getElementById('hint');
 let W=0,H=0,DPR=1,progress=0,dragging=false,flying=false,flight=0,last=performance.now(),clouds=[];
-const path=[{x:.08,y:.91},{x:.19,y:.84},{x:.27,y:.77},{x:.34,y:.79},{x:.41,y:.68},{x:.48,y:.64},{x:.54,y:.54},{x:.62,y:.49},{x:.68,y:.40},{x:.76,y:.34},{x:.83,y:.25},{x:.89,y:.17}];
+const path=[{x:.08,y:.91},{x:.19,y:.84},{x:.27,y:.77},{x:.34,y:.79},{x:.41,y:.68},{x:.48,y:.64},{x:.54,y:.54},{x:.60,y:.48},{x:.63,y:.41},{x:.59,y:.35},{x:.56,y:.30},{x:.53,y:.27}];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);clouds=Array.from({length:7},(_,i)=>({x:(i*173+80)%W,y:35+(i*79)%(H*.43),s:.65+(i%3)*.22,v:.12+(i%3)*.1}));}
 function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();}
