@@ -672,17 +672,30 @@ export async function saveHeroSlides(slides,user,profile){
  });
  await setDoc(doc(db,"siteSettings","homepage"),{heroSlides:clean,updatedAt:serverTimestamp(),updatedBy:user.uid});return clean;
 }
-export async function uploadHeroBanner(uid,file,index=0){
+async function optimizeHeroImage(file,mobile=false){
+ let source,release=()=>{};
+ try{
+  if(typeof createImageBitmap==="function")source=await createImageBitmap(file);
+  else{const url=URL.createObjectURL(file),img=new Image();release=()=>URL.revokeObjectURL(url);await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});source=img;}
+  const maxWidth=mobile?1080:1920,maxHeight=mobile?1440:1200,ratio=Math.min(1,maxWidth/source.width,maxHeight/source.height);
+  const width=Math.max(1,Math.round(source.width*ratio)),height=Math.max(1,Math.round(source.height*ratio));
+  const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
+  const context=canvas.getContext("2d",{alpha:false});context.imageSmoothingEnabled=true;context.imageSmoothingQuality="high";context.drawImage(source,0,0,width,height);
+  const toBlob=quality=>new Promise(resolve=>canvas.toBlob(resolve,"image/webp",quality));
+  let blob=await toBlob(.84);if(!blob)throw new Error("No se pudo optimizar la imagen. Prueba con JPG o WEBP.");
+  if(blob.size>850*1024){const smaller=await toBlob(.76);if(smaller&&smaller.size<blob.size)blob=smaller;}
+  return blob;
+ }finally{if(source&&typeof source.close==="function")source.close();release();}
+}
+export async function uploadHeroBanner(uid,file,index=0,options={}){
  if(!uid||!file)throw new Error("Selecciona una imagen e inicia sesión.");
  const mime=String(file.type||"").toLowerCase();
- const extensions={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"};
- if(!extensions[mime])throw new Error("Usa imágenes JPG, PNG o WEBP.");
- if(file.size>8*1024*1024)throw new Error("Cada imagen puede pesar hasta 8 MB.");
- // El banner se almacena tal como fue seleccionado: sin canvas, compresión,
- // cambio de dimensiones ni conversión de formato.
- const key=(globalThis.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36);
- const storageRef=ref(storage,"hero-banners/"+uid+"/"+key+"-"+index+"."+extensions[mime]);
- const task=uploadBytesResumable(storageRef,file,{contentType:mime,cacheControl:"public,max-age=31536000"});
+ if(!["image/jpeg","image/png","image/webp"].includes(mime))throw new Error("Usa imágenes JPG, PNG o WEBP.");
+ if(file.size>8*1024*1024)throw new Error("Cada imagen puede pesar hasta 8 MB antes de optimizar.");
+ const blob=await optimizeHeroImage(file,options.mobile===true);
+ const key=(globalThis.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36),variant=options.mobile?"mobile":"desktop";
+ const storageRef=ref(storage,"hero-banners/"+uid+"/"+key+"-"+index+"-"+variant+".webp");
+ const task=uploadBytesResumable(storageRef,blob,{contentType:"image/webp",cacheControl:"public,max-age=31536000, immutable"});
  await new Promise((resolve,reject)=>task.on("state_changed",null,reject,resolve));
  try{return await getDownloadURL(storageRef);}catch(error){await deleteObject(storageRef).catch(()=>{});throw error;}
 }
