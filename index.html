@@ -27,8 +27,6 @@ header{position:fixed;z-index:3;top:0;left:0;right:0;padding:20px clamp(18px,4vw
 .eyebrow{font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#246b43;margin:0 0 12px}
 h1{font-size:clamp(30px,4.8vw,62px);line-height:.98;letter-spacing:-.055em;color:#174b35;margin:0 0 13px;font-weight:900}
 .intro p{font-size:clamp(12px,1.25vw,16px);line-height:1.55;color:#285b3e;font-weight:700;margin:0;max-width:360px}
-.hint{position:fixed;z-index:2;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 16px;border-radius:30px;background:#f4fff0dc;border:1px solid #fff;color:#24593b;font-size:12px;font-weight:900;box-shadow:0 5px 20px #174b3520;white-space:nowrap;pointer-events:none}
-.hint span{color:#d07825}
 .access{position:fixed;z-index:4;right:clamp(14px,3vw,38px);bottom:clamp(14px,3vw,34px);width:min(310px,calc(100vw - 28px));padding:20px 21px 17px;border-radius:18px;background:#fffef2f2;border:2px solid #fff;box-shadow:0 12px 40px #174b3530;backdrop-filter:blur(10px)}
 .access .kicker{margin:0 0 4px;color:#398354;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
 .access h2{margin:0 0 5px;font-size:22px;line-height:1.1;color:#174b35;letter-spacing:-.04em}
@@ -45,18 +43,17 @@ input:focus{border-color:#398354;box-shadow:0 0 0 3px #39835420}
 @media(max-width:650px){
 header{padding:12px 14px}.brand{font-size:10px;gap:7px}.brand-mark{width:28px;height:28px}.status{font-size:8px;padding:7px 9px}
 .intro{top:76px;left:18px;max-width:78vw}h1{font-size:36px;max-width:300px}.intro p{max-width:270px;font-size:11px}
-.access{left:50%;right:auto;bottom:12px;transform:translateX(-50%);width:min(340px,calc(100vw - 28px));padding:12px 15px 10px;border:1px solid #fff;border-radius:15px;background:#fffef2ed;box-shadow:0 8px 25px #174b3530;backdrop-filter:blur(12px)}
-.access .kicker{font-size:8px;margin-bottom:2px}.access h2{font-size:17px;margin-bottom:3px}.access .helper{font-size:10px;line-height:1.3;margin-bottom:8px}
-label{font-size:10px;margin-bottom:4px}input{height:36px;padding:0 38px 0 10px;font-size:12px;border-radius:8px}.toggle{right:3px;top:2px;width:30px;height:30px;font-size:12px}
-.submit{height:37px;font-size:10px;margin-top:7px;border-radius:8px}.error{min-height:11px;margin:4px 0 0;font-size:9px}.privacy{display:none}
-.hint{left:50%;bottom:205px;transform:translateX(-50%);font-size:10px;padding:8px 12px;max-width:calc(100vw - 28px);white-space:normal;text-align:center}
+.access{left:auto;right:10px;bottom:12px;transform:none;width:min(218px,calc(100vw - 20px));padding:10px 11px 8px;border:1px solid #fff;border-radius:13px;background:#fffef2ed;box-shadow:0 7px 22px #174b3528;backdrop-filter:blur(10px)}
+.access .kicker{font-size:8px;margin-bottom:2px}.access h2{font-size:15px;line-height:1.12;margin-bottom:3px}.access .helper{font-size:9px;line-height:1.3;margin-bottom:7px}
+label{font-size:9px;margin-bottom:4px}input{height:34px;padding:0 34px 0 9px;font-size:11px;border-radius:7px}.toggle{right:2px;top:2px;width:29px;height:29px;font-size:11px}
+.submit{height:34px;font-size:9px;margin-top:7px;border-radius:7px}.error{min-height:10px;margin:4px 0 0;font-size:9px}.privacy{display:none}
 }
 @media(max-width:650px) and (max-height:650px){
-.intro{top:65px}h1{font-size:30px}.intro p{display:none}
-.access{bottom:8px;padding:9px 12px 7px;width:min(320px,calc(100vw - 24px))}
-.access .helper{margin-bottom:5px}.hint{bottom:176px}
+.intro{top:65px}h1{font-size:30px}.intro p{font-size:10px}
+.access{right:8px;bottom:8px;width:min(198px,calc(100vw - 16px));padding:8px 9px 6px}
+.access .helper{margin-bottom:5px}
 }
-@media(max-height:620px) and (min-width:651px){.intro{top:82px}h1{font-size:42px}.access{bottom:12px;padding:13px 16px}.hint{bottom:12px;left:42%;}}
+@media(max-height:620px) and (min-width:651px){.intro{top:82px}h1{font-size:42px}.access{bottom:12px;padding:13px 16px}}
 @media(prefers-reduced-motion:reduce){.submit{transition:none}}
 </style>
 </head>
@@ -64,7 +61,6 @@ label{font-size:10px;margin-bottom:4px}input{height:36px;padding:0 38px 0 10px;f
 <canvas id="world" aria-label="Paisaje pixel art interactivo: arrastra a la exploradora por el sendero hasta la cima para verla volar en parapente"></canvas>
 <header><div class="brand"><span class="brand-mark">M</span><span>MERCADO NORTE SUR</span></div><span class="status">Acceso privado · Desarrollo</span></header>
 <section class="intro"><p class="eyebrow">Una aventura de norte a sur</p><h1>El camino<br>nos conecta.</h1><p>Explora la montaña, encuentra tu camino y alcanza nuevas alturas.</p></section>
-<div class="hint" id="hint">↗ <span>Arrastra a la exploradora</span> siguiendo el sendero hasta la cima</div>
 <aside class="access">
 <p class="kicker">Acceso exclusivo</p><h2>Explora el desarrollo</h2><p class="helper">Ingresa la contraseña para acceder a Mercado Norte Sur.</p>
 <form id="accessForm"><label for="accessPassword">Contraseña de acceso</label><div class="field"><input id="accessPassword" name="password" type="password" placeholder="Escribe tu contraseña" autocomplete="current-password" required><button class="toggle" type="button" id="togglePassword" aria-label="Mostrar contraseña">◉</button></div><button class="submit" type="submit">INGRESAR AL MARKETPLACE →</button><p class="error" id="errorMessage" role="alert" aria-live="polite"></p></form>
@@ -72,7 +68,7 @@ label{font-size:10px;margin-bottom:4px}input{height:36px;padding:0 38px 0 10px;f
 </aside>
 <script>
 (()=> {
-const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),hint=document.getElementById('hint');
+const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');
 let W=0,H=0,DPR=1,progress=0,dragging=false,flying=false,flight=0,last=performance.now(),clouds=[];
 const path=[{x:.08,y:.91},{x:.19,y:.84},{x:.27,y:.77},{x:.34,y:.79},{x:.41,y:.68},{x:.48,y:.64},{x:.54,y:.54},{x:.60,y:.48},{x:.63,y:.41},{x:.59,y:.35},{x:.56,y:.30},{x:.53,y:.27}];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -119,12 +115,12 @@ rect(-3*s,-34*s,2*s,2*s,'#2a2924');rect(3*s,-34*s,2*s,2*s,'#2a2924');
 rect(-8*s,-13*s,6*s,12*s,'#e9eee1');rect(2*s,-13*s,6*s,12*s,'#e9eee1');rect(-9*s,-2*s,8*s,4*s,'#6c4b35');rect(2*s,-2*s,9*s,4*s,'#6c4b35');
 ctx.restore();}
 function draw(now){const dt=Math.min((now-last)/1000,.04);last=now;scene(now);
-if(flying){flight+=dt*.22;const start=pointAt(1);const x=start.x+W*(flight*.68),y=start.y-H*(flight*.62)+Math.sin(flight*7)*18;pixelPerson(x,y,Math.max(.65,Math.min(1.15,W/1000)),true);if(flight>1.5){flying=false;flight=0;progress=0;hint.innerHTML='¡Nueva aventura! <span>Vuelve a llevarla a la cima</span>';}}
-else{const p=pointAt(progress);pixelPerson(p.x,p.y,Math.max(.65,Math.min(1.15,W/1000)),progress>.82);if(progress>=.999){flying=true;hint.innerHTML='<span>¡Llegaste a la cima!</span> Despegando en parapente…';}}
+if(flying){flight+=dt*.22;const start=pointAt(1);const x=start.x+W*(flight*.68),y=start.y-H*(flight*.62)+Math.sin(flight*7)*18;pixelPerson(x,y,Math.max(.65,Math.min(1.15,W/1000)),true);if(flight>1.5){flying=false;flight=0;progress=0;}}
+else{const p=pointAt(progress);pixelPerson(p.x,p.y,Math.max(.65,Math.min(1.15,W/1000)),progress>.82);if(progress>=.999){flying=true;}}
 requestAnimationFrame(draw);}
 function coords(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
 canvas.addEventListener('pointerdown',e=>{const p=coords(e),c=pointAt(progress),scale=Math.max(.65,Math.min(1.15,W/1000));if(Math.hypot(p.x-c.x,p.y-(c.y-20*scale))<55*scale&&!flying){dragging=true;canvas.classList.add('dragging');canvas.setPointerCapture(e.pointerId);}});
-canvas.addEventListener('pointermove',e=>{if(!dragging)return;const p=coords(e),next=nearestProgress(p.x,p.y);progress=Math.max(progress,clamp(next,0,1));if(progress>.04)hint.textContent='Sigue el sendero hasta la cima';});
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;const p=coords(e),next=nearestProgress(p.x,p.y);progress=Math.max(progress,clamp(next,0,1));});
 function stop(){dragging=false;canvas.classList.remove('dragging');}
 canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
 window.addEventListener('resize',resize);resize();requestAnimationFrame(draw);
