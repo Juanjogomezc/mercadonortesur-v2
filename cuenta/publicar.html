@@ -7,6 +7,7 @@
 <title>Publicar anuncio · Mercado Norte Sur</title>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/styles.css">
 <style>
 /* ============================================================
    Mercado Norte Sur — Design system compartido
@@ -362,6 +363,9 @@ body{font-size:15.5px;line-height:1.55}.form-card h2{font-size:21px}.form-card .
       <a href="dashboard.html" class="btn-ghost">Volver a mi cuenta</a>
     </div>
   </div>
+  <nav class="header-actions account-section-nav" data-auth-nav aria-label="Navegación de cuenta">
+    <a href="../marketplace.html">Comprar</a><a href="favoritos.html">Favoritos</a><a href="carrito.html" class="icon-btn">Carrito</a><a href="dashboard.html" data-auth-account>Mi cuenta</a>
+  </nav>
 </header>
 
 <main class="wrap">
@@ -472,6 +476,8 @@ body{font-size:15.5px;line-height:1.55}.form-card h2{font-size:21px}.form-card .
   import {
     watchUser, createListing, resubmitListing, fetchListing, uploadListingImages, deleteListingImageUrls, friendlyError, safeUrl, esc
   } from "../assets/firebase.js";
+  import { setupAuthNavigation } from "../assets/auth-nav.js";
+  setupAuthNavigation(document.querySelector("[data-auth-nav]"), "../");
   import { CAT_LABELS } from "../assets/reports.js";
 
   const $ = (id) => document.getElementById(id);
