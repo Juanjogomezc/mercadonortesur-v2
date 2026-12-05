@@ -286,6 +286,10 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
 /* Accesibilidad de contraste para controles */
 .pill-toggle button.on{background:#223B2C;color:#FFFFFF;}
 .toast{background:#223B2C;color:#FFFFFF;}
+
+.admin-view-site{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--rust);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.admin-view-site:hover{background:var(--rust);color:#fff}
+@media(max-width:600px){.admin-view-site{font-size:12px;padding:7px 10px;min-height:34px}.admin-topbar{gap:8px}}
 </style>
 <style>
   body{background:var(--bg-subtle);}
@@ -415,10 +419,11 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
   <button class="menu-btn" onclick="document.getElementById('adminSidebar').classList.add('open'); document.getElementById('adminOverlay').classList.add('open');">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
-  <a href="../index.html" class="logo" aria-label="Mercado Norte Sur, panel de administración">
+  <a href="../marketplace.html" class="logo" aria-label="Mercado Norte Sur, panel de administración">
     <span class="logo-mark"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20L9 8L13 15L16 10L21 20H3Z" fill="white"/></svg></span>
     <span class="admin-brand-copy"><span class="admin-brand-name">Mercado Norte Sur</span><span class="admin-brand-caption">Administración</span></span>
   </a>
+  <a class="admin-view-site" href="../marketplace.html">Ver marketplace ↗</a>
 </div>
 <div class="admin-overlay" id="adminOverlay" onclick="document.getElementById('adminSidebar').classList.remove('open'); this.classList.remove('open');"></div>
 
