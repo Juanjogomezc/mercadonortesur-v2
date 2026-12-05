@@ -41,7 +41,7 @@ export function setupAuthNavigation(nav, root = "") {
       exit.setAttribute("aria-disabled", "true");
       try {
         await logout();
-        location.assign(root + "index.html");
+        location.assign(root + "marketplace.html");
       } catch (error) {
         console.error("No se pudo cerrar la sesión", error);
         exit.textContent = "Reintentar cierre de sesión";
