@@ -106,9 +106,11 @@ function pointAt(t){const n=path.length-1,v=clamp(t,0,.9999)*n,i=Math.floor(v),f
 function nearestProgress(x,y){let best=0,dist=Infinity;for(let i=0;i<=800;i++){const t=i/800,p=pointAt(t),d=(p.x-x)**2+(p.y-y)**2;if(d<dist){dist=d;best=t;}}return best;}
 function pixelPerson(x,y,scale,withCanopy){
 const s=scale;ctx.save();ctx.translate(Math.round(x),Math.round(y));if(withCanopy){ // paraglider canopy
-poly([[-31*s,-42*s],[-23*s,-57*s],[-10*s,-65*s],[0,-67*s],[13*s,-62*s],[26*s,-52*s],[32*s,-42*s],[20*s,-46*s],[8*s,-48*s],[0,-47*s],[-10*s,-48*s],[-23*s,-46*s]],'#e9a63d');
-poly([[-31*s,-42*s],[-10*s,-48*s],[0,-47*s],[0,-42*s],[-18*s,-39*s]],'#f6d36b');
-poly([[0,-47*s],[20*s,-46*s],[32*s,-42*s],[13*s,-38*s],[0,-42*s]],'#f3f0d0');
+// Vela rosa con franja azul, tomando los colores de la referencia
+poly([[-31*s,-42*s],[-23*s,-57*s],[-10*s,-65*s],[0,-67*s],[13*s,-62*s],[26*s,-52*s],[32*s,-42*s],[20*s,-46*s],[8*s,-48*s],[0,-47*s],[-10*s,-48*s],[-23*s,-46*s]],'#D982AD');
+poly([[-28*s,-49*s],[-17*s,-59*s],[-5*s,-64*s],[8*s,-64*s],[21*s,-55*s],[28*s,-47*s],[15*s,-49*s],[2*s,-51*s],[-12*s,-51*s]],'#E9A0C0');
+poly([[-30*s,-45*s],[-22*s,-48*s],[-10*s,-50*s],[0,-50*s],[12*s,-49*s],[29*s,-44*s],[26*s,-40*s],[11*s,-44*s],[0,-45*s],[-13*s,-44*s],[-27*s,-41*s]],'#4F9BCB');
+poly([[-31*s,-42*s],[-18*s,-43*s],[-4*s,-45*s],[0,-45*s],[12*s,-44*s],[32*s,-42*s],[20*s,-38*s],[0,-41*s],[-18*s,-39*s]],'#D982AD');
 ctx.strokeStyle='#5c5140';ctx.lineWidth=1.5*s;ctx.beginPath();ctx.moveTo(-22*s,-43*s);ctx.lineTo(-2*s,-8*s);ctx.lineTo(22*s,-43*s);ctx.stroke();}
  // backpack and body
 rect(-8*s,-29*s,15*s,17*s,'#d88935');rect(-6*s,-31*s,10*s,8*s,'#f1b54b');
