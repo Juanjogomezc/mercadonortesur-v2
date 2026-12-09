@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#8fd8a0">
 <meta name="robots" content="noindex,nofollow">
 <title>Acceso privado | Mercado Norte Sur</title>
-<link rel="icon" type="image/svg+xml" href="assets/logo-mns.webp">
-<link rel="apple-touch-icon" href="assets/logo-mns.webp">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261209">
+<link rel="apple-touch-icon" href="assets/logo-mns.webp?v=20261209">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@ body{font-family:Nunito,system-ui,sans-serif;background:#a9e5d0;color:var(--ink)
 header{position:fixed;z-index:3;top:0;left:0;right:0;padding:20px clamp(18px,4vw,54px);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 .brand,.status{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:9px;color:#1B1A17;font-weight:700;letter-spacing:0;font-size:18px;text-shadow:none}
-.brand-mark{width:30px;height:30px;border-radius:8px;background:#D2551F;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:transparent;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .status{padding:8px 13px;border:1px solid #ffffffa6;background:#f4fff0c9;border-radius:30px;color:#285a3c;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(8px)}
 .intro{position:fixed;z-index:2;left:clamp(20px,5vw,72px);top:clamp(82px,13vh,140px);max-width:min(420px,48vw);pointer-events:none;text-shadow:0 2px 0 #ffffffb8}
 .eyebrow{font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#246b43;margin:0 0 12px}
@@ -56,10 +56,11 @@ label{font-size:9px;margin-bottom:4px}input{height:38px;padding:0 34px 0 9px;fon
 @media(max-height:620px) and (min-width:651px){.intro{top:82px}h1{font-size:42px}.access{bottom:12px;padding:13px 16px}}
 @media(prefers-reduced-motion:reduce){.submit{transition:none}}
 </style>
-<style>.logo-mark,.brand-mark,.mark{background:transparent!important}.logo-mark img,.brand-mark img,.mark img{width:100%;height:100%;object-fit:contain;display:block}</style></head>
+<style>.logo-mark,.brand-mark,.mark{background:transparent!important}.logo-mark img,.brand-mark img,.mark img{width:100%;height:100%;object-fit:contain;display:block;opacity:1}</style><link rel="preload" as="image" href="assets/logo-mns.webp?v=20261209" fetchpriority="high">
+</head>
 <body>
 <canvas id="world" aria-label="Paisaje pixel art interactivo: arrastra a la exploradora por el sendero hasta la cima para verla volar en parapente"></canvas>
-<header><div class="brand"><span class="brand-mark"><img src="assets/logo-mns.webp" alt=""></span><span>Mercado Norte Sur</span></div></header>
+<header><div class="brand"><span class="brand-mark"><img src="assets/logo-mns.webp?v=20261209" alt=""></span><span>Mercado Norte Sur</span></div></header>
 <section class="intro"><p class="eyebrow">Una aventura de norte a sur</p><h1>El camino<br>nos conecta.</h1><p>Explora la montaña, encuentra tu camino y alcanza nuevas alturas.</p></section>
 <aside class="access">
 <p class="kicker">Acceso exclusivo</p><h2>Explora el desarrollo</h2><p class="helper">Ingresa la contraseña para acceder a Mercado Norte Sur.</p>
