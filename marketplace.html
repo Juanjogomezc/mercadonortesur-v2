@@ -980,9 +980,26 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
     if(!config)return;
     const labels=config.categoryLabels||{};
     Object.assign(CAT_LABELS,labels);
-    document.querySelectorAll(".cat-nav a[data-cat]").forEach(a=>{if(labels[a.dataset.cat])a.textContent=labels[a.dataset.cat];});
-    document.querySelectorAll(".drawer-cats a[data-cat]").forEach(a=>{const key=a.dataset.cat;if(labels[key]){const count=a.querySelector("span");a.textContent=labels[key]+" ";if(count)a.appendChild(count);}});
-    document.querySelectorAll("#catStrip .cat-chip[data-cat]").forEach(chip=>{const name=chip.querySelector(".name");if(name&&labels[chip.dataset.cat])name.textContent=labels[chip.dataset.cat];});
+    const categoryOrder=Array.isArray(config.categoryOrder)?config.categoryOrder:["camping","escalada","trekking","surf","pesca","ciclismo","nieve","navegacion","servicios"];
+    const hiddenCategories=new Set(config.hiddenCategories||[]);
+    [".cat-nav a[data-cat]",".drawer-cats a[data-cat]","#catStrip .cat-chip[data-cat]"].forEach(selector=>{
+      const nodes=[...document.querySelectorAll(selector)];
+      nodes.forEach(node=>{
+        const key=node.dataset.cat;
+        node.hidden=key!=="all"&&hiddenCategories.has(key);
+        if(!node.hidden&&labels[key]){
+          if(node.matches(".cat-chip")){const name=node.querySelector(".name");if(name)name.textContent=labels[key];}
+          else if(node.closest(".drawer-cats")){const count=node.querySelector("span");node.textContent=labels[key]+" ";if(count)node.appendChild(count);}
+          else node.textContent=labels[key];
+        }
+      });
+      const parent=nodes[0]?.parentElement;
+      if(parent)nodes.sort((a,b)=>{
+        const ai=a.dataset.cat==="all"?-1:categoryOrder.indexOf(a.dataset.cat);
+        const bi=b.dataset.cat==="all"?-1:categoryOrder.indexOf(b.dataset.cat);
+        return (ai<0?999:ai)-(bi<0?999:bi);
+      }).forEach(node=>parent.appendChild(node));
+    });
     const rawMessages=Array.isArray(config.announcementMessages)?config.announcementMessages:[];
     const messages=rawMessages.map(value=>String(value??"").trim()).filter(message=>message&&message.toLowerCase()!=="svg"&&!/<\/?svg\b/i.test(message));
     const announcements=messages.length?messages:["Somos quienes conectamos · Desde el Norte al Sur"];
