@@ -755,7 +755,7 @@ const DEFAULT_SITE_CONTENT = {
  ]
 };
 function normalizeSiteContent(data={}){
- return {announcementMessages:Array.isArray(data.announcementMessages)?data.announcementMessages:DEFAULT_SITE_CONTENT.announcementMessages,categoryLabels:{...DEFAULT_SITE_CONTENT.categoryLabels,...(data.categoryLabels||{})},footerGroups:Array.isArray(data.footerGroups)?data.footerGroups:DEFAULT_SITE_CONTENT.footerGroups};
+ return {announcementMessages:Array.isArray(data.announcementMessages)?data.announcementMessages:DEFAULT_SITE_CONTENT.announcementMessages,categoryLabels:{...DEFAULT_SITE_CONTENT.categoryLabels,...(data.categoryLabels||{})},categoryOrder:Array.isArray(data.categoryOrder)?data.categoryOrder: Object.keys(DEFAULT_SITE_CONTENT.categoryLabels).filter(k=>k!=="all"),hiddenCategories:Array.isArray(data.hiddenCategories)?data.hiddenCategories:[],footerGroups:Array.isArray(data.footerGroups)?data.footerGroups:DEFAULT_SITE_CONTENT.footerGroups};
 }
 // El editor administrativo carga la proyección pública, que contiene únicamente
 // textos, categorías y enlaces destinados a mostrarse en el sitio. El panel sigue
@@ -777,7 +777,10 @@ export async function saveSiteContent(content,user,profile){
  for(const key of keys){const value=String(content.categoryLabels?.[key]||"").trim().slice(0,40);if(!value)throw new Error("Completa el nombre de todas las categorías.");labels[key]=value;}
  const groups=(content.footerGroups||[]).slice(0,4).map(group=>({title:String(group.title||"").trim().slice(0,50),links:(group.links||[]).slice(0,8).map(link=>({label:String(link.label||"").trim().slice(0,70),url:String(link.url||"#").trim().slice(0,300),action:String(link.action||"").slice(0,30)}))}));
  if(groups.length!==4||groups.some(g=>!g.title||g.links.some(l=>!l.label||!l.url)))throw new Error("Revisa los títulos y enlaces del pie de página.");
- const published={announcementMessages:messages,categoryLabels:labels,footerGroups:groups};
+ const categoryOrder=(Array.isArray(content.categoryOrder)?content.categoryOrder:keys.filter(k=>k!=="all")).filter((key,index,arr)=>keys.includes(key)&&key!=="all"&&arr.indexOf(key)===index);
+ for(const key of keys.filter(k=>k!=="all"))if(!categoryOrder.includes(key))categoryOrder.push(key);
+ const hiddenCategories=[...new Set((content.hiddenCategories||[]).filter(key=>keys.includes(key)&&key!=="all"))];
+ const published={announcementMessages:messages,categoryLabels:labels,categoryOrder,hiddenCategories,footerGroups:groups};
  const metadata={updatedAt:serverTimestamp(),updatedBy:user.uid};
  // La copia privada es la fuente del editor; la copia pública solo alimenta la presentación del sitio.
  await setDoc(doc(db,"siteSettings","siteContentAdmin"),{...published,...metadata});
