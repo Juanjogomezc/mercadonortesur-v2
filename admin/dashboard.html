@@ -963,6 +963,29 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
 
   /* ---------- Contenido general del sitio ---------- */
   let siteContentDraft=null, sitePagesCache=[], siteContentLoaded=false;
+  let siteCategoryOrder=[],siteHiddenCategories=new Set();
+  function renderSiteCategories(labels={}){
+    const root=$("siteCategoryFields");
+    root.innerHTML=siteCategoryOrder.map((key,index)=>{
+      const hidden=siteHiddenCategories.has(key);
+      return '<div class="field site-category-row" data-category-row="'+key+'" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:0"><div style="flex:1;min-width:0"><label style="margin:0 0 5px">'+esc(key.charAt(0).toUpperCase()+key.slice(1))+'</label><input data-site-category="'+key+'" maxlength="40" value="'+esc(labels[key]||"")+'" style="width:100%"><small style="display:block;color:var(--text-muted);margin-top:4px">'+(hidden?"Eliminada de la navegación":"Visible en la navegación")+'</small></div><div style="display:flex;flex-direction:column;gap:4px"><button type="button" class="btn-outline-sm" data-cat-move="-1" data-cat-key="'+key+'" aria-label="Subir categoría" '+(index===0?"disabled":"")+'>↑</button><button type="button" class="btn-outline-sm" data-cat-move="1" data-cat-key="'+key+'" aria-label="Bajar categoría" '+(index===siteCategoryOrder.length-1?"disabled":"")+'>↓</button><button type="button" class="btn-outline-sm" data-cat-toggle="'+key+'">'+(hidden?"Restaurar":"Eliminar")+'</button></div></div>';
+    }).join("");
+  }
+  $("siteCategoryFields").addEventListener("click",event=>{
+    const move=event.target.closest("[data-cat-move]"),toggle=event.target.closest("[data-cat-toggle]");
+    const labels={};
+    $("siteCategoryFields").querySelectorAll("[data-site-category]").forEach(input=>labels[input.dataset.siteCategory]=input.value);
+    if(move){
+      const key=move.dataset.catKey,index=siteCategoryOrder.indexOf(key),next=index+Number(move.dataset.catMove);
+      if(next<0||next>=siteCategoryOrder.length)return;
+      [siteCategoryOrder[index],siteCategoryOrder[next]]=[siteCategoryOrder[next],siteCategoryOrder[index]];
+      renderSiteCategories(labels);
+    }else if(toggle){
+      const key=toggle.dataset.catToggle;
+      if(siteHiddenCategories.has(key))siteHiddenCategories.delete(key);else siteHiddenCategories.add(key);
+      renderSiteCategories(labels);
+    }
+  });
   const SITE_CATEGORY_KEYS=["all","camping","escalada","trekking","surf","pesca","ciclismo","nieve","navegacion","servicios"];
   async function loadSiteEditor(){
     const saveButton=$("siteContentSave");
@@ -974,7 +997,10 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
       if(!config||!Array.isArray(config.footerGroups)||!config.categoryLabels)throw new Error("La configuración recibida está incompleta. Vuelve a cargarla.");
       siteContentDraft=config;
       $("siteMessages").value=(config.announcementMessages||[]).join("\n");
-      $("siteCategoryFields").innerHTML=SITE_CATEGORY_KEYS.map(key=>'<div class="field"><label>'+esc(key==="all"?"Todos":key.charAt(0).toUpperCase()+key.slice(1))+'</label><input data-site-category="'+key+'" maxlength="40" value="'+esc(config.categoryLabels?.[key]||"")+'"></div>').join("");
+      siteCategoryOrder=(Array.isArray(config.categoryOrder)?config.categoryOrder: SITE_CATEGORY_KEYS.filter(key=>key!=="all")).filter(key=>SITE_CATEGORY_KEYS.includes(key)&&key!=="all");
+       SITE_CATEGORY_KEYS.filter(key=>key!=="all").forEach(key=>{if(!siteCategoryOrder.includes(key))siteCategoryOrder.push(key);});
+       siteHiddenCategories=new Set(config.hiddenCategories||[]);
+       renderSiteCategories(config.categoryLabels||{});
       $("siteFooterFields").innerHTML=config.footerGroups.map((group,gi)=>'<section style="padding:14px 0;border-bottom:1px solid var(--line)"><div class="field"><label>Nombre de columna '+(gi+1)+'</label><input data-footer-title="'+gi+'" maxlength="50" value="'+esc(group.title||"")+'"></div><div class="blog-fields-row">'+(group.links||[]).map((link,li)=>'<div class="field"><label>Enlace '+(li+1)+' · texto</label><input data-footer-label="'+gi+'-'+li+'" maxlength="70" value="'+esc(link.label||"")+'"><label style="margin-top:7px">Destino (URL o ruta)</label><input data-footer-url="'+gi+'-'+li+'" maxlength="300" value="'+esc(link.url||"")+'"></div>').join("")+'</div></section>').join("");
       siteContentLoaded=true;
       if(saveButton)saveButton.disabled=false;
@@ -1000,7 +1026,7 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
     }
     button.disabled=true;
     try{
-      const next={announcementMessages:$("siteMessages").value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean),categoryLabels:{},footerGroups:siteContentDraft.footerGroups.map((group,gi)=>({title:document.querySelector('[data-footer-title="'+gi+'"]').value,links:(group.links||[]).map((link,li)=>({label:document.querySelector('[data-footer-label="'+gi+'-'+li+'"]').value,url:document.querySelector('[data-footer-url="'+gi+'-'+li+'"]').value,action:link.action||""}))}))};
+      const next={announcementMessages:$("siteMessages").value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean),categoryLabels:{},categoryOrder:[...siteCategoryOrder],hiddenCategories:[...siteHiddenCategories],footerGroups:siteContentDraft.footerGroups.map((group,gi)=>({title:document.querySelector('[data-footer-title="'+gi+'"]').value,links:(group.links||[]).map((link,li)=>({label:document.querySelector('[data-footer-label="'+gi+'-'+li+'"]').value,url:document.querySelector('[data-footer-url="'+gi+'-'+li+'"]').value,action:link.action||""}))}))};
       $("siteCategoryFields").querySelectorAll("[data-site-category]").forEach(input=>next.categoryLabels[input.dataset.siteCategory]=input.value);
       siteContentDraft=await saveSiteContent(next,adminUser,adminProfile);
       $("siteContentStatus").textContent="Cambios guardados. La portada, navegación y pie de página ya pueden mostrar el nuevo contenido.";
