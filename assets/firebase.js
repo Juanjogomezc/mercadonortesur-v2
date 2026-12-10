@@ -637,16 +637,16 @@ export async function fetchPublishedBlogPosts(maxItems = 12) {
 export async function fetchPublishedBlogPost(slug) {
   const cleanSlug = String(slug || "").trim();
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(cleanSlug)) return null;
-  // Consulta exacta: status publicado + slug. El índice compuesto ya está
-  // definido en firebase/firestore.indexes.json.
-  const postQuery = query(
+
+  // Consultar solo por estado evita depender de un índice compuesto
+  // status + slug. Las reglas públicas permiten esta consulta y el slug
+  // se compara en cliente para conservar compatibilidad con artículos existentes.
+  const postsQuery = query(
     collection(db, "blogPosts"),
-    where("status", "==", "published"),
-    where("slug", "==", cleanSlug),
-    limit(1)
+    where("status", "==", "published")
   );
-  const snap = await getDocs(postQuery);
-  const item = snap.docs[0];
+  const snap = await getDocs(postsQuery);
+  const item = snap.docs.find(docSnap => String(docSnap.data().slug || "").trim() === cleanSlug);
   return item ? { id: item.id, ...item.data() } : null;
 }
 export async function saveBlogPost(data, id = null) {
