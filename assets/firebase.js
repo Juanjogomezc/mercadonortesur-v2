@@ -637,14 +637,16 @@ export async function fetchPublishedBlogPosts(maxItems = 12) {
 export async function fetchPublishedBlogPost(slug) {
   const cleanSlug = String(slug || "").trim();
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(cleanSlug)) return null;
+  // Consultar por slug y validar estado en cliente evita depender de un índice
+  // compuesto status+slug que puede no existir en proyectos ya desplegados.
   const postQuery = query(
     collection(db, "blogPosts"),
-    where("status", "==", "published"),
     where("slug", "==", cleanSlug),
-    limit(1)
+    limit(10)
   );
   const snap = await getDocs(postQuery);
-  return snap.empty ? null : { id: snap.docs[0].id, ...snap.docs[0].data() };
+  const published = snap.docs.find(item => item.data()?.status === "published");
+  return published ? { id: published.id, ...published.data() } : null;
 }
 export async function saveBlogPost(data, id = null) {
   const title = String(data?.title || "").trim();
