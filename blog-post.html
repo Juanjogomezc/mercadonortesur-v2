@@ -207,15 +207,27 @@
         card.appendChild(form);field.focus();
       }
       async function loadComments(){
-        comments=await fetchBlogComments(post.id);countNode.textContent=comments.length+" comentario"+(comments.length===1?"":"s");
-        list.replaceChildren();const roots=comments.filter(item=>!item.parentId);
-        if(!roots.length){const empty=document.createElement("div");empty.className="comment-empty";empty.textContent="Sé la primera persona en iniciar la conversación.";list.appendChild(empty);}
-        roots.forEach(item=>list.appendChild(renderComment(item)));
+        try {
+          comments=await fetchBlogComments(post.id);
+          countNode.textContent=comments.length+" comentario"+(comments.length===1?"":"s");
+          list.replaceChildren();const roots=comments.filter(item=>!item.parentId);
+          if(!roots.length){const empty=document.createElement("div");empty.className="comment-empty";empty.textContent="Sé la primera persona en iniciar la conversación.";list.appendChild(empty);}
+          roots.forEach(item=>list.appendChild(renderComment(item)));
+        } catch(error) {
+          // Un fallo en comentarios nunca debe ocultar el contenido del artículo.
+          console.warn("No se pudieron cargar los comentarios:",error);
+          countNode.textContent="Comentarios no disponibles";
+          list.replaceChildren();
+          const notice=document.createElement("div");notice.className="comment-empty";
+          notice.textContent="La conversación no está disponible en este momento.";
+          list.appendChild(notice);
+        }
       }
-      await authPersistenceReady;
       renderCompose();
-      onAuthStateChanged(auth,user=>{activeUser=user;renderCompose();if(list.childElementCount)renderCommentState();});
       function renderCommentState(){const roots=comments.filter(item=>!item.parentId);list.replaceChildren();roots.forEach(item=>list.appendChild(renderComment(item)));}
+      authPersistenceReady.then(()=> {
+        onAuthStateChanged(auth,user=>{activeUser=user;renderCompose();if(comments.length)renderCommentState();});
+      }).catch(error=>console.warn("No se pudo inicializar la sesión:",error));
       await loadComments();
 
       const schema={
