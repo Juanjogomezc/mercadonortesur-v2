@@ -155,3 +155,10 @@ header.site .header-actions .avatar-btn{
     transform:none!important;
   }
 }
+
+/* Los botones terracota de la navegación siempre usan texto blanco */
+header.site .header-actions .btn-sell,
+header.site .header-actions a.btn-sell,
+header.site .account-section-nav a.btn-sell{
+  color:#FFFFFF!important;
+}
