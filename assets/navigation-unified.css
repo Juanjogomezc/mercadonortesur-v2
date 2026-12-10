@@ -37,6 +37,7 @@ header.site .account-section-nav{
   margin:0 auto;
   padding:0 32px 10px;
   box-sizing:border-box;
+  justify-content:center;
 }
 header.site .header-actions a,
 header.site .account-section-nav a,
