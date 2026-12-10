@@ -213,6 +213,8 @@
           list.replaceChildren();const roots=comments.filter(item=>!item.parentId);
           if(!roots.length){const empty=document.createElement("div");empty.className="comment-empty";empty.textContent="Sé la primera persona en iniciar la conversación.";list.appendChild(empty);}
           roots.forEach(item=>list.appendChild(renderComment(item)));
+          const targetId=decodeURIComponent(location.hash.slice(1));
+          if(targetId.startsWith("comment-")) requestAnimationFrame(()=>document.getElementById(targetId)?.scrollIntoView({behavior:"smooth",block:"center"}));
         } catch(error) {
           // Un fallo en comentarios nunca debe ocultar el contenido del artículo.
           console.warn("No se pudieron cargar los comentarios:",error);
