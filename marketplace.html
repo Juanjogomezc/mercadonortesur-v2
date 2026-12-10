@@ -676,6 +676,43 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
   .cat-drawer,.bottom-sheet,.p-card{transition:none}
 }
 
+  /* Menús de cuenta: mismo lenguaje visual en escritorio y menú mobile. */
+  .header-actions .icon-btn,
+  .header-actions .btn-sell{
+    min-height:40px;
+    padding:9px 12px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    white-space:nowrap;
+    text-decoration:none;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .header-actions .icon-btn:hover,
+  .header-actions .btn-sell:hover{
+    background:var(--rust-soft);
+    border-color:var(--rust);
+    color:var(--rust-dark);
+  }
+  .drawer-account-links a{
+    min-height:42px;
+    margin:2px 0;
+    padding:10px 12px;
+    border:1px solid transparent;
+    border-radius:9px;
+    color:var(--ink);
+    text-decoration:none;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .drawer-account-links a:hover{
+    background:var(--rust-soft);
+    border-color:var(--line);
+    color:var(--rust-dark);
+  }
+
   /* Cabecera de escritorio: logo, buscador y accesos en columnas independientes. */
   @media (min-width:681px){
     header .header-top{
