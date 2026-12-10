@@ -48,6 +48,47 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // ---------- Notificaciones privadas de actividad del Blog ----------
+    match /users/{uid}/notifications/{notificationId} {
+      function sourceComment() {
+        return get(/databases/$(database)/documents/blogPosts/$(request.resource.data.postId)/comments/$(request.resource.data.commentId)).data;
+      }
+      function sourcePost() {
+        return get(/databases/$(database)/documents/blogPosts/$(request.resource.data.postId)).data;
+      }
+      function sourceParent() {
+        return get(/databases/$(database)/documents/blogPosts/$(request.resource.data.postId)/comments/$(request.resource.data.parentId)).data;
+      }
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if isApprovedUser()
+        && request.resource.data.keys().hasOnly([
+          'postId','postSlug','postTitle','commentId','actorId','actorName',
+          'preview','read','createdAt','type','recipientId'
+        ])
+        && request.resource.data.recipientId == uid
+        && request.resource.data.actorId == request.auth.uid
+        && request.resource.data.actorId != uid
+        && request.resource.data.postId is string
+        && request.resource.data.commentId is string
+        && request.resource.data.actorName is string
+        && request.resource.data.preview is string
+        && request.resource.data.read == false
+        && request.resource.data.createdAt == request.time
+        && sourceComment().authorId == request.auth.uid
+        && sourcePost().status == 'published'
+        && (
+          (request.resource.data.type == 'post_comment'
+            && sourcePost().authorId == uid)
+          || (request.resource.data.type == 'comment_reply'
+            && request.resource.data.parentId is string
+            && sourceParent().authorId == uid)
+        );
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+        && request.resource.data.read is bool;
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
     // ---------- Favoritos privados ----------
     match /users/{uid}/favorites/{listingId} {
       allow read, delete: if signedIn() && request.auth.uid == uid;
