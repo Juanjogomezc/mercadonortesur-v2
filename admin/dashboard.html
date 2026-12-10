@@ -477,6 +477,70 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
   .admin-sidebar #sidebarClose{position:sticky;top:0;z-index:2;background:#fff;padding:8px 10px}
 }
 </style>
+
+<style>
+/* Navegación móvil alineada con la paleta real del home */
+@media(max-width:900px){
+  .admin-topbar .menu-btn{
+    min-width:40px!important;width:40px!important;height:40px!important;
+    padding:0!important;gap:0!important;border:1px solid #223B2C!important;
+    border-radius:10px!important;background:#223B2C!important;color:#FFFFFF!important;
+    box-shadow:0 2px 5px rgba(27,26,23,.14)!important;
+  }
+  .admin-topbar .menu-btn::after{content:none!important}
+  .admin-topbar .menu-btn svg{width:20px;height:20px}
+  .admin-mobile-nav{
+    min-height:52px!important;gap:12px!important;padding:8px 16px!important;
+    background:#FFFFFF!important;border-bottom:1px solid #E7E2D8!important;
+    box-shadow:0 2px 8px rgba(27,26,23,.045)!important;
+  }
+  .admin-mobile-nav button{
+    min-height:36px!important;padding:7px 12px!important;border:1px solid #D2551F!important;
+    border-radius:8px!important;background:#D2551F!important;color:#FFFFFF!important;
+    font-size:12px!important;font-weight:800!important;box-shadow:none!important;
+  }
+  .admin-mobile-nav button:active{background:#B5461A!important;border-color:#B5461A!important}
+  .admin-mobile-nav span{font-size:13px!important;font-weight:800!important;color:#1B1A17!important}
+  .admin-sidebar{
+    width:min(300px,86vw)!important;padding:16px 14px 28px!important;
+    background:#FFFFFF!important;border-right:1px solid #E7E2D8!important;
+    box-shadow:12px 0 32px rgba(27,26,23,.12)!important;
+  }
+  .admin-sidebar #sidebarClose{
+    display:flex!important;align-items:center!important;justify-content:flex-end!important;
+    width:100%!important;min-height:38px!important;margin:0 0 8px!important;
+    padding:4px 2px!important;background:transparent!important;color:#635E55!important;
+  }
+  .admin-sidebar .logo{
+    min-height:68px!important;margin:0 0 18px!important;padding:10px 12px!important;
+    background:#F6F4EF!important;border:1px solid #E7E2D8!important;border-radius:11px!important;
+  }
+  .admin-nav-label{
+    padding:14px 10px 7px!important;color:#96907F!important;
+    font-size:9px!important;letter-spacing:.13em!important;
+  }
+  .admin-nav a,.admin-nav button{
+    min-height:46px!important;margin:3px 0!important;padding:10px 12px!important;
+    gap:10px!important;border:1px solid transparent!important;border-radius:9px!important;
+    color:#635E55!important;font-size:13.5px!important;font-weight:700!important;
+    background:#FFFFFF!important;
+  }
+  .admin-nav a:hover,.admin-nav button:hover{
+    background:#F6F4EF!important;color:#1B1A17!important;
+  }
+  .admin-nav a.active,.admin-nav button.active{
+    background:#FFF4E8!important;border-color:#F0D5C6!important;
+    color:#A63F16!important;box-shadow:inset 3px 0 0 #D2551F!important;
+  }
+  .admin-nav .count{background:#223B2C!important;color:#FFFFFF!important}
+  .admin-nav .admin-nav-subitem{
+    margin-left:8px!important;padding-left:14px!important;
+    background:#F6F4EF!important;color:#635E55!important;
+  }
+  .admin-overlay{background:rgba(27,26,23,.48)!important;backdrop-filter:blur(2px)}
+}
+</style>
+
 </head>
 <body>
 
