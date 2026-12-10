@@ -675,6 +675,16 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
 @media(prefers-reduced-motion:reduce){
   .cat-drawer,.bottom-sheet,.p-card{transition:none}
 }
+
+  /* Accesos de cuenta: mantenerlos visibles y ordenados en escritorio. */
+  @media (min-width:681px){
+    header .header-top{display:flex;align-items:center;gap:clamp(10px,1.4vw,20px);width:100%;min-width:0}
+    header .logo{flex:0 0 auto}
+    header .search-bar{flex:1 1 260px;min-width:140px;width:auto}
+    header .header-actions{display:flex!important;flex:0 0 auto;min-width:max-content;gap:clamp(8px,1vw,14px)}
+    header .header-actions .desktop-only{display:flex!important;visibility:visible!important}
+    header .header-actions .mobile-account-btn{display:none!important}
+  }
 </style>
 <script src="assets/access-gate.js" data-entry="index.html"></script>
 <style>.logo-mark,.brand-mark,.mark{background:transparent!important}.logo-mark img,.brand-mark img,.mark img{width:100%;height:100%;object-fit:contain;display:block}</style><link rel="preload" as="image" href="assets/logo-mns.webp?v=20261209" fetchpriority="high">
