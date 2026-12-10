@@ -107,6 +107,52 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // ---------- Comentarios y respuestas del Blog ----------
+    match /blogPosts/{postId}/comments/{commentId} {
+      function publishedPost() {
+        return get(/databases/$(database)/documents/blogPosts/$(postId)).data.status == 'published';
+      }
+
+      allow read: if publishedPost() || isAdmin();
+
+      allow create: if publishedPost()
+        && isApprovedUser()
+        && request.resource.data.keys().hasOnly([
+          'content', 'parentId', 'authorId', 'authorName', 'authorPhoto', 'likes', 'createdAt'
+        ])
+        && request.resource.data.content is string
+        && request.resource.data.content.size() >= 2
+        && request.resource.data.content.size() <= 1200
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.authorName is string
+        && request.resource.data.authorName.size() > 0
+        && request.resource.data.authorName.size() <= 70
+        && request.resource.data.authorPhoto is string
+        && (request.resource.data.authorPhoto == '' || request.resource.data.authorPhoto.matches('https://.*'))
+        && request.resource.data.likes is list
+        && request.resource.data.likes.size() == 0
+        && request.resource.data.createdAt == request.time
+        && (request.resource.data.parentId == null
+          || (request.resource.data.parentId is string
+            && exists(/databases/$(database)/documents/blogPosts/$(postId)/comments/$(request.resource.data.parentId))));
+
+      allow update: if publishedPost()
+        && isApprovedUser()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+        && request.resource.data.likes is list
+        && request.resource.data.likes.size() <= 500
+        && (
+          (request.resource.data.likes.hasAll(resource.data.likes)
+            && request.resource.data.likes.hasAny([request.auth.uid]))
+          || (resource.data.likes.hasAll(request.resource.data.likes)
+            && resource.data.likes.size() > request.resource.data.likes.size()
+            && resource.data.likes.hasAny([request.auth.uid]))
+        );
+
+      allow delete: if signedIn()
+        && (resource.data.authorId == request.auth.uid || isAdmin());
+    }
+
     // Configuración de banners: los datos publicados se leen desde la web;
     // la edición y el guardado siguen siendo exclusivos de administradores.
     // siteContent es la proyección pública (solo textos/enlaces publicados).
