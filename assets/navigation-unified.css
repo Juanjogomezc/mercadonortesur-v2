@@ -138,3 +138,20 @@ header.site .header-actions .avatar-btn{
 @media(min-width:761px){
   header.site .header-top > nav.header-actions{margin-left:auto}
 }
+
+/* Centrado explícito de la navegación de cuenta en escritorio */
+@media (min-width:761px){
+  header.site > nav.header-actions.account-section-nav[data-auth-nav]{
+    display:flex!important;
+    width:100%!important;
+    max-width:1280px!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+    margin:0 auto!important;
+    padding:0 32px 10px!important;
+    justify-content:center!important;
+    align-items:center!important;
+    flex:0 1 auto!important;
+    transform:none!important;
+  }
+}
