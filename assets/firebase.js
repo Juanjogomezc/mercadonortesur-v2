@@ -592,7 +592,7 @@ export async function addBlogComment(postId, data) {
   const notificationBase = {
     postId: cleanId, postSlug: String(postData.slug || ""),
     postTitle: String(postData.title || "Artículo del Blog").slice(0, 140),
-    commentId: created.id, actorId: user.uid, actorName,
+    commentId: created.id, parentId: parentId || null, actorId: user.uid, actorName: authorName,
     preview: content.slice(0, 180), read: false, createdAt: serverTimestamp()
   };
   const recipients = new Map();
