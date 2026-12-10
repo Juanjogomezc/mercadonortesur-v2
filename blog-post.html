@@ -33,6 +33,35 @@
     .excerpt{font-size:18px;color:#635E55}
     .content{white-space:pre-wrap;overflow-wrap:anywhere}
     .content a{color:#B5461A;text-decoration:underline;text-underline-offset:2px}
+
+    .community{margin-top:26px;border-top:3px solid #E7D8C3;padding-top:22px}
+    .community-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .community-head h2{font-size:clamp(22px,3vw,29px);line-height:1.2;margin:0}
+    .community-count{color:#D2551F;font-weight:700;white-space:nowrap}
+    .comment-compose{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px;background:#F8F3EA;border:1px solid #E7E2D8;border-radius:12px;margin-bottom:14px}
+    .comment-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#DCE6DD;display:grid;place-items:center;color:#244C3B;font-weight:900;overflow:hidden}
+    .comment-compose textarea{width:100%;min-height:58px;resize:vertical;border:1px solid #D8D3CA;border-radius:10px;padding:12px;font:inherit;font-size:15px;background:#fff;color:#1B1A17}
+    .comment-compose button,.comment-login{border:0;border-radius:10px;background:#D2551F;color:#fff;padding:13px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center}
+    .comment-hint{grid-column:2/-1;color:#635E55;font-size:12px;margin-top:-5px}
+    .comment-login-row{padding:17px;background:#F8F3EA;border:1px solid #E7E2D8;border-radius:12px;margin-bottom:14px}
+    .comment-list{display:grid;gap:12px}
+    .comment-card{background:#fff;border:1px solid #E7E2D8;border-radius:12px;padding:14px}
+    .comment-main{display:flex;gap:12px;align-items:flex-start}
+    .comment-body{min-width:0;flex:1}
+    .comment-byline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px}
+    .comment-byline strong{font-size:15px}
+    .comment-date{color:#96907F}
+    .comment-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 8px;line-height:1.5}
+    .comment-actions{display:flex;gap:14px;flex-wrap:wrap}
+    .comment-actions button{border:0;background:none;color:#635E55;padding:3px 0;font:inherit;font-size:13px;cursor:pointer}
+    .comment-actions button:hover{color:#D2551F}
+    .comment-replies{margin:12px 0 0 60px;padding-left:12px;border-left:3px solid #E7D8C3;display:grid;gap:9px}
+    .comment-reply-form{margin:10px 0 0 60px;display:flex;gap:8px}
+    .comment-reply-form textarea{flex:1;min-width:0;min-height:44px;border:1px solid #D8D3CA;border-radius:8px;padding:9px;font:inherit}
+    .comment-reply-form button{border:0;border-radius:8px;background:#244C3B;color:#fff;padding:9px 12px;font-weight:700}
+    .comment-empty{color:#635E55;text-align:center;padding:20px;border:1px dashed #E7E2D8;border-radius:10px}
+    .comment-status{font-size:13px;color:#B5461A;margin:8px 0 0}
+    @media(max-width:600px){.comment-compose{grid-template-columns:40px minmax(0,1fr)}.comment-compose .comment-avatar{width:38px;height:38px}.comment-compose button{grid-column:2;justify-self:end}.comment-hint{grid-column:2}.comment-replies,.comment-reply-form{margin-left:20px}.comment-card{padding:11px}}
     @media(max-width:600px){.article{margin:22px auto;padding:0 14px}.top{padding:14px 16px}}
   </style>
 <script src="../assets/access-gate.js" data-entry="../index.html"></script>
@@ -44,7 +73,7 @@
     <div id="article" aria-live="polite"><div class="paper">Cargando artículo…</div></div>
   </main>
   <script type="module">
-    import {fetchPublishedBlogPost,safeUrl} from "./assets/firebase.js";
+    import {fetchPublishedBlogPost,safeUrl,auth,authPersistenceReady,onAuthStateChanged,fetchBlogComments,addBlogComment,toggleBlogCommentLike,deleteBlogComment} from "./assets/firebase.js";
     const root=document.getElementById("article");
     const slug=new URLSearchParams(location.search).get("slug");
     const fallbackDescription="Lee este artículo en el Blog de Mercado Norte Sur.";
@@ -121,6 +150,74 @@
       article.appendChild(document.createElement("hr"));
       const content=document.createElement("div");content.className="content";renderContent(content,post.content);article.appendChild(content);
       root.replaceChildren(article);
+
+      // Conversación comunitaria asociada a este artículo.
+      const community=document.createElement("section");community.className="community";community.setAttribute("aria-labelledby","communityTitle");
+      const head=document.createElement("div");head.className="community-head";
+      addText(head,"h2","", "💬 Conversación de la comunidad").id="communityTitle";
+      const countNode=addText(head,"span","community-count","0 comentarios");head.appendChild(document.createTextNode(""));
+      community.appendChild(head);
+      const composeSlot=document.createElement("div");community.appendChild(composeSlot);
+      const list=document.createElement("div");list.className="comment-list";community.appendChild(list);
+      article.appendChild(community);
+
+      let activeUser=null, comments=[];
+      const statusNode=document.createElement("p");statusNode.className="comment-status";statusNode.setAttribute("role","status");composeSlot.appendChild(statusNode);
+      const dateText=value=>{const d=value?.toDate?value.toDate():value?new Date(value):null;return d&&!Number.isNaN(d.getTime())?d.toLocaleDateString("es-CL"):"Ahora";};
+      const makeAvatar=(name,photo)=>{const node=document.createElement("div");node.className="comment-avatar";if(photo){const img=document.createElement("img");img.src=photo;img.alt="";img.loading="lazy";img.referrerPolicy="no-referrer";img.style.cssText="width:100%;height:100%;object-fit:cover";node.appendChild(img);}else node.textContent=(name||"U").trim().charAt(0).toUpperCase();return node;};
+      function renderCompose(){
+        composeSlot.replaceChildren();composeSlot.appendChild(statusNode);statusNode.textContent="";
+        if(!activeUser){
+          const panel=document.createElement("div");panel.className="comment-login-row";
+          panel.appendChild(document.createTextNode("Inicia sesión para participar en la conversación. "));
+          const link=document.createElement("a");link.className="comment-login";link.href="auth/login.html?next="+encodeURIComponent(location.pathname+location.search);link.textContent="Iniciar sesión";panel.appendChild(link);
+          composeSlot.appendChild(panel);composeSlot.appendChild(statusNode);return;
+        }
+        const form=document.createElement("form");form.className="comment-compose";
+        form.appendChild(makeAvatar(activeUser.displayName,activeUser.photoURL));
+        const field=document.createElement("textarea");field.name="content";field.maxLength=1200;field.required=true;field.minLength=2;field.placeholder="Comparte tu experiencia o haz una pregunta…";field.setAttribute("aria-label","Escribe un comentario");form.appendChild(field);
+        const submit=document.createElement("button");submit.type="submit";submit.textContent="Publicar comentario";form.appendChild(submit);
+        const hint=document.createElement("span");hint.className="comment-hint";hint.textContent="Participa con respeto y mantén la conversación útil para la comunidad.";form.appendChild(hint);
+        form.addEventListener("submit",async event=>{event.preventDefault();submit.disabled=true;statusNode.textContent="Publicando…";try{await addBlogComment(post.id,{content:field.value,authorName:activeUser.displayName,authorPhoto:activeUser.photoURL});field.value="";await loadComments();statusNode.textContent="Comentario publicado.";}catch(error){statusNode.textContent=error.message||"No se pudo publicar el comentario.";}finally{submit.disabled=false;}});
+        composeSlot.appendChild(form);composeSlot.appendChild(statusNode);
+      }
+      function renderComment(item,asReply=false){
+        const card=document.createElement("article");card.className="comment-card";
+        const main=document.createElement("div");main.className="comment-main";main.appendChild(makeAvatar(item.authorName,item.authorPhoto));
+        const body=document.createElement("div");body.className="comment-body";
+        const byline=document.createElement("div");byline.className="comment-byline";addText(byline,"strong","",item.authorName||"Usuario");addText(byline,"span","comment-date","· "+dateText(item.createdAt));body.appendChild(byline);
+        addText(body,"p","comment-text",item.content);
+        const actions=document.createElement("div");actions.className="comment-actions";
+        if(activeUser){const reply=document.createElement("button");reply.type="button";reply.textContent="↩ Responder";reply.addEventListener("click",()=>showReplyForm(card,item.id));actions.appendChild(reply);}
+        const liked=Array.isArray(item.likes)&&activeUser&&item.likes.includes(activeUser.uid);
+        const like=document.createElement("button");like.type="button";like.textContent=(liked?"♥":"♡")+" Me gusta ("+(Array.isArray(item.likes)?item.likes.length:0)+")";
+        like.addEventListener("click",async()=>{if(!activeUser){location.href="auth/login.html?next="+encodeURIComponent(location.pathname+location.search);return;}like.disabled=true;try{await toggleBlogCommentLike(post.id,item.id,!!liked);await loadComments();}catch(error){statusNode.textContent=error.message||"No se pudo actualizar la reacción.";}finally{like.disabled=false;}});actions.appendChild(like);
+        if(activeUser&&(activeUser.uid===item.authorId)){const del=document.createElement("button");del.type="button";del.textContent="Eliminar";del.addEventListener("click",async()=>{if(!confirm("¿Eliminar este comentario?"))return;try{await deleteBlogComment(post.id,item.id);await loadComments();}catch(error){statusNode.textContent=error.message||"No se pudo eliminar."}});actions.appendChild(del);}
+        body.appendChild(actions);main.appendChild(body);card.appendChild(main);
+        const replies=comments.filter(x=>x.parentId===item.id);
+        if(!asReply&&replies.length){const group=document.createElement("div");group.className="comment-replies";replies.forEach(replyItem=>group.appendChild(renderComment(replyItem,true)));card.appendChild(group);}
+        return card;
+      }
+      function showReplyForm(card,parentId){
+        card.querySelector(".comment-reply-form")?.remove();
+        const form=document.createElement("form");form.className="comment-reply-form";
+        const field=document.createElement("textarea");field.required=true;field.minLength=2;field.maxLength=1200;field.placeholder="Escribe tu respuesta…";form.appendChild(field);
+        const send=document.createElement("button");send.type="submit";send.textContent="Responder";form.appendChild(send);
+        form.addEventListener("submit",async event=>{event.preventDefault();send.disabled=true;try{await addBlogComment(post.id,{content:field.value,parentId,authorName:activeUser.displayName,authorPhoto:activeUser.photoURL});await loadComments();}catch(error){statusNode.textContent=error.message||"No se pudo responder.";}finally{send.disabled=false;}});
+        card.appendChild(form);field.focus();
+      }
+      async function loadComments(){
+        comments=await fetchBlogComments(post.id);countNode.textContent=comments.length+" comentario"+(comments.length===1?"":"s");
+        list.replaceChildren();const roots=comments.filter(item=>!item.parentId);
+        if(!roots.length){const empty=document.createElement("div");empty.className="comment-empty";empty.textContent="Sé la primera persona en iniciar la conversación.";list.appendChild(empty);}
+        roots.forEach(item=>list.appendChild(renderComment(item)));
+      }
+      await authPersistenceReady;
+      renderCompose();
+      onAuthStateChanged(auth,user=>{activeUser=user;renderCompose();if(list.childElementCount)renderCommentState();});
+      function renderCommentState(){const roots=comments.filter(item=>!item.parentId);list.replaceChildren();roots.forEach(item=>list.appendChild(renderComment(item)));}
+      await loadComments();
+
       const schema={
         "@context":"https://schema.org","@type":"Article",
         "headline":title,"description":description,
