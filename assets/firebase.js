@@ -604,9 +604,13 @@ export async function addBlogComment(postId, data) {
     const parentAuthor = parent.exists() ? parent.data().authorId : "";
     if (parentAuthor && parentAuthor !== user.uid) recipients.set(parentAuthor, "comment_reply");
   }
-  await Promise.all([...recipients].map(([uid, type]) =>
-    addDoc(collection(db, "users", uid, "notifications"), { ...notificationBase, type, recipientId: uid })
-  ));
+  try {
+    await Promise.all([...recipients].map(([uid, type]) =>
+      addDoc(collection(db, "users", uid, "notifications"), { ...notificationBase, type, recipientId: uid })
+    ));
+  } catch (notificationError) {
+    console.warn("El comentario se publicó, pero no se pudieron generar todas las notificaciones.", notificationError);
+  }
   return created.id;
 }
 
