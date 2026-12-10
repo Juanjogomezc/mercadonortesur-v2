@@ -32,6 +32,12 @@ header.site .account-section-nav{
   gap:8px;
   min-width:0;
 }
+header.site .account-section-nav{
+  width:min(100%,1280px);
+  margin:0 auto;
+  padding:0 32px 10px;
+  box-sizing:border-box;
+}
 header.site .header-actions a,
 header.site .account-section-nav a,
 header.site .header-actions > button{
@@ -106,7 +112,7 @@ header.site .header-actions .avatar-btn{
     overflow-y:hidden;
     -webkit-overflow-scrolling:touch;
     scrollbar-width:none;
-    padding:3px 0 7px;
+    padding:3px 14px 7px;
     gap:7px;
     order:3;
   }
