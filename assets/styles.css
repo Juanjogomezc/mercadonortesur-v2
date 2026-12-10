@@ -281,3 +281,19 @@ header.site .header-actions .cart-dot{position:static;margin-left:5px}
 }
 
 .logo-mark img,.brand-mark img{width:100%;height:100%;object-fit:contain;display:block}.logo-mark,.brand-mark{background:transparent!important}
+
+/* Contraste consistente: texto blanco en botones terracota */
+.btn-primary,
+.btn-sell,
+button.btn-primary,
+button.btn-sell,
+a.btn-primary,
+a.btn-sell,
+.contact-btn,
+.add-cart-btn,
+button.contact-btn,
+button.add-cart-btn,
+a.contact-btn,
+a.add-cart-btn{
+  color:#FFFFFF!important;
+}
