@@ -361,6 +361,10 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
   <div id="app" style="display:none;">
 
     <div id="accountBanner"></div>
+    <section class="card" id="blogNotifications" style="margin:0 0 26px;padding:18px 20px;">
+      <div class="section-head" style="margin-bottom:12px;"><h2 style="font-size:19px;">🔔 Notificaciones del Blog</h2><span class="badge nuevo" id="notificationUnread">0 nuevas</span></div>
+      <div id="notificationList"><div class="empty-state" style="padding:20px;">Cargando notificaciones…</div></div>
+    </section>
     <div id="rejectedBanners"></div>
 
     <div class="stat-grid" style="margin-bottom:28px;">
@@ -405,7 +409,7 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
 </footer>
 
 <script type="module">
-  import { watchUser, logout, fetchMyListings, removeListing, esc, safeUrl, friendlyError } from "../assets/firebase.js";
+  import { watchUser, logout, fetchMyListings, removeListing, esc, safeUrl, friendlyError, watchMyBlogNotifications, markBlogNotificationRead } from "../assets/firebase.js";
   import { setupAuthNavigation } from "../assets/auth-nav.js";
   setupAuthNavigation(document.querySelector("[data-auth-nav]"), "../");
   import { CAT_LABELS } from "../assets/reports.js";
@@ -419,6 +423,32 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
   };
   let listings = [];
   let currentUser = null;
+  let stopNotifications = null;
+  function renderNotifications(items) {
+    const unread = items.filter(item => !item.read).length;
+    document.getElementById('notificationUnread').textContent = unread + ' sin leer';
+    const box = document.getElementById('notificationList');
+    if (!items.length) {
+      box.innerHTML = '<div class="empty-state" style="padding:20px;">Todavía no tienes actividad en el Blog.</div>';
+      return;
+    }
+    box.innerHTML = items.map(item => {
+      const title = item.type === 'comment_reply' ? 'Respondieron tu comentario' : 'Nuevo comentario en tu artículo';
+      const when = item.createdAt?.toDate ? item.createdAt.toDate().toLocaleString('es-CL') : 'Reciente';
+      return '<a href="../blog-post.html?slug=' + encodeURIComponent(item.postSlug || '') + '#comment-' + encodeURIComponent(item.commentId || '') + '" data-notification="' + esc(item.id) + '" style="display:block;padding:13px 10px;border-top:1px solid var(--line);background:' + (item.read ? '#fff' : '#F6F4EF') + ';border-radius:6px;">' +
+        '<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;"><strong style="font-size:13px;">' + title + '</strong><small style="color:var(--ink-faint);">' + esc(when) + '</small></div>' +
+        '<div style="font-size:12.5px;color:var(--ink-soft);margin-top:4px;">' + esc(item.actorName || 'Alguien') + ' · ' + esc(item.postTitle || 'Artículo del Blog') + '</div>' +
+        '<div style="font-size:13px;margin-top:5px;">' + esc(item.preview || '') + '</div>' +
+        '<span class="link-rust" style="display:inline-block;margin-top:7px;font-size:12px;">Ver conversación →</span></a>';
+    }).join('');
+  }
+  document.getElementById('notificationList').addEventListener('click', async (event) => {
+    const link = event.target.closest('[data-notification]');
+    if (!link || link.dataset.read === 'true' || !currentUser) return;
+    try { await markBlogNotificationRead(currentUser.uid, link.dataset.notification); } catch (error) { console.warn('No se pudo marcar la notificación como leída.', error); }
+  });
+
+
 
   const initials = (name) => (name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 
@@ -487,6 +517,8 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
       return;
     }
     currentUser = user;
+    if (stopNotifications) stopNotifications();
+    stopNotifications = watchMyBlogNotifications(user.uid, renderNotifications, error => { console.warn("No se pudieron cargar las notificaciones del Blog.", error); document.getElementById("notificationList").innerHTML = '<div class="empty-state" style="padding:20px;">No pudimos cargar tus notificaciones.</div>'; });
     document.getElementById('avatarInitials').textContent = initials(profile.name);
     document.getElementById('avatarName').textContent = (profile.name || 'Mi cuenta').split(' ')[0];
     document.getElementById('greeting').textContent = 'Hola, ' + (profile.name || '').split(' ')[0] + ' 👋';
