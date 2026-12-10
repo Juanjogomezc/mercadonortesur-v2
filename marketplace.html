@@ -1366,20 +1366,29 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
     };
   }
 
-  (async () => {
-    try {
-      try { const siteContent = await fetchPublicSiteContent(); window.mnsApplySiteContent?.(siteContent); }
-      catch (contentError) { console.warn("No se pudo cargar la personalización del sitio; se mantienen los textos predeterminados:", contentError); }
-      const hero = await fetchHeroSlides();
-      if (window.mnsRenderHero) window.mnsRenderHero(hero);
-      const list = await fetchApprovedListings();
-      window.setProducts(list.map(toProduct));
-    } catch (err) {
+  // Las tres cargas son independientes: un fallo o demora del banner/contenido
+  // no debe bloquear el catálogo. El catálogo tampoco se vacía por errores secundarios.
+  const productsTask = fetchApprovedListings()
+    .then(list => window.setProducts(list.map(toProduct)))
+    .catch(err => {
       console.error('No se pudieron cargar las publicaciones:', err);
+      const grid = document.getElementById('productGrid');
+      if (grid) grid.innerHTML = '<div class="empty-state">No pudimos cargar los productos. Comprueba tu conexión e inténtalo nuevamente.</div>';
+    });
+
+  const siteContentTask = fetchPublicSiteContent()
+    .then(siteContent => window.mnsApplySiteContent?.(siteContent))
+    .catch(contentError => console.warn("No se pudo cargar la personalización del sitio; se mantienen los textos predeterminados:", contentError));
+
+  const heroTask = fetchHeroSlides()
+    .then(hero => { if (window.mnsRenderHero) window.mnsRenderHero(hero); })
+    .catch(heroError => {
+      console.warn("No se pudo cargar el banner; se mantiene el resto del inicio:", heroError);
       if (window.mnsRenderHero) window.mnsRenderHero([]);
-      window.setProducts([]);
-    }
-  })();
+    });
+
+  // Espera solo para mantener controlados los errores; no serializa las consultas.
+  Promise.allSettled([productsTask, siteContentTask, heroTask]);
 
   let currentUid = null;
   window.mnsRefreshFavorites = async () => {
