@@ -676,14 +676,40 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
   .cat-drawer,.bottom-sheet,.p-card{transition:none}
 }
 
-  /* Accesos de cuenta: mantenerlos visibles y ordenados en escritorio. */
+  /* Cabecera de escritorio: logo, buscador y accesos en columnas independientes. */
   @media (min-width:681px){
-    header .header-top{display:flex;align-items:center;gap:clamp(10px,1.4vw,20px);width:100%;min-width:0}
-    header .logo{flex:0 0 auto}
-    header .search-bar{flex:1 1 260px;min-width:140px;width:auto}
-    header .header-actions{display:flex!important;flex:0 0 auto;min-width:max-content;gap:clamp(8px,1vw,14px)}
-    header .header-actions .desktop-only{display:flex!important;visibility:visible!important}
+    header .header-top{
+      display:grid;
+      grid-template-columns:max-content minmax(120px,1fr) max-content;
+      align-items:center;
+      gap:clamp(10px,1.2vw,18px);
+      width:100%;
+      max-width:1280px;
+      box-sizing:border-box;
+      margin:0 auto;
+    }
+    header .logo{min-width:0;white-space:nowrap}
+    header .search-bar{display:flex;min-width:120px;width:100%;max-width:none}
+    header .header-actions{
+      display:flex!important;
+      align-items:center;
+      justify-content:flex-end;
+      flex-wrap:nowrap;
+      width:max-content;
+      min-width:max-content;
+      gap:clamp(8px,1vw,14px);
+      flex-shrink:0;
+      visibility:visible!important;
+    }
+    header .header-actions .desktop-only{
+      display:flex!important;
+      visibility:visible!important;
+      opacity:1!important;
+      white-space:nowrap;
+      flex-shrink:0;
+    }
     header .header-actions .mobile-account-btn{display:none!important}
+    header .header-actions .search-toggle-btn{display:none!important}
   }
 </style>
 <script src="assets/access-gate.js" data-entry="index.html"></script>
