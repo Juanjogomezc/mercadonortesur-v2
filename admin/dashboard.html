@@ -449,16 +449,30 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
     box-shadow:0 2px 8px rgba(27,26,23,.04)
   }
   .admin-mobile-nav button{
-    flex:0 0 auto;border:1px solid var(--line);border-radius:7px;background:#F6F4EF;
-    color:var(--ink);font:700 12px 'Roboto',sans-serif;padding:8px 10px;min-height:34px
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    border:1px solid #D2551F;border-radius:9px;background:#D2551F;
+    color:#FFFFFF;font:800 12px 'Roboto',sans-serif;letter-spacing:.01em;
+    padding:8px 13px;min-height:38px;box-shadow:0 2px 5px rgba(210,85,31,.16);
+    transition:background .16s,border-color .16s,transform .16s
+  }
+  .admin-mobile-nav button:active{transform:translateY(1px);background:#B5461A;border-color:#B5461A}
+  .admin-mobile-nav button:focus-visible,.admin-topbar .menu-btn:focus-visible{
+    outline:3px solid rgba(34,59,44,.28);outline-offset:2px
   }
   .admin-mobile-nav span{
     min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
     color:var(--ink);font-size:13px;font-weight:800
   }
   .admin-topbar{min-height:60px}
-  .admin-topbar .menu-btn{align-items:center;gap:6px;min-width:34px;min-height:38px}
-  .admin-topbar .menu-btn::after{content:'Secciones';font-size:11px;font-weight:700;white-space:nowrap}
+  .admin-topbar .menu-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    min-width:0;min-height:40px;padding:7px 12px;border:1px solid rgba(255,255,255,.8);
+    border-radius:10px;background:#FFFFFF;color:#223B2C;
+    box-shadow:0 2px 6px rgba(27,26,23,.10);transition:background .16s,transform .16s
+  }
+  .admin-topbar .menu-btn svg{width:19px;height:19px;flex:0 0 auto}
+  .admin-topbar .menu-btn::after{content:'Secciones';font-size:12px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+  .admin-topbar .menu-btn:active{transform:translateY(1px);background:#F6F4EF}
   .admin-sidebar{overflow-y:auto;overscroll-behavior:contain;padding-bottom:32px}
   .admin-sidebar #sidebarClose{position:sticky;top:0;z-index:2;background:#fff;padding:8px 10px}
 }
