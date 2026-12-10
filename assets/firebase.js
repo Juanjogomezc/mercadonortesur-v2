@@ -637,18 +637,17 @@ export async function fetchPublishedBlogPosts(maxItems = 12) {
 export async function fetchPublishedBlogPost(slug) {
   const cleanSlug = String(slug || "").trim();
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(cleanSlug)) return null;
-  // Firestore Rules no funcionan como filtros: la consulta debe incluir
-  // status == published para que las reglas puedan autorizar la lectura pública.
-  // Reutilizamos el filtro simple de los listados y buscamos el slug en cliente,
-  // evitando índices compuestos y sin exponer borradores.
-  const postsQuery = query(
+  // Consulta exacta: status publicado + slug. El índice compuesto ya está
+  // definido en firebase/firestore.indexes.json.
+  const postQuery = query(
     collection(db, "blogPosts"),
     where("status", "==", "published"),
-    limit(100)
+    where("slug", "==", cleanSlug),
+    limit(1)
   );
-  const snap = await getDocs(postsQuery);
-  const published = snap.docs.find(item => item.data()?.slug === cleanSlug);
-  return published ? { id: published.id, ...published.data() } : null;
+  const snap = await getDocs(postQuery);
+  const item = snap.docs[0];
+  return item ? { id: item.id, ...item.data() } : null;
 }
 export async function saveBlogPost(data, id = null) {
   const title = String(data?.title || "").trim();
