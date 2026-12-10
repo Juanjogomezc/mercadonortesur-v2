@@ -444,8 +444,10 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
   }
   document.getElementById('notificationList').addEventListener('click', async (event) => {
     const link = event.target.closest('[data-notification]');
-    if (!link || link.dataset.read === 'true' || !currentUser) return;
+    if (!link || !currentUser) return;
+    event.preventDefault();
     try { await markBlogNotificationRead(currentUser.uid, link.dataset.notification); } catch (error) { console.warn('No se pudo marcar la notificación como leída.', error); }
+    location.href = link.href;
   });
 
 
