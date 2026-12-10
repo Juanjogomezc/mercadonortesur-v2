@@ -711,6 +711,39 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
     header .header-actions .mobile-account-btn{display:none!important}
     header .header-actions .search-toggle-btn{display:none!important}
   }
+
+  /* En computadores, mostrar siempre los accesos de escritorio aunque el viewport
+     sea estrecho o el navegador reporte un ancho reducido. */
+  @media (hover:hover) and (pointer:fine){
+    header .header-top{
+      display:grid!important;
+      grid-template-columns:max-content minmax(0,1fr) max-content!important;
+      align-items:center;
+      gap:10px;
+      flex-wrap:nowrap!important;
+    }
+    header .hamburger-btn{display:none!important}
+    header .search-bar{display:flex!important;min-width:0;width:100%;max-width:none}
+    header .header-actions{
+      display:flex!important;
+      width:max-content!important;
+      min-width:max-content!important;
+      flex-wrap:nowrap!important;
+      justify-content:flex-end;
+      gap:10px;
+      overflow:visible!important;
+      visibility:visible!important;
+    }
+    header .header-actions .desktop-only{
+      display:flex!important;
+      visibility:visible!important;
+      opacity:1!important;
+      white-space:nowrap;
+    }
+    header .header-actions .mobile-account-btn,
+    header .header-actions .search-toggle-btn{display:none!important}
+    header .header-actions .lbl-text{display:inline!important}
+  }
 </style>
 <script src="assets/access-gate.js" data-entry="index.html"></script>
 <style>.logo-mark,.brand-mark,.mark{background:transparent!important}.logo-mark img,.brand-mark img,.mark img{width:100%;height:100%;object-fit:contain;display:block}</style><link rel="preload" as="image" href="assets/logo-mns.webp?v=20261209" fetchpriority="high">
