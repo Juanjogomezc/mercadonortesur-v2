@@ -539,6 +539,33 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
   }
   .admin-overlay{background:rgba(27,26,23,.48)!important;backdrop-filter:blur(2px)}
 }
+/* Header y acceso Inicio se compactan juntos al desplazarse en móvil */
+@media(max-width:900px){
+  .admin-topbar{
+    min-height:60px!important;padding:12px 16px!important;
+    background:#D2551F!important;color:#FFFFFF!important;
+    transition:min-height .2s ease,padding .2s ease,background .2s ease;
+  }
+  .admin-topbar .logo{color:#FFFFFF!important}
+  .admin-topbar .logo-mark{width:34px!important;height:34px!important;transition:width .2s ease,height .2s ease}
+  .admin-mobile-nav{top:60px!important;transition:top .2s ease,min-height .2s ease,padding .2s ease}
+  .admin-mobile-nav button{transition:min-height .2s ease,padding .2s ease,font-size .2s ease,border-radius .2s ease}
+  body.admin-scrolled .admin-topbar{
+    min-height:48px!important;padding:6px 12px!important;
+  }
+  body.admin-scrolled .admin-topbar .logo-mark{width:28px!important;height:28px!important}
+  body.admin-scrolled .admin-mobile-nav{
+    top:48px!important;min-height:40px!important;padding:5px 12px!important;
+  }
+  body.admin-scrolled .admin-mobile-nav button{
+    min-height:30px!important;padding:4px 10px!important;font-size:11px!important;
+    border-radius:7px!important;
+  }
+  body.admin-scrolled .admin-mobile-nav span{font-size:12px!important}
+  @media(prefers-reduced-motion:reduce){
+    .admin-topbar,.admin-topbar .logo-mark,.admin-mobile-nav,.admin-mobile-nav button{transition:none!important}
+  }
+}
 </style>
 
 </head>
@@ -1373,6 +1400,13 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
     if (homeButton) activateAdminPanel('inicio', homeButton);
     window.scrollTo({top:0,behavior:'smooth'});
   });
+
+  // Compacta el header y la barra de Inicio como una sola unidad en móvil.
+  const syncMobileHeader = () => {
+    document.body.classList.toggle('admin-scrolled', window.scrollY > 24);
+  };
+  window.addEventListener('scroll', syncMobileHeader, { passive: true });
+  syncMobileHeader();
   document.querySelectorAll('[data-open-panel]').forEach(card => {
     card.addEventListener('click', () => {
       const panel = card.dataset.openPanel;
