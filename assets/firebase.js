@@ -17,7 +17,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
   getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection,
-  query, where, getDocs, serverTimestamp, orderBy, limit
+  query, where, getDocs, serverTimestamp, orderBy, limit, arrayUnion, arrayRemove
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import {
   getStorage, connectStorageEmulator, ref, uploadBytesResumable, getDownloadURL, deleteObject
@@ -552,6 +552,62 @@ export function setUserStatus(uid, status) {
 }
 
 
+
+/* ---------- Conversación comunitaria del Blog ---------- */
+export async function fetchBlogComments(postId) {
+  const cleanId = String(postId || "").trim();
+  if (!cleanId) return [];
+  const snap = await getDocs(collection(db, "blogPosts", cleanId, "comments"));
+  return mapDocs(snap).sort((a, b) => ms(a.createdAt) - ms(b.createdAt));
+}
+
+export async function addBlogComment(postId, data) {
+  const cleanId = String(postId || "").trim();
+  const content = String(data?.content || "").trim();
+  const parentId = String(data?.parentId || "").trim();
+  if (!cleanId || content.length < 2 || content.length > 1200) {
+    throw new Error("El comentario debe tener entre 2 y 1.200 caracteres.");
+  }
+  const user = auth.currentUser;
+  if (!user) throw new Error("Inicia sesión para participar.");
+  const post = await getDoc(doc(db, "blogPosts", cleanId));
+  if (!post.exists() || post.data().status !== "published") throw new Error("Este artículo ya no está disponible.");
+  const profileSnap = await getDoc(doc(db, "users", user.uid));
+  if (!profileSnap.exists() || profileSnap.data().status !== "approved") {
+    throw new Error("Tu cuenta debe estar habilitada para comentar.");
+  }
+  const authorName = String(data?.authorName || user.displayName || user.email?.split("@")[0] || "Usuario").trim().slice(0, 70);
+  const authorPhoto = safeUrl(data?.authorPhoto || user.photoURL || "");
+  if (parentId) {
+    const parent = await getDoc(doc(db, "blogPosts", cleanId, "comments", parentId));
+    if (!parent.exists()) throw new Error("El comentario al que respondes ya no existe.");
+  }
+  const created = await addDoc(collection(db, "blogPosts", cleanId, "comments"), {
+    content, parentId: parentId || null, authorId: user.uid, authorName,
+    authorPhoto, likes: [], createdAt: serverTimestamp()
+  });
+  return created.id;
+}
+
+export async function toggleBlogCommentLike(postId, commentId, liked) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Inicia sesión para indicar que te gusta.");
+  const target = doc(db, "blogPosts", String(postId), "comments", String(commentId));
+  await updateDoc(target, { likes: liked ? arrayRemove(user.uid) : arrayUnion(user.uid) });
+}
+
+export async function deleteBlogComment(postId, commentId) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Inicia sesión para continuar.");
+  const target = doc(db, "blogPosts", String(postId), "comments", String(commentId));
+  const snap = await getDoc(target);
+  if (!snap.exists()) return;
+  if (snap.data().authorId !== user.uid) {
+    const profile = await getDoc(doc(db, "users", user.uid));
+    if (!profile.exists() || profile.data().role !== "admin") throw new Error("Solo puedes eliminar tus propios comentarios.");
+  }
+  await deleteDoc(target);
+}
 
 /* ---------- Blog editorial ---------- */
 function blogData(data) {
