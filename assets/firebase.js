@@ -43,6 +43,7 @@ const app = initializeApp(firebaseConfig);
 const useFirebaseEmulators = typeof window !== "undefined"
   && ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
 
+export { onAuthStateChanged };
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 export const storage = getStorage(app);
