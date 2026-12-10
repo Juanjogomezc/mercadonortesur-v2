@@ -1,0 +1,133 @@
+/* Mercado Norte Sur — navegación coherente en desktop y mobile */
+header.site{
+  background:#fff;
+  border-bottom:1px solid rgba(54,68,55,.10);
+  box-shadow:0 3px 14px rgba(31,45,34,.045);
+}
+header.site .header-top{
+  width:min(100%,1280px);
+  min-height:76px;
+  margin:0 auto;
+  padding:12px 32px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  box-sizing:border-box;
+}
+header.site .logo{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  flex:0 0 auto;
+  color:var(--ink,#28352d);
+  text-decoration:none;
+}
+header.site .logo-mark{width:42px;height:42px;flex:0 0 42px}
+header.site nav.header-actions,
+header.site .account-section-nav{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:nowrap;
+  gap:8px;
+  min-width:0;
+}
+header.site .header-actions a,
+header.site .account-section-nav a,
+header.site .header-actions > button{
+  min-height:40px;
+  padding:9px 13px;
+  border:1px solid transparent;
+  border-radius:9px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  box-sizing:border-box;
+  white-space:nowrap;
+  color:var(--ink-soft,#5e665d);
+  background:transparent;
+  text-decoration:none;
+  font:inherit;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.2;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+header.site .header-actions a:hover,
+header.site .account-section-nav a:hover,
+header.site .header-actions > button:hover{
+  color:var(--terracotta,#a65d3f);
+  background:#f7f1eb;
+  border-color:#eaded2;
+}
+header.site .header-actions a.active,
+header.site .account-section-nav a.active,
+header.site .header-actions a[aria-current="page"]{
+  color:#fff;
+  background:var(--terracotta,#a65d3f);
+  border-color:var(--terracotta,#a65d3f);
+}
+header.site .header-actions .btn-sell{
+  color:#fff;
+  background:var(--terracotta,#a65d3f);
+  border-color:var(--terracotta,#a65d3f);
+}
+header.site .header-actions .btn-sell:hover{color:#fff;background:#914d34}
+header.site .header-actions .user-menu{position:relative;flex:0 0 auto}
+header.site .header-actions .avatar-btn{
+  min-height:40px;
+  border:1px solid #eaded2;
+  border-radius:9px;
+  background:#f7f1eb;
+  color:var(--ink,#28352d);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 11px;
+  font:inherit;
+}
+@media(max-width:760px){
+  header.site .header-top{
+    min-height:0;
+    padding:10px 14px 8px;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  header.site .logo{font-size:18px}
+  header.site .logo-mark{width:38px;height:38px;flex-basis:38px}
+  header.site nav.header-actions,
+  header.site .account-section-nav{
+    width:100%;
+    max-width:100%;
+    justify-content:flex-start;
+    flex-wrap:nowrap!important;
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    padding:3px 0 7px;
+    gap:7px;
+    order:3;
+  }
+  header.site nav.header-actions::-webkit-scrollbar,
+  header.site .account-section-nav::-webkit-scrollbar{display:none}
+  header.site .header-actions a,
+  header.site .account-section-nav a,
+  header.site .header-actions > button{
+    min-height:38px;
+    padding:8px 12px;
+    border-radius:999px;
+    flex:0 0 auto;
+    font-size:13px;
+  }
+  header.site .header-top > .header-actions:not(nav){
+    width:100%;
+    justify-content:flex-start;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+  }
+}
+@media(min-width:761px){
+  header.site .header-top > nav.header-actions{margin-left:auto}
+}
