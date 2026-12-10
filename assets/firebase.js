@@ -17,7 +17,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
   getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection,
-  query, where, getDocs, serverTimestamp, orderBy, limit, arrayUnion, arrayRemove
+  query, where, getDocs, serverTimestamp, orderBy, limit, arrayUnion, arrayRemove, onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import {
   getStorage, connectStorageEmulator, ref, uploadBytesResumable, getDownloadURL, deleteObject
@@ -587,7 +587,36 @@ export async function addBlogComment(postId, data) {
     content, parentId: parentId || null, authorId: user.uid, authorName,
     authorPhoto, likes: [], createdAt: serverTimestamp()
   });
+
+  const postData = post.data();
+  const notificationBase = {
+    postId: cleanId, postSlug: String(postData.slug || ""),
+    postTitle: String(postData.title || "Artículo del Blog").slice(0, 140),
+    commentId: created.id, actorId: user.uid, actorName,
+    preview: content.slice(0, 180), read: false, createdAt: serverTimestamp()
+  };
+  const recipients = new Map();
+  if (postData.authorId && postData.authorId !== user.uid) {
+    recipients.set(postData.authorId, "post_comment");
+  }
+  if (parentId) {
+    const parent = await getDoc(doc(db, "blogPosts", cleanId, "comments", parentId));
+    const parentAuthor = parent.exists() ? parent.data().authorId : "";
+    if (parentAuthor && parentAuthor !== user.uid) recipients.set(parentAuthor, "comment_reply");
+  }
+  await Promise.all([...recipients].map(([uid, type]) =>
+    addDoc(collection(db, "users", uid, "notifications"), { ...notificationBase, type, recipientId: uid })
+  ));
   return created.id;
+}
+
+export function watchMyBlogNotifications(uid, callback, onError = () => {}) {
+  const feed = query(collection(db, "users", String(uid), "notifications"), orderBy("createdAt", "desc"), limit(30));
+  return onSnapshot(feed, snap => callback(mapDocs(snap)), onError);
+}
+
+export async function markBlogNotificationRead(uid, notificationId) {
+  return updateDoc(doc(db, "users", String(uid), "notifications", String(notificationId)), { read: true });
 }
 
 export async function toggleBlogCommentLike(postId, commentId, liked) {
