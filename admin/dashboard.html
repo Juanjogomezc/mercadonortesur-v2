@@ -412,7 +412,34 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
 </style>
 
 <script src="../assets/access-gate.js" data-entry="../index.html"></script>
-<style>.logo-mark,.brand-mark{background:transparent!important}.logo-mark img,.brand-mark img{width:100%;height:100%;object-fit:contain;display:block}</style></head>
+<style>.logo-mark,.brand-mark{background:transparent!important}.logo-mark img,.brand-mark img{width:100%;height:100%;object-fit:contain;display:block}</style><style>
+/* Panel renovado: seis áreas de gestión + resumen */
+.admin-nav-label{padding:15px 10px 7px;color:#96907F;font-size:9px;font-weight:900;letter-spacing:.14em}
+.admin-nav-label-secondary{padding-top:10px}
+.admin-nav .admin-nav-subitem{padding-left:18px;font-size:12.5px;color:#635E55}
+.admin-main{min-width:0}
+.admin-welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 26px;margin-bottom:20px;background:#FBE9DE;border:1px solid #F0D5C6;border-radius:14px}
+.admin-welcome h2{font-size:23px;line-height:1.2;margin:6px 0}
+.admin-welcome p{margin:0;color:#635E55;font-size:13.5px;max-width:660px}
+.admin-area-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.admin-area-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;min-height:220px;padding:19px;text-align:left;background:#fff;border:1px solid #E7E2D8;border-radius:12px;color:#1B1A17;cursor:pointer;transition:border-color .16s,box-shadow .16s,transform .16s}
+.admin-area-card:hover{border-color:#D2551F;box-shadow:0 8px 22px rgba(27,26,23,.07);transform:translateY(-2px)}
+.admin-area-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#F6F4EF;font-size:21px}
+.admin-area-number{font-size:9px;font-weight:900;letter-spacing:.11em;color:#96907F}
+.admin-area-card strong{font-size:17px;line-height:1.25}
+.admin-area-description{font-size:12.5px;line-height:1.5;color:#635E55}
+.admin-area-link{margin-top:auto;padding-top:7px;color:#D2551F;font-size:12.5px;font-weight:800}
+.admin-area-count{font-size:11px;color:#635E55;background:#F6F4EF;border-radius:6px;padding:5px 8px}
+.admin-quick-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding:15px 18px;background:#fff;border:1px solid #E7E2D8;border-radius:12px}
+.admin-quick-actions>div{display:flex;flex-direction:column;margin-right:auto}
+.admin-quick-actions>div strong{font-size:13px}
+.admin-quick-actions>div span{font-size:11px;color:#96907F}
+.admin-quick-actions>a{padding:9px 12px;border:1px solid #E7E2D8;border-radius:7px;font-size:12px;font-weight:700}
+.admin-quick-actions>a:hover{border-color:#D2551F;color:#D2551F}
+@media(max-width:1100px){.admin-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.admin-welcome{align-items:flex-start;flex-direction:column;padding:18px}.admin-welcome h2{font-size:20px}.admin-area-grid{grid-template-columns:1fr;gap:10px}.admin-area-card{min-height:0;padding:16px}.admin-area-description{font-size:13px}.admin-quick-actions{align-items:stretch}.admin-quick-actions>div{width:100%;margin:0 0 4px}.admin-quick-actions>a{flex:1;text-align:center}.admin-nav-label{padding-top:13px}}
+</style>
+</head>
 <body>
 
 <div class="admin-topbar">
@@ -437,15 +464,19 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
       <span class="admin-brand-copy"><span class="admin-brand-name">Mercado Norte Sur</span><span class="admin-brand-caption">Panel de administración</span></span>
     </a>
     <nav class="admin-nav">
-      <button class="active" data-panel="publicaciones">📦 Publicaciones pendientes <span class="count" id="countPub">0</span></button>
+      <div class="admin-nav-label">INICIO</div>
+      <button class="active" data-panel="inicio">⌂ Resumen general</button>
+      <div class="admin-nav-label">SEIS ÁREAS DE GESTIÓN</div>
+      <button data-panel="publicaciones">📦 Publicaciones <span class="count" id="countPub">0</span></button>
       <button data-panel="cuentas">👤 Cuentas registradas <span class="count" id="countUsers">0</span></button>
-      <a href="../cuenta/publicar.html">＋ Crear publicación</a>
-      <button data-panel="activas">✅ Publicaciones activas</button>
       <button data-panel="reportes">📊 Reportes</button>
-      <button data-panel="hero">🖼️ Banner principal</button>
       <button data-panel="blog">✍️ Blog y contenidos <span class="count" id="countBlog">0</span></button>
+      <button data-panel="hero">🖼️ Portada y banner</button>
       <button data-panel="site">⚙️ Contenido del sitio</button>
-      <hr style="border:none; border-top:1px solid rgba(255,255,255,0.1); margin:14px 4px;">
+      <div class="admin-nav-label admin-nav-label-secondary">DENTRO DE PUBLICACIONES</div>
+      <button class="admin-nav-subitem" data-panel="activas">↳ Publicaciones activas</button>
+      <a href="../cuenta/publicar.html">＋ Crear publicación</a>
+      <hr style="border:none; border-top:1px solid var(--line); margin:14px 4px;">
       <a href="../marketplace.html">← Volver al sitio</a>
       <a href="#" id="adminLogout">Cerrar sesión</a>
     </nav>
@@ -453,7 +484,7 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
 
   <main class="admin-main">
     <div class="admin-head">
-      <h1 id="mainTitle">Publicaciones pendientes de aprobación</h1>
+      <h1 id="mainTitle">Centro de administración</h1>
       <div style="display:flex; align-items:center; gap:12px;">
         <span class="eyebrow" id="queueLabel"></span>
         <button class="btn-outline-sm" id="adminPhoneBtn" type="button" style="margin:0; display:none;">☎ WhatsApp institucional</button>
@@ -466,7 +497,24 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
 
     <div id="adminApp" style="display:none;">
       <!-- ===== Publicaciones pendientes ===== -->
-      <div class="panel active" id="panel-publicaciones">
+      <div class="panel active" id="panel-inicio">
+        <div class="admin-welcome">
+          <div><div class="eyebrow">Mercado Norte Sur · Administración</div><h2>Todo bajo control, desde un solo lugar.</h2><p>Selecciona un área para gestionar el marketplace. Las herramientas y procesos existentes se mantienen.</p></div>
+          <a class="btn-primary" href="../marketplace.html" target="_blank" rel="noopener">Ver marketplace ↗</a>
+        </div>
+        <div class="admin-area-grid">
+          <button class="admin-area-card" type="button" data-open-panel="publicaciones"><span class="admin-area-icon">📦</span><span class="admin-area-number">01 · GESTIÓN COMERCIAL</span><strong>Publicaciones</strong><span class="admin-area-description">Revisar pendientes, aprobar, rechazar y administrar publicaciones activas.</span><span class="admin-area-link">Gestionar publicaciones →</span><span class="admin-area-count" id="homePendingCount">Cargando pendientes…</span></button>
+          <button class="admin-area-card" type="button" data-open-panel="cuentas"><span class="admin-area-icon">👤</span><span class="admin-area-number">02 · COMUNIDAD</span><strong>Cuentas registradas</strong><span class="admin-area-description">Consultar usuarios, revisar estados y administrar cuentas.</span><span class="admin-area-link">Gestionar cuentas →</span><span class="admin-area-count" id="homeUsersCount">Cargando cuentas…</span></button>
+          <button class="admin-area-card" type="button" data-open-panel="reportes"><span class="admin-area-icon">📊</span><span class="admin-area-number">03 · ANÁLISIS</span><strong>Reportes</strong><span class="admin-area-description">Indicadores, actividad, catálogo y rendimiento del marketplace.</span><span class="admin-area-link">Ver reportes →</span></button>
+          <button class="admin-area-card" type="button" data-open-panel="blog"><span class="admin-area-icon">✍️</span><span class="admin-area-number">04 · CONTENIDO EDITORIAL</span><strong>Blog y contenidos</strong><span class="admin-area-description">Crear y editar artículos, reseñas, guías, consejos y novedades.</span><span class="admin-area-link">Administrar contenidos →</span><span class="admin-area-count" id="homeBlogCount">Abre el área para actualizar</span></button>
+          <button class="admin-area-card" type="button" data-open-panel="hero"><span class="admin-area-icon">🖼️</span><span class="admin-area-number">05 · IDENTIDAD VISUAL</span><strong>Portada y banner</strong><span class="admin-area-description">Actualizar imágenes, diapositivas, textos y encuadres de portada.</span><span class="admin-area-link">Editar portada →</span></button>
+          <button class="admin-area-card" type="button" data-open-panel="site"><span class="admin-area-icon">⚙️</span><span class="admin-area-number">06 · CONFIGURACIÓN</span><strong>Contenido del sitio</strong><span class="admin-area-description">Gestionar categorías, barra superior, pie de página y páginas informativas.</span><span class="admin-area-link">Personalizar sitio →</span></button>
+        </div>
+        <div class="admin-quick-actions"><div><strong>Accesos rápidos</strong><span>Acciones frecuentes</span></div><a href="../cuenta/publicar.html">＋ Crear publicación</a><a href="../marketplace.html" target="_blank" rel="noopener">↗ Abrir marketplace</a></div>
+      </div>
+
+      <!-- ===== Publicaciones pendientes ===== -->
+      <div class="panel" id="panel-publicaciones">
         <div id="pubQueue"></div>
         <div class="empty-state" id="emptyPub" style="display:none;">No hay publicaciones pendientes 🎉</div>
       </div>
@@ -664,7 +712,7 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
   const catLabel = (k) => CAT_LABELS[k] || k || '—';
 
   let listings = [], users = [], adminUser = null, adminProfile = null;
-  let activePanel = 'publicaciones';
+  let activePanel = 'inicio';
   const charts = {};
 
   /* ---------- Utilidades ---------- */
@@ -696,6 +744,8 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
   function updateLabel() {
     const n = { publicaciones: pendingListings().length, cuentas: users.filter(u => u.role !== 'admin').length };
     $('countPub').textContent = n.publicaciones;
+    if ($('homePendingCount')) $('homePendingCount').textContent = n.publicaciones + ' publicaciones pendientes de revisión';
+    if ($('homeUsersCount')) $('homeUsersCount').textContent = n.cuentas + ' cuentas registradas';
     $('countUsers').textContent = n.cuentas;
     const labels = {
       publicaciones: n.publicaciones + ' en cola',
@@ -1179,7 +1229,8 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
 
   /* ---------- Navegación entre paneles ---------- */
   const TITLES = {
-    publicaciones: 'Publicaciones pendientes de aprobación',
+    inicio: 'Centro de administración',
+    publicaciones: 'Gestión de publicaciones',
     cuentas: 'Cuentas registradas',
     activas: 'Publicaciones activas en el sitio',
     reportes: 'Reportes para toma de decisiones',
@@ -1187,26 +1238,33 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
     hero: 'Banner principal',
     site: 'Contenido del sitio'
   };
+  async function activateAdminPanel(panel, btn) {
+    $('adminSidebar').classList.remove('open');
+    $('adminOverlay').classList.remove('open');
+    document.querySelectorAll('.admin-nav button').forEach(b => b.classList.toggle('active', b === btn || (panel === 'activas' && b.dataset.panel === 'activas')));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    activePanel = panel;
+    $('panel-' + activePanel).classList.add('active');
+    $('mainTitle').textContent = TITLES[activePanel] || 'Centro de administración';
+    if (activePanel === 'cuentas') {
+      try { users = await fetchAllUsers(); renderQueues(); }
+      catch (err) { showToast('No pudimos actualizar las cuentas: ' + friendlyError(err)); }
+    }
+    if (activePanel === 'activas') renderActivas();
+    if (activePanel === 'reportes') renderReports();
+    if (activePanel === 'blog') await loadBlogPosts();
+    if (activePanel === 'hero') await loadHeroEditor();
+    if (activePanel === 'site') await loadSiteEditor();
+    updateLabel();
+  }
   document.querySelectorAll('.admin-nav button[data-panel]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      $('adminSidebar').classList.remove('open');
-      $('adminOverlay').classList.remove('open');
-      document.querySelectorAll('.admin-nav button').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      activePanel = btn.dataset.panel;
-      $('panel-' + activePanel).classList.add('active');
-      $('mainTitle').textContent = TITLES[activePanel];
-      if (activePanel === 'cuentas') {
-        try { users = await fetchAllUsers(); renderQueues(); }
-        catch (err) { showToast('No pudimos actualizar las cuentas: ' + friendlyError(err)); }
-      }
-      if (activePanel === 'activas') renderActivas();
-      if (activePanel === 'reportes') renderReports();
-      if (activePanel === 'blog') await loadBlogPosts();
-      if (activePanel === 'hero') await loadHeroEditor();
-      if (activePanel === 'site') await loadSiteEditor();
-      updateLabel();
+    btn.addEventListener('click', () => activateAdminPanel(btn.dataset.panel, btn));
+  });
+  document.querySelectorAll('[data-open-panel]').forEach(card => {
+    card.addEventListener('click', () => {
+      const panel = card.dataset.openPanel;
+      const navButton = document.querySelector('.admin-nav button[data-panel="' + panel + '"]');
+      if (navButton) activateAdminPanel(panel, navButton);
     });
   });
 
