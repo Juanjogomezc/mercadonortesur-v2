@@ -439,6 +439,30 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
 @media(max-width:1100px){.admin-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.admin-welcome{align-items:flex-start;flex-direction:column;padding:18px}.admin-welcome h2{font-size:20px}.admin-area-grid{grid-template-columns:1fr;gap:10px}.admin-area-card{min-height:0;padding:16px}.admin-area-description{font-size:13px}.admin-quick-actions{align-items:stretch}.admin-quick-actions>div{width:100%;margin:0 0 4px}.admin-quick-actions>a{flex:1;text-align:center}.admin-nav-label{padding-top:13px}}
 </style>
+<style>
+/* Navegación móvil persistente: ubicación, retorno y menú coherentes */
+.admin-mobile-nav{display:none}
+@media(max-width:900px){
+  .admin-mobile-nav{
+    position:sticky;top:60px;z-index:39;display:flex;align-items:center;gap:12px;
+    min-height:46px;padding:7px 14px;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 2px 8px rgba(27,26,23,.04)
+  }
+  .admin-mobile-nav button{
+    flex:0 0 auto;border:1px solid var(--line);border-radius:7px;background:#F6F4EF;
+    color:var(--ink);font:700 12px 'Roboto',sans-serif;padding:8px 10px;min-height:34px
+  }
+  .admin-mobile-nav span{
+    min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    color:var(--ink);font-size:13px;font-weight:800
+  }
+  .admin-topbar{min-height:60px}
+  .admin-topbar .menu-btn{align-items:center;gap:6px;min-width:34px;min-height:38px}
+  .admin-topbar .menu-btn::after{content:'Secciones';font-size:11px;font-weight:700;white-space:nowrap}
+  .admin-sidebar{overflow-y:auto;overscroll-behavior:contain;padding-bottom:32px}
+  .admin-sidebar #sidebarClose{position:sticky;top:0;z-index:2;background:#fff;padding:8px 10px}
+}
+</style>
 </head>
 <body>
 
@@ -451,6 +475,10 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
     <span class="admin-brand-copy"><span class="admin-brand-name">Mercado Norte Sur</span><span class="admin-brand-caption">Administración</span></span>
   </a>
   <a class="admin-view-site" href="../marketplace.html">Ver marketplace ↗</a>
+</div>
+<div class="admin-mobile-nav" id="adminMobileNav">
+  <button type="button" id="adminMobileHome" aria-label="Volver al resumen">← Inicio</button>
+  <span id="adminMobileSection" aria-live="polite">Centro de administración</span>
 </div>
 <div class="admin-overlay" id="adminOverlay" onclick="document.getElementById('adminSidebar').classList.remove('open'); this.classList.remove('open');"></div>
 
@@ -1246,6 +1274,8 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
     activePanel = panel;
     $('panel-' + activePanel).classList.add('active');
     $('mainTitle').textContent = TITLES[activePanel] || 'Centro de administración';
+    const mobileSection = $('adminMobileSection');
+    if (mobileSection) mobileSection.textContent = TITLES[activePanel] || 'Centro de administración';
     if (activePanel === 'cuentas') {
       try { users = await fetchAllUsers(); renderQueues(); }
       catch (err) { showToast('No pudimos actualizar las cuentas: ' + friendlyError(err)); }
@@ -1259,6 +1289,11 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
   }
   document.querySelectorAll('.admin-nav button[data-panel]').forEach(btn => {
     btn.addEventListener('click', () => activateAdminPanel(btn.dataset.panel, btn));
+  });
+  $('adminMobileHome').addEventListener('click', () => {
+    const homeButton = document.querySelector('.admin-nav button[data-panel="inicio"]');
+    if (homeButton) activateAdminPanel('inicio', homeButton);
+    window.scrollTo({top:0,behavior:'smooth'});
   });
   document.querySelectorAll('[data-open-panel]').forEach(card => {
     card.addEventListener('click', () => {
