@@ -781,9 +781,10 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
     <a href="#" class="drawer-cat-link" data-cat="navegacion" onclick="drawerSelect('navegacion')">🧭 Navegación <span>620</span></a>
     <a href="#" class="drawer-cat-link" data-cat="servicios" onclick="drawerSelect('servicios')">🏕️ Servicios y arriendos <span>340</span></a>
   </nav>
-  <div class="drawer-section-label">Cuenta</div>
-  <nav class="drawer-cats">
-    <a href="auth/login.html" id="drawerSell">Vender un producto</a>
+  <div class="drawer-section-label">Mi cuenta</div>
+  <nav class="drawer-cats drawer-account-links">
+    <a href="cuenta/favoritos.html">♡ Mis favoritos</a>
+    <a href="auth/login.html" id="drawerSell">Publicar un producto</a>
     <a href="#">Ayuda y contacto</a>
   </nav>
 </aside>
@@ -821,9 +822,9 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
     </div>
     <div class="header-actions">
       <a href="cuenta/favoritos.html" class="icon-btn desktop-only" aria-label="Mis favoritos">♡ <span>Favoritos</span></a>
-      <a href="auth/register.html" class="icon-btn desktop-only" id="hdrAccount">
+      <a href="auth/login.html" class="icon-btn desktop-only" id="hdrAccount">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span class="lbl-text" id="hdrAccountLbl">Crea tu cuenta</span>
+        <span class="lbl-text" id="hdrAccountLbl">Mi cuenta</span>
       </a>
       <a href="auth/login.html" class="icon-btn mobile-account-btn" id="mobileAccount" aria-label="Iniciar sesión" title="Iniciar sesión">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -837,7 +838,7 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
       </a>
       <a href="auth/login.html" class="btn-sell desktop-only" id="hdrSell">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-        <span class="lbl-text">Vender</span>
+        <span class="lbl-text">Publicar</span>
       </a>
     </div>
   </div>
@@ -1371,6 +1372,7 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
       } catch (e) { console.warn("No se pudieron cargar favoritos", e); }
     }
     const acc = document.getElementById('hdrAccount');
+    let adminLink = document.getElementById('hdrAdmin');
     const mobileAcc = document.getElementById('mobileAccount');
     const sell = document.getElementById('hdrSell');
     const drawerSell = document.getElementById('drawerSell');
@@ -1378,6 +1380,7 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
     let desktopLogout = document.getElementById('hdrLogout');
     if (!user || !profile) {
       desktopLogout?.remove();
+      adminLink?.remove();
       acc.href = 'auth/login.html';
       mobileAcc.href = 'auth/login.html';
       mobileAcc.setAttribute('aria-label','Iniciar sesión');
@@ -1407,14 +1410,26 @@ footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!
     }
     const first = (profile.name || '').split(' ')[0] || 'Mi cuenta';
     const isAdmin = profile.role === 'admin';
-    acc.href = isAdmin ? 'admin/dashboard.html' : 'cuenta/dashboard.html';
+    acc.href = 'cuenta/dashboard.html';
+    if (isAdmin && !adminLink) {
+      adminLink = document.createElement('a');
+      adminLink.id = 'hdrAdmin';
+      adminLink.className = 'icon-btn desktop-only';
+      adminLink.href = 'admin/dashboard.html';
+      adminLink.textContent = 'Panel admin';
+      acc.insertAdjacentElement('beforebegin', adminLink);
+    } else if (!isAdmin) {
+      adminLink?.remove();
+      adminLink = null;
+    }
     mobileAcc.href = isAdmin ? 'admin/dashboard.html' : 'cuenta/dashboard.html';
     mobileAcc.setAttribute('aria-label',isAdmin ? 'Panel de administración' : 'Mi cuenta de ' + first);
     mobileAcc.title = isAdmin ? 'Panel de administración' : 'Mi cuenta · ' + first;
     mobileAcc.classList.add('is-authenticated');
-    document.getElementById('hdrAccountLbl').textContent = isAdmin ? 'Administración' : first;
+    document.getElementById('hdrAccountLbl').textContent = 'Mi cuenta';
     sell.href = 'cuenta/publicar.html';
     drawerSell.href = 'cuenta/publicar.html';
+    drawerSell.textContent = 'Publicar un producto';
     drawerRow.innerHTML =
       (isAdmin ? '<a href="admin/dashboard.html" class="btn-ghost" style="flex:1; justify-content:center;">Panel admin</a>' : '<a href="cuenta/dashboard.html" class="btn-ghost" style="flex:1; justify-content:center;">Mi cuenta</a>') +
       '<a href="cuenta/publicar.html" class="btn-primary" style="flex:1; justify-content:center;">Publicar</a>' +
