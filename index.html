@@ -82,7 +82,11 @@ label{font-size:9px;margin-bottom:4px}input{height:38px;padding:0 34px 0 9px;fon
 <script>
 const accessMusic=document.getElementById('accessMusic');
 let musicTriggeredByClimb=false;
-function playAccessMusic(){if(!accessMusic)return;const attempt=accessMusic.play();if(attempt&&typeof attempt.then==='function'){attempt.then(()=>{musicTriggeredByClimb=true;}).catch(()=>{musicTriggeredByClimb=false;});}else{musicTriggeredByClimb=!accessMusic.paused;}}
+let musicPrimed=false,musicThresholdReached=false;
+function playAccessMusic(){if(!accessMusic)return;accessMusic.muted=false;const attempt=accessMusic.play();if(attempt&&typeof attempt.then==='function'){attempt.then(()=>{musicTriggeredByClimb=true;}).catch(()=>{musicTriggeredByClimb=false;});}else{musicTriggeredByClimb=!accessMusic.paused;}}
+function primeAccessMusic(){if(!accessMusic||musicPrimed||musicTriggeredByClimb)return;accessMusic.muted=true;const attempt=accessMusic.play();if(attempt&&typeof attempt.then==='function'){attempt.then(()=>{musicPrimed=true;if(musicThresholdReached){accessMusic.muted=false;musicTriggeredByClimb=true;}}).catch(()=>{musicPrimed=false;});}else{musicPrimed=!accessMusic.paused;}}
+function activateMusicAtThreshold(){musicThresholdReached=true;if(musicPrimed&&!accessMusic.paused){accessMusic.muted=false;musicTriggeredByClimb=true;}}
+function resetSilentMusic(){if(!musicTriggeredByClimb&&musicPrimed){accessMusic.pause();try{accessMusic.currentTime=0;}catch(e){}accessMusic.muted=false;musicPrimed=false;}musicThresholdReached=false;}
 (()=> {
 const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');
 let W=0,H=0,DPR=1,progress=0,dragging=false,flying=false,flight=0,last=performance.now(),clouds=[];
@@ -145,9 +149,9 @@ if(flying){flight+=dt*.22;const start=pointAt(1);const x=start.x+W*(flight*.68),
 else{const p=pointAt(progress);pixelPerson(p.x,p.y,Math.max(.65,Math.min(1.15,W/1000)),progress>.82);if(progress>=.999){flying=true;}}
 requestAnimationFrame(draw);}
 function coords(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
-function startDrag(clientX,clientY,pointerId){const r=canvas.getBoundingClientRect(),p={x:clientX-r.left,y:clientY-r.top},c=pointAt(progress),scale=Math.max(.65,Math.min(1.15,W/1000));if(Math.hypot(p.x-c.x,p.y-(c.y-20*scale))<55*scale&&!flying){dragging=true;canvas.classList.add('dragging');if(pointerId!==undefined&&canvas.setPointerCapture){try{canvas.setPointerCapture(pointerId);}catch(e){}}}}
-function moveDrag(clientX,clientY){if(!dragging)return;const r=canvas.getBoundingClientRect(),next=nearestProgress(clientX-r.left,clientY-r.top);progress=Math.max(progress,clamp(next,0,1));}
-function stop(allowMusic=true){const shouldPlay=dragging&&allowMusic&&progress>=.25&&!musicTriggeredByClimb;dragging=false;canvas.classList.remove('dragging');if(shouldPlay)playAccessMusic();}
+function startDrag(clientX,clientY,pointerId){const r=canvas.getBoundingClientRect(),p={x:clientX-r.left,y:clientY-r.top},c=pointAt(progress),scale=Math.max(.65,Math.min(1.15,W/1000));if(Math.hypot(p.x-c.x,p.y-(c.y-20*scale))<55*scale&&!flying){dragging=true;musicThresholdReached=false;primeAccessMusic();canvas.classList.add('dragging');if(pointerId!==undefined&&canvas.setPointerCapture){try{canvas.setPointerCapture(pointerId);}catch(e){}}}}
+function moveDrag(clientX,clientY){if(!dragging)return;const r=canvas.getBoundingClientRect(),next=nearestProgress(clientX-r.left,clientY-r.top);progress=Math.max(progress,clamp(next,0,1));if(progress>=.25&&!musicTriggeredByClimb)activateMusicAtThreshold();}
+function stop(allowMusic=true){const shouldPlay=dragging&&allowMusic&&progress>=.25&&!musicTriggeredByClimb;dragging=false;canvas.classList.remove('dragging');if(shouldPlay)playAccessMusic();else if(!musicTriggeredByClimb)resetSilentMusic();}
 if(window.PointerEvent){
 canvas.addEventListener('pointerdown',e=>startDrag(e.clientX,e.clientY,e.pointerId));
 canvas.addEventListener('pointermove',e=>moveDrag(e.clientX,e.clientY));
@@ -164,7 +168,7 @@ window.addEventListener('resize',resize);resize();requestAnimationFrame(draw);
 const ACCESS_HASH="ea1ac7876fd875cc59ef149a43dbbb8c8ee3099e24ea04573d79e8e44e374894";
 if(sessionStorage.getItem("mnsDevelopmentAccess")==="granted")location.replace("marketplace.html");
 document.getElementById("musicPlay").addEventListener("click",playAccessMusic);
-document.getElementById("musicStop").addEventListener("click",()=>{accessMusic.pause();try{accessMusic.currentTime=0;}catch(e){}document.getElementById("musicPlay").textContent="PLAY";});
+document.getElementById("musicStop").addEventListener("click",()=>{accessMusic.pause();try{accessMusic.currentTime=0;}catch(e){}accessMusic.muted=false;musicTriggeredByClimb=false;musicPrimed=false;musicThresholdReached=false;document.getElementById("musicPlay").textContent="PLAY";});
 document.getElementById("togglePassword").addEventListener("click",()=>{const input=document.getElementById("accessPassword");input.type=input.type==="password"?"text":"password";});
 document.getElementById("accessForm").addEventListener("submit",async event=>{event.preventDefault();const input=document.getElementById("accessPassword"),error=document.getElementById("errorMessage");try{const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(input.value));const hash=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,"0")).join("");if(hash!==ACCESS_HASH){error.textContent="La contraseña no es correcta. Inténtalo nuevamente.";input.select();return;}sessionStorage.setItem("mnsDevelopmentAccess","granted");location.assign("marketplace.html");}catch(e){error.textContent="No pudimos validar el acceso. Recarga la página e inténtalo nuevamente.";}}); 
 </script>
