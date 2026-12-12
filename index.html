@@ -77,12 +77,12 @@ label{font-size:9px;margin-bottom:4px}input{height:38px;padding:0 34px 0 9px;fon
 <span class="music-label">♪ Música de ambiente</span>
 <div class="music-controls"><button type="button" id="musicPlay">PLAY</button><button type="button" id="musicStop">STOP</button></div>
 </div>
-<audio id="accessMusic" src="assets/musica-acceso.mp3" preload="metadata" loop></audio>
+<audio id="accessMusic" src="assets/musica-acceso.mp3" preload="auto" loop playsinline webkit-playsinline></audio>
 </aside>
 <script>
 const accessMusic=document.getElementById('accessMusic');
 let musicTriggeredByClimb=false;
-function playAccessMusic(){const attempt=accessMusic.play();if(attempt&&typeof attempt.then==='function'){attempt.then(()=>{musicTriggeredByClimb=true;document.getElementById('musicPlay').textContent='PLAY';}).catch(()=>{document.getElementById('musicPlay').textContent='PLAY';});}else{musicTriggeredByClimb=true;document.getElementById('musicPlay').textContent='PLAY';}}
+function playAccessMusic(){if(!accessMusic)return;const attempt=accessMusic.play();if(attempt&&typeof attempt.then==='function'){attempt.then(()=>{musicTriggeredByClimb=true;}).catch(()=>{musicTriggeredByClimb=false;});}else{musicTriggeredByClimb=!accessMusic.paused;}}
 (()=> {
 const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');
 let W=0,H=0,DPR=1,progress=0,dragging=false,flying=false,flight=0,last=performance.now(),clouds=[];
@@ -147,24 +147,24 @@ requestAnimationFrame(draw);}
 function coords(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
 function startDrag(clientX,clientY,pointerId){const r=canvas.getBoundingClientRect(),p={x:clientX-r.left,y:clientY-r.top},c=pointAt(progress),scale=Math.max(.65,Math.min(1.15,W/1000));if(Math.hypot(p.x-c.x,p.y-(c.y-20*scale))<55*scale&&!flying){dragging=true;canvas.classList.add('dragging');if(pointerId!==undefined&&canvas.setPointerCapture){try{canvas.setPointerCapture(pointerId);}catch(e){}}}}
 function moveDrag(clientX,clientY){if(!dragging)return;const r=canvas.getBoundingClientRect(),next=nearestProgress(clientX-r.left,clientY-r.top);progress=Math.max(progress,clamp(next,0,1));}
-function stop(){if(dragging&&progress>=.25&&!musicTriggeredByClimb){playAccessMusic();}dragging=false;canvas.classList.remove('dragging');}
+function stop(allowMusic=true){const shouldPlay=dragging&&allowMusic&&progress>=.25&&!musicTriggeredByClimb;dragging=false;canvas.classList.remove('dragging');if(shouldPlay)playAccessMusic();}
 if(window.PointerEvent){
 canvas.addEventListener('pointerdown',e=>startDrag(e.clientX,e.clientY,e.pointerId));
 canvas.addEventListener('pointermove',e=>moveDrag(e.clientX,e.clientY));
-canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
+canvas.addEventListener('pointerup',()=>stop(true));window.addEventListener('pointerup',()=>stop(true));canvas.addEventListener('pointercancel',()=>stop(false));canvas.addEventListener('lostpointercapture',()=>stop(false));
 }else{
 canvas.addEventListener('touchstart',e=>{if(e.changedTouches.length){const t=e.changedTouches[0];startDrag(t.clientX,t.clientY);}}, {passive:true});
 canvas.addEventListener('touchmove',e=>{if(e.changedTouches.length){const t=e.changedTouches[0];moveDrag(t.clientX,t.clientY);}}, {passive:true});
-canvas.addEventListener('touchend',stop,{passive:true});canvas.addEventListener('touchcancel',stop,{passive:true});
+canvas.addEventListener('touchend',()=>stop(true),{passive:true});canvas.addEventListener('touchcancel',()=>stop(false),{passive:true});
 canvas.addEventListener('mousedown',e=>startDrag(e.clientX,e.clientY));
-window.addEventListener('mousemove',e=>moveDrag(e.clientX,e.clientY));window.addEventListener('mouseup',stop);
+window.addEventListener('mousemove',e=>moveDrag(e.clientX,e.clientY));window.addEventListener('mouseup',()=>stop(true));
 }
 window.addEventListener('resize',resize);resize();requestAnimationFrame(draw);
 })();
 const ACCESS_HASH="ea1ac7876fd875cc59ef149a43dbbb8c8ee3099e24ea04573d79e8e44e374894";
 if(sessionStorage.getItem("mnsDevelopmentAccess")==="granted")location.replace("marketplace.html");
 document.getElementById("musicPlay").addEventListener("click",playAccessMusic);
-document.getElementById("musicStop").addEventListener("click",()=>{accessMusic.pause();accessMusic.currentTime=0;document.getElementById("musicPlay").textContent="PLAY";});
+document.getElementById("musicStop").addEventListener("click",()=>{accessMusic.pause();try{accessMusic.currentTime=0;}catch(e){}document.getElementById("musicPlay").textContent="PLAY";});
 document.getElementById("togglePassword").addEventListener("click",()=>{const input=document.getElementById("accessPassword");input.type=input.type==="password"?"text":"password";});
 document.getElementById("accessForm").addEventListener("submit",async event=>{event.preventDefault();const input=document.getElementById("accessPassword"),error=document.getElementById("errorMessage");try{const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(input.value));const hash=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,"0")).join("");if(hash!==ACCESS_HASH){error.textContent="La contraseña no es correcta. Inténtalo nuevamente.";input.select();return;}sessionStorage.setItem("mnsDevelopmentAccess","granted");location.assign("marketplace.html");}catch(e){error.textContent="No pudimos validar el acceso. Recarga la página e inténtalo nuevamente.";}}); 
 </script>
