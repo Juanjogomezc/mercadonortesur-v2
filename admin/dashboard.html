@@ -131,11 +131,11 @@ header.site{
 
 /* ---------- BUTTONS ---------- */
 .btn-primary, .btn-sell{
-  background:var(--rust); color:#1B1A17; font-weight:700; font-size:13.5px;
+  background:var(--rust); color:#FFFFFF; font-weight:700; font-size:13.5px;
   padding:11px 18px; border-radius:7px; display:inline-flex; align-items:center; gap:8px;
   border:none; cursor:pointer; transition:background .15s ease;
 }
-.btn-primary:hover, .btn-sell:hover{background:var(--rust-dark);}
+ .btn-primary:hover, .btn-sell:hover{background:var(--rust-dark);color:#FFFFFF;}
 .btn-ghost{
   background:transparent; color:var(--ink); font-weight:700; font-size:13.5px;
   padding:11px 18px; border-radius:7px; border:1.5px solid var(--ink); cursor:pointer;
@@ -152,7 +152,7 @@ header.site{
   padding:9px 14px; border-radius:7px; border:none; cursor:pointer;
 }
 .btn-approve{
-  background:var(--forest); color:#1B1A17; font-weight:700; font-size:13px;
+  background:var(--forest); color:#FFFFFF; font-weight:700; font-size:13px;
   padding:9px 14px; border-radius:7px; border:none; cursor:pointer;
 }
 .btn-sm{padding:7px 12px; font-size:12.5px;}
@@ -279,9 +279,9 @@ footer.site a{color:#1B1A17;}
 footer,footer.site{background:#223B2C!important;color:#FFFFFF!important;}
 footer .footer-brand .logo,footer .footer-col h4,footer .footer-col a,footer .footer-bottom,footer.site a{color:#FFFFFF!important;}
 footer .footer-brand p,footer .footer-col a,footer .footer-bottom{color:#E7E2D8!important;}
-.contact-btn,.add-cart-btn{background:#D2551F!important;color:#223B2C!important;}
-.contact-btn:hover,.add-cart-btn:hover{background:#B5461A!important;color:#223B2C!important;}
-.btn-primary,.btn-sell{color:#223B2C;}
+ .contact-btn,.add-cart-btn{background:#D2551F!important;color:#FFFFFF!important;}
+ .contact-btn:hover,.add-cart-btn:hover{background:#B5461A!important;color:#FFFFFF!important;}
+ .btn-primary,.btn-sell{color:#FFFFFF;}
 
 /* Accesibilidad de contraste para controles */
 .pill-toggle button.on{background:#223B2C;color:#FFFFFF;}
@@ -403,7 +403,7 @@ body{font-size:15.5px;line-height:1.55}.page-head h1{font-size:28px}.page-head .
 .blog-admin-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:18px;align-items:start}
 .blog-editor{min-width:0}.blog-fields-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .blog-form-actions{display:flex;gap:10px;flex-wrap:wrap}.blog-form-actions button{min-height:44px}
-.blog-form-actions #blogSaveBtn{background:#D2551F!important;color:#1B1A17!important;border:1px solid #D2551F!important;font-weight:800;min-width:170px;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.10)}.blog-form-actions #blogSaveBtn:hover{background:#D2551F!important;color:#fff!important}.blog-form-actions #blogSaveBtn:disabled{opacity:.72;cursor:wait}
+ .blog-form-actions #blogSaveBtn{background:#D2551F!important;color:#FFFFFF!important;border:1px solid #D2551F!important;font-weight:800;min-width:170px;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.10)}.blog-form-actions #blogSaveBtn:hover{background:#D2551F!important;color:#fff!important}.blog-form-actions #blogSaveBtn:disabled{opacity:.72;cursor:wait}
 .blog-posts-list{display:grid;gap:10px}.blog-admin-item{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .blog-admin-item img{width:78px;height:78px;object-fit:cover;border-radius:7px;background:var(--bg-subtle);flex-shrink:0}
 .blog-admin-item .meta{font-size:12px;color:var(--ink-soft);margin:4px 0 8px}.blog-admin-item .actions{display:flex;gap:6px;flex-wrap:wrap}
