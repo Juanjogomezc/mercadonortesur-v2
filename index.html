@@ -80,6 +80,9 @@ label{font-size:9px;margin-bottom:4px}input{height:38px;padding:0 34px 0 9px;fon
 <audio id="accessMusic" src="assets/musica-acceso.mp3" preload="metadata" loop></audio>
 </aside>
 <script>
+const accessMusic=document.getElementById('accessMusic');
+let musicTriggeredByClimb=false;
+async function playAccessMusic(){try{await accessMusic.play();document.getElementById('musicPlay').textContent='PLAY';}catch(e){document.getElementById('musicPlay').textContent='REINTENTAR';}}
 (()=> {
 const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');
 let W=0,H=0,DPR=1,progress=0,dragging=false,flying=false,flight=0,last=performance.now(),clouds=[];
@@ -143,18 +146,15 @@ else{const p=pointAt(progress);pixelPerson(p.x,p.y,Math.max(.65,Math.min(1.15,W/
 requestAnimationFrame(draw);}
 function coords(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
 canvas.addEventListener('pointerdown',e=>{const p=coords(e),c=pointAt(progress),scale=Math.max(.65,Math.min(1.15,W/1000));if(Math.hypot(p.x-c.x,p.y-(c.y-20*scale))<55*scale&&!flying){dragging=true;canvas.classList.add('dragging');canvas.setPointerCapture(e.pointerId);}});
-canvas.addEventListener('pointermove',e=>{if(!dragging)return;const p=coords(e),next=nearestProgress(p.x,p.y);progress=Math.max(progress,clamp(next,0,1));});
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;const p=coords(e),next=nearestProgress(p.x,p.y);progress=Math.max(progress,clamp(next,0,1));if(progress>=.25&&!musicTriggeredByClimb){musicTriggeredByClimb=true;playAccessMusic();}});
 function stop(){dragging=false;canvas.classList.remove('dragging');}
 canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
 window.addEventListener('resize',resize);resize();requestAnimationFrame(draw);
 })();
 const ACCESS_HASH="ea1ac7876fd875cc59ef149a43dbbb8c8ee3099e24ea04573d79e8e44e374894";
 if(sessionStorage.getItem("mnsDevelopmentAccess")==="granted")location.replace("marketplace.html");
-const accessMusic=document.getElementById("accessMusic");
-document.getElementById("musicPlay").addEventListener("click",async()=>{try{await accessMusic.play();}catch(e){document.getElementById("musicPlay").textContent="REINTENTAR";}});
+document.getElementById("musicPlay").addEventListener("click",playAccessMusic);
 document.getElementById("musicStop").addEventListener("click",()=>{accessMusic.pause();accessMusic.currentTime=0;document.getElementById("musicPlay").textContent="PLAY";});
-// El navegador puede bloquear el autoplay con sonido; PLAY queda disponible como alternativa.
-accessMusic.play().catch(()=>{});
 document.getElementById("togglePassword").addEventListener("click",()=>{const input=document.getElementById("accessPassword");input.type=input.type==="password"?"text":"password";});
 document.getElementById("accessForm").addEventListener("submit",async event=>{event.preventDefault();const input=document.getElementById("accessPassword"),error=document.getElementById("errorMessage");try{const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(input.value));const hash=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,"0")).join("");if(hash!==ACCESS_HASH){error.textContent="La contraseña no es correcta. Inténtalo nuevamente.";input.select();return;}sessionStorage.setItem("mnsDevelopmentAccess","granted");location.assign("marketplace.html");}catch(e){error.textContent="No pudimos validar el acceso. Recarga la página e inténtalo nuevamente.";}}); 
 </script>
