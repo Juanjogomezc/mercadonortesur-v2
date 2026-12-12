@@ -82,7 +82,7 @@ label{font-size:9px;margin-bottom:4px}input{height:38px;padding:0 34px 0 9px;fon
 <script>
 const accessMusic=document.getElementById('accessMusic');
 let musicTriggeredByClimb=false;
-async function playAccessMusic(){try{await accessMusic.play();document.getElementById('musicPlay').textContent='PLAY';}catch(e){document.getElementById('musicPlay').textContent='REINTENTAR';}}
+function playAccessMusic(){const attempt=accessMusic.play();if(attempt&&typeof attempt.then==='function'){attempt.then(()=>{musicTriggeredByClimb=true;document.getElementById('musicPlay').textContent='PLAY';}).catch(()=>{document.getElementById('musicPlay').textContent='PLAY';});}else{musicTriggeredByClimb=true;document.getElementById('musicPlay').textContent='PLAY';}}
 (()=> {
 const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');
 let W=0,H=0,DPR=1,progress=0,dragging=false,flying=false,flight=0,last=performance.now(),clouds=[];
@@ -146,8 +146,8 @@ else{const p=pointAt(progress);pixelPerson(p.x,p.y,Math.max(.65,Math.min(1.15,W/
 requestAnimationFrame(draw);}
 function coords(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
 canvas.addEventListener('pointerdown',e=>{const p=coords(e),c=pointAt(progress),scale=Math.max(.65,Math.min(1.15,W/1000));if(Math.hypot(p.x-c.x,p.y-(c.y-20*scale))<55*scale&&!flying){dragging=true;canvas.classList.add('dragging');canvas.setPointerCapture(e.pointerId);}});
-canvas.addEventListener('pointermove',e=>{if(!dragging)return;const p=coords(e),next=nearestProgress(p.x,p.y);progress=Math.max(progress,clamp(next,0,1));if(progress>=.25&&!musicTriggeredByClimb){musicTriggeredByClimb=true;playAccessMusic();}});
-function stop(){dragging=false;canvas.classList.remove('dragging');}
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;const p=coords(e),next=nearestProgress(p.x,p.y);progress=Math.max(progress,clamp(next,0,1));});
+function stop(){if(dragging&&progress>=.25&&!musicTriggeredByClimb){playAccessMusic();}dragging=false;canvas.classList.remove('dragging');}
 canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
 window.addEventListener('resize',resize);resize();requestAnimationFrame(draw);
 })();
