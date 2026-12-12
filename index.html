@@ -145,10 +145,20 @@ if(flying){flight+=dt*.22;const start=pointAt(1);const x=start.x+W*(flight*.68),
 else{const p=pointAt(progress);pixelPerson(p.x,p.y,Math.max(.65,Math.min(1.15,W/1000)),progress>.82);if(progress>=.999){flying=true;}}
 requestAnimationFrame(draw);}
 function coords(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
-canvas.addEventListener('pointerdown',e=>{const p=coords(e),c=pointAt(progress),scale=Math.max(.65,Math.min(1.15,W/1000));if(Math.hypot(p.x-c.x,p.y-(c.y-20*scale))<55*scale&&!flying){dragging=true;canvas.classList.add('dragging');canvas.setPointerCapture(e.pointerId);}});
-canvas.addEventListener('pointermove',e=>{if(!dragging)return;const p=coords(e),next=nearestProgress(p.x,p.y);progress=Math.max(progress,clamp(next,0,1));});
+function startDrag(clientX,clientY,pointerId){const r=canvas.getBoundingClientRect(),p={x:clientX-r.left,y:clientY-r.top},c=pointAt(progress),scale=Math.max(.65,Math.min(1.15,W/1000));if(Math.hypot(p.x-c.x,p.y-(c.y-20*scale))<55*scale&&!flying){dragging=true;canvas.classList.add('dragging');if(pointerId!==undefined&&canvas.setPointerCapture){try{canvas.setPointerCapture(pointerId);}catch(e){}}}}
+function moveDrag(clientX,clientY){if(!dragging)return;const r=canvas.getBoundingClientRect(),next=nearestProgress(clientX-r.left,clientY-r.top);progress=Math.max(progress,clamp(next,0,1));}
 function stop(){if(dragging&&progress>=.25&&!musicTriggeredByClimb){playAccessMusic();}dragging=false;canvas.classList.remove('dragging');}
+if(window.PointerEvent){
+canvas.addEventListener('pointerdown',e=>startDrag(e.clientX,e.clientY,e.pointerId));
+canvas.addEventListener('pointermove',e=>moveDrag(e.clientX,e.clientY));
 canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
+}else{
+canvas.addEventListener('touchstart',e=>{if(e.changedTouches.length){const t=e.changedTouches[0];startDrag(t.clientX,t.clientY);}}, {passive:true});
+canvas.addEventListener('touchmove',e=>{if(e.changedTouches.length){const t=e.changedTouches[0];moveDrag(t.clientX,t.clientY);}}, {passive:true});
+canvas.addEventListener('touchend',stop,{passive:true});canvas.addEventListener('touchcancel',stop,{passive:true});
+canvas.addEventListener('mousedown',e=>startDrag(e.clientX,e.clientY));
+window.addEventListener('mousemove',e=>moveDrag(e.clientX,e.clientY));window.addEventListener('mouseup',stop);
+}
 window.addEventListener('resize',resize);resize();requestAnimationFrame(draw);
 })();
 const ACCESS_HASH="ea1ac7876fd875cc59ef149a43dbbb8c8ee3099e24ea04573d79e8e44e374894";
