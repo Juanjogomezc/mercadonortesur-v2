@@ -54,6 +54,13 @@ label{font-size:9px;margin-bottom:4px}input{height:38px;padding:0 34px 0 9px;fon
 .access .helper{margin-bottom:5px}
 }
 @media(max-height:620px) and (min-width:651px){.intro{top:82px}h1{font-size:42px}.access{bottom:12px;padding:13px 16px}}
+
+.music-player{display:flex;align-items:center;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid #dce8d9}
+.music-label{flex:1;min-width:0;color:#55745e;font-size:10px;font-weight:800}
+.music-controls{display:flex;gap:6px}
+.music-controls button{height:30px;min-width:54px;padding:0 10px;border:1px solid #8eaf94;border-radius:7px;background:#f1f8f1;color:#28563b;font:900 10px Nunito,sans-serif;cursor:pointer}
+.music-controls button:first-child{background:#233B2C;border-color:#233B2C;color:#fff}
+@media(max-width:650px){.music-player{gap:5px;margin-top:7px;padding-top:7px}.music-label{font-size:8px}.music-controls{gap:4px}.music-controls button{height:26px;min-width:43px;padding:0 7px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.submit{transition:none}}
 </style>
 <style>.logo-mark,.brand-mark,.mark{background:transparent!important}.logo-mark img,.brand-mark img,.mark img{width:100%;height:100%;object-fit:contain;display:block;opacity:1}</style><link rel="preload" as="image" href="assets/logo-mns.webp?v=20261211-logo" fetchpriority="high">
@@ -66,6 +73,11 @@ label{font-size:9px;margin-bottom:4px}input{height:38px;padding:0 34px 0 9px;fon
 <p class="kicker">Acceso exclusivo</p><h2>Explora el desarrollo</h2><p class="helper">Ingresa la contraseña para acceder a Mercado Norte Sur.</p>
 <form id="accessForm"><label for="accessPassword">Contraseña de acceso</label><div class="field"><input id="accessPassword" name="password" type="password" placeholder="Escribe tu contraseña" autocomplete="current-password" required><button class="toggle" type="button" id="togglePassword" aria-label="Mostrar contraseña">◉</button></div><button class="submit" type="submit">INGRESAR AL MARKETPLACE →</button><p class="error" id="errorMessage" role="alert" aria-live="polite"></p></form>
 <p class="privacy">Acceso de revisión para el equipo de desarrollo.</p>
+<div class="music-player" aria-label="Música de ambiente">
+<span class="music-label">♪ Música de ambiente</span>
+<div class="music-controls"><button type="button" id="musicPlay">PLAY</button><button type="button" id="musicStop">STOP</button></div>
+</div>
+<audio id="accessMusic" src="assets/musica-acceso.mp3" preload="metadata" loop></audio>
 </aside>
 <script>
 (()=> {
@@ -138,6 +150,11 @@ window.addEventListener('resize',resize);resize();requestAnimationFrame(draw);
 })();
 const ACCESS_HASH="ea1ac7876fd875cc59ef149a43dbbb8c8ee3099e24ea04573d79e8e44e374894";
 if(sessionStorage.getItem("mnsDevelopmentAccess")==="granted")location.replace("marketplace.html");
+const accessMusic=document.getElementById("accessMusic");
+document.getElementById("musicPlay").addEventListener("click",async()=>{try{await accessMusic.play();}catch(e){document.getElementById("musicPlay").textContent="REINTENTAR";}});
+document.getElementById("musicStop").addEventListener("click",()=>{accessMusic.pause();accessMusic.currentTime=0;document.getElementById("musicPlay").textContent="PLAY";});
+// El navegador puede bloquear el autoplay con sonido; PLAY queda disponible como alternativa.
+accessMusic.play().catch(()=>{});
 document.getElementById("togglePassword").addEventListener("click",()=>{const input=document.getElementById("accessPassword");input.type=input.type==="password"?"text":"password";});
 document.getElementById("accessForm").addEventListener("submit",async event=>{event.preventDefault();const input=document.getElementById("accessPassword"),error=document.getElementById("errorMessage");try{const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(input.value));const hash=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,"0")).join("");if(hash!==ACCESS_HASH){error.textContent="La contraseña no es correcta. Inténtalo nuevamente.";input.select();return;}sessionStorage.setItem("mnsDevelopmentAccess","granted");location.assign("marketplace.html");}catch(e){error.textContent="No pudimos validar el acceso. Recarga la página e inténtalo nuevamente.";}}); 
 </script>
