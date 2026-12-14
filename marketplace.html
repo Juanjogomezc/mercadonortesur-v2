@@ -18,7 +18,7 @@
     --ink-faint: #96907F;
     --rust: #D2551F;
     --rust-dark: #B5461A;
-    --forest: #D2551F;
+    --forest: #223B2C;
     --forest-soft: #DCE6DD;
     --line: #E7E2D8;
     --card-bg: #FFFFFF;
@@ -862,64 +862,67 @@ footer .social{display:flex!important;gap:12px!important}
 footer .social a{width:38px!important;height:38px!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;background:rgba(255,255,255,.12)!important;color:#fff!important}
 @media(max-width:680px){.footer-brand>a.logo .logo-mark{width:200px!important;height:67px!important;min-width:200px!important;flex-basis:200px!important}}
 </style><style>
-/* Header renovado inspirado en navegación marketplace */
-header{background:rgba(255,255,255,.97);box-shadow:0 3px 14px rgba(27,26,23,.045)}
-.header-top{max-width:1440px;gap:22px;padding:13px 30px}
-.logo{order:1}
-.header-top>#hdrSell{order:2;flex-shrink:0;border-radius:999px;padding:12px 21px;font-size:14px;min-height:44px}
-.search-bar{order:3;max-width:none;height:46px;border-radius:999px;padding:0 7px 0 17px;background:#F3F4F2}
-.search-bar>svg{flex-shrink:0}
-.search-bar input{padding:0 12px;font-size:14px}
-.header-actions{order:4;gap:22px}
-.header-actions .icon-btn{flex-direction:column;justify-content:center;gap:4px;font-size:12px;font-weight:600;min-width:58px;text-align:center}
-.header-actions .icon-btn svg{width:21px;height:21px}
-.header-actions .mobile-account-btn,.header-actions .search-toggle-btn{display:none}
-.cart-dot{color:#fff}
-.cat-nav{max-width:none;width:100%;padding:0 30px;gap:0;background:var(--forest);border-top:0;min-height:48px;justify-content:center}
-.cat-nav a{color:#fff;padding:14px 17px 12px;border:0;border-bottom:3px solid transparent;font-size:13px}
-.cat-nav a:hover,.cat-nav a.active{color:#fff;background:rgba(255,255,255,.09);border-bottom-color:var(--rust)}
-.mobile-search-inline{display:none}
-.mobile-publish-btn{display:none}
-@media(max-width:900px){
- .header-top{gap:14px;padding:12px 18px}
- .header-actions{gap:12px}
- .header-actions .icon-btn{min-width:44px}
- .cat-nav{justify-content:flex-start;padding:0 18px}
- .cat-nav a{padding-left:13px;padding-right:13px}
+/* Cabecera Mercado Norte Sur — versión alineada con la propuesta aprobada */
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #E7E2D8;box-shadow:0 3px 14px rgba(27,26,23,.045);backdrop-filter:blur(10px)}
+.header-top{width:100%;max-width:1440px;min-height:88px;margin:0 auto;padding:14px 30px;display:flex!important;align-items:center;gap:20px;flex-wrap:nowrap!important}
+.header-top .logo{order:1;flex:0 0 126px;margin:0;display:flex;align-items:center}
+.header-top .logo-mark{width:126px!important;height:44px!important;min-width:126px!important;flex:0 0 126px!important}
+.header-top .hamburger-btn{display:none!important}
+.header-top>#hdrSell{order:2;display:inline-flex!important;align-items:center;justify-content:center;gap:9px;flex:0 0 auto;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:#D2551F;color:#fff;font-size:15px;font-weight:700;white-space:nowrap}
+.header-top>#hdrSell:hover{background:#B5461A;color:#fff}
+.header-top>.search-bar{order:3;display:flex!important;align-items:center;flex:1 1 340px;width:auto;min-width:150px;max-width:none;height:48px;margin:0;padding:0 8px 0 18px;border:0;border-radius:999px;background:#F1F2F3}
+.header-top>.search-bar input{min-width:0;flex:1;padding:0 12px;font-size:15px}
+.header-actions{order:4;display:flex!important;align-items:center;justify-content:flex-end;flex:0 0 auto;gap:20px;width:auto;margin:0}
+.header-actions .icon-btn{position:relative;display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:4px;min-width:62px;min-height:54px;padding:2px 4px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#1B2632;font-size:12px;font-weight:500;line-height:1.15;text-align:center;white-space:nowrap}
+.header-actions .icon-btn svg{width:23px;height:23px;flex:0 0 auto}
+.header-actions .icon-btn:hover{color:#D2551F}
+.header-actions .icon-btn .cart-dot{top:0;right:10px;background:#D2551F;color:#fff}
+.header-actions .search-toggle-btn,.header-actions .mobile-account-btn{display:none!important}
+.mobile-search-inline{display:none!important}
+.mobile-publish-btn{display:none!important}
+.cat-nav{width:100%;max-width:none;min-height:46px;margin:0;padding:0 30px;display:flex;align-items:stretch;justify-content:center;gap:4px;overflow-x:auto;background:#223B2C;border:0;scrollbar-width:none}
+.cat-nav::-webkit-scrollbar{display:none}
+.cat-nav a{display:flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0 17px;border:0;border-bottom:3px solid transparent;color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.cat-nav a:hover,.cat-nav a.active{color:#fff;background:rgba(255,255,255,.09);border-bottom-color:#D2551F}
+@media(max-width:1050px) and (min-width:681px){
+ .header-top{gap:12px;padding-left:18px;padding-right:18px}
+ .header-top .logo,.header-top .logo-mark{width:108px!important;min-width:108px!important;flex-basis:108px!important}
+ .header-top>#hdrSell{padding:0 15px;font-size:13px}
+ .header-actions{gap:8px}
+ .header-actions .icon-btn{min-width:52px;font-size:11px}
+ .cat-nav{justify-content:flex-start;padding:0 16px}
+ .cat-nav a{padding:0 13px}
 }
 @media(max-width:680px){
  header{box-shadow:0 2px 12px rgba(27,26,23,.06)}
- .header-top{display:flex;flex-wrap:wrap;gap:10px;padding:10px 14px 8px}
- .logo{order:1;margin-right:auto}
- .logo-mark{width:38px;height:38px}
- .hamburger-btn{display:flex;order:4;margin:0;padding:7px}
- .header-actions{display:flex;order:2;margin:0;gap:10px}
- .header-actions .mobile-account-btn{display:none!important}
- .header-actions .search-toggle-btn{display:flex;order:1}
- .header-actions .header-favorites{display:flex;order:2}
- .header-actions>a[href="cuenta/carrito.html"]{display:flex;order:3}
- .header-actions .icon-btn{padding:5px;min-width:30px}
- .header-actions .icon-btn span:not(.cart-dot){display:none}
+ .header-top{min-height:0;display:flex!important;flex-wrap:wrap!important;gap:8px 10px;padding:9px 13px 8px}
+ .header-top .logo{order:1;flex:0 0 126px;margin-right:auto}
+ .header-top .logo-mark{width:126px!important;height:42px!important;min-width:126px!important;flex-basis:126px!important}
+ .header-top .hamburger-btn{display:flex!important;order:3;align-items:center;justify-content:center;width:38px;height:38px;margin:0;padding:6px;border:0;border-radius:9px;background:#F6F4EF;color:#223B2C}
  .header-top>#hdrSell{display:none!important}
- .search-bar{display:none}
- .mobile-search-inline{order:3;display:flex;align-items:center;gap:8px;width:100%;height:44px;box-sizing:border-box;margin:0;padding:0 5px 0 12px;border:1px solid var(--line);border-radius:10px;background:#F5F4F0}
- .mobile-search-inline.open{display:flex}
- .mobile-search-inline input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--ink);font:14px 'Roboto',sans-serif}
- .mobile-publish-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex-shrink:0;min-height:34px;padding:0 12px;border-radius:8px;background:var(--rust);color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
- .mobile-publish-btn:hover{color:#fff;background:var(--rust-dark)}
- .cat-nav{display:flex;gap:0;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;white-space:nowrap;padding:0 10px;min-height:44px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
- .cat-nav::-webkit-scrollbar{display:none}
- .cat-nav a{flex:0 0 auto;padding:13px 12px 10px;font-size:12px;border-bottom-width:3px}
- .cat-nav a:first-child{margin-left:2px}
- .cat-nav a:last-child{padding-right:18px}
- .hamburger-btn{color:var(--forest)}
+ .header-top>.search-bar{display:none!important}
+ .header-actions{order:2;display:flex!important;gap:9px;margin-left:auto}
+ .header-actions .icon-btn{display:flex!important;flex-direction:row!important;min-width:34px;width:34px;height:38px;min-height:38px;padding:5px!important}
+ .header-actions .icon-btn span:not(.cart-dot){display:none!important}
+ .header-actions .icon-btn svg{width:21px;height:21px}
+ .header-actions .search-toggle-btn{display:flex!important}
+ .header-actions .mobile-account-btn{display:none!important}
+ .header-actions>a[href="cuenta/carrito.html"]{display:flex!important}
+ .header-actions .cart-dot{right:-2px;top:-2px}
+ .mobile-search-inline{order:4!important;display:flex!important;align-items:center;gap:8px;width:100%;height:44px;margin:0!important;padding:0 5px 0 13px;border:1px solid #E7E2D8;border-radius:11px;background:#F3F4F2;box-sizing:border-box}
+ .mobile-search-inline input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#1B1A17;font:14px 'Roboto',sans-serif}
+ .mobile-publish-btn{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-height:34px;padding:0 13px;border:0;border-radius:999px;background:#D2551F;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+ .mobile-publish-btn:hover{background:#B5461A;color:#fff}
+ .cat-nav{display:flex;justify-content:flex-start;gap:0;min-height:43px;padding:0 8px;overflow-x:auto;overscroll-behavior-x:contain;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .cat-nav a{flex:0 0 auto;padding:0 12px;font-size:12px}
 }
 @media(max-width:380px){
- .header-top{padding-left:10px;padding-right:10px}
- .header-actions{gap:6px}
- .header-actions .icon-btn{padding:4px}
- .logo-mark{width:34px;height:34px}
- .cat-nav a{padding-left:10px;padding-right:10px;font-size:11.5px}
+ .header-top{padding-left:10px;padding-right:10px;gap:7px}
+ .header-top .logo,.header-top .logo-mark{width:112px!important;min-width:112px!important;flex-basis:112px!important}
+ .header-actions{gap:5px}
+ .header-actions .icon-btn{min-width:31px;width:31px}
+ .mobile-publish-btn{padding:0 10px;font-size:11.5px}
+ .cat-nav a{padding:0 10px;font-size:11.5px}
 }
 </style></head>
 <body>
