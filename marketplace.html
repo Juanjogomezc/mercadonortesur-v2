@@ -1810,5 +1810,34 @@ header .header-actions .icon-btn:hover{background:#F6F4EF!important;color:#B5461
 .seller-band .stat-card{background:#D2551F!important}
 .seller-band .stat-card .stat .num,
 .seller-band .stat-card .stat .lbl{color:#FFFFFF!important}
-\n</style>\n</body>
+\n
+/* Menú de categorías desktop: fondo blanco, contenido centrado y adaptable */
+@media (min-width:681px){
+  header .cat-nav{
+    justify-content:center!important;
+    align-items:center!important;
+    flex-wrap:wrap!important;
+    gap:6px 10px!important;
+    padding:10px 24px!important;
+    background:#FFFFFF!important;
+    border-color:#E7E2D8!important;
+  }
+  header .cat-nav a{
+    color:#223B2C!important;
+    background:transparent!important;
+    border-radius:7px!important;
+    white-space:nowrap!important;
+  }
+  header .cat-nav a:hover{
+    color:#B5461A!important;
+    background:#F6F4EF!important;
+    border-bottom-color:transparent!important;
+  }
+  header .cat-nav a.active{
+    color:#D2551F!important;
+    background:#FBE9DE!important;
+    border-bottom-color:transparent!important;
+  }
+}
+</style>\n</body>
 </html>
