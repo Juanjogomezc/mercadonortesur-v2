@@ -1712,5 +1712,72 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
   }
 </script>
 
-</body>
+<style>\n
+/* Header compacto inspirado en Leboncoin: CTA al nivel del buscador y accesos alineados. */
+@media (min-width:681px){
+  header .header-top{
+    display:grid!important;
+    grid-template-columns:max-content max-content minmax(180px,1fr) max-content!important;
+    align-items:center!important;
+    gap:clamp(9px,1vw,14px)!important;
+  }
+  header .btn-sell#hdrSell{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    min-width:112px!important;
+    height:42px!important;
+    min-height:42px!important;
+    padding:0 14px!important;
+    margin:0!important;
+    border:1px solid var(--rust)!important;
+    border-radius:8px!important;
+    background:var(--rust)!important;
+    color:#fff!important;
+    font-size:13px!important;
+    line-height:1!important;
+    gap:6px!important;
+    white-space:nowrap!important;
+    box-shadow:none!important;
+  }
+  header .btn-sell#hdrSell svg{width:15px;height:15px;flex:0 0 15px}
+  header .search-bar{
+    height:42px!important;
+    min-height:42px!important;
+    max-width:none!important;
+    width:100%!important;
+    border-radius:8px!important;
+    padding:0 13px!important;
+  }
+  header .header-actions{
+    gap:clamp(7px,.8vw,11px)!important;
+  }
+  header .header-actions .icon-btn{
+    min-height:42px!important;
+    padding:0 7px!important;
+    border:0!important;
+    border-radius:7px!important;
+    background:transparent!important;
+    gap:5px!important;
+    font-size:13px!important;
+  }
+  header .header-actions .icon-btn svg{width:18px;height:18px;flex:0 0 18px}
+  header .header-actions .icon-btn:hover{
+    background:var(--bg-subtle)!important;
+    color:var(--rust-dark)!important;
+  }
+}
+@media (max-width:680px){
+  header .btn-sell#hdrSell{display:none!important}
+  header .mobile-search-inline{min-height:42px}
+  header .mobile-publish-btn{
+    min-height:32px;
+    padding:0 10px;
+    border-radius:7px;
+    font-size:12px;
+    white-space:nowrap;
+  }
+}
+\n</style>\n</body>
 </html>
