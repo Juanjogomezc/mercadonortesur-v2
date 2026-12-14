@@ -1658,7 +1658,7 @@ header{background:rgba(255,255,255,.97);box-shadow:0 3px 14px rgba(27,26,23,.045
         try { await logout(); location.reload(); }
         catch (error) { console.error('No se pudo cerrar la sesión', error); desktopLogout.textContent = 'Cerrar sesión'; }
       });
-      sell.parentNode.appendChild(desktopLogout);
+      document.querySelector('.header-actions').appendChild(desktopLogout);
     }
     const first = (profile.name || '').split(' ')[0] || 'Mi cuenta';
     const isAdmin = profile.role === 'admin';
