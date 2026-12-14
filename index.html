@@ -83,8 +83,10 @@ label{font-size:9px;margin-bottom:4px}input{height:38px;padding:0 34px 0 9px;fon
 const accessMusic=document.getElementById('accessMusic');
 let musicTriggeredByClimb=false;
 let musicPrimed=false,musicThresholdReached=false;
-function playAccessMusic(){if(!accessMusic)return;accessMusic.muted=false;const attempt=accessMusic.play();if(attempt&&typeof attempt.then==='function'){attempt.then(()=>{musicTriggeredByClimb=true;}).catch(()=>{musicTriggeredByClimb=false;});}else{musicTriggeredByClimb=!accessMusic.paused;}}
-function primeAccessMusic(){if(!accessMusic||musicPrimed||musicTriggeredByClimb)return;accessMusic.muted=true;const attempt=accessMusic.play();if(attempt&&typeof attempt.then==='function'){attempt.then(()=>{musicPrimed=true;if(musicThresholdReached){accessMusic.muted=false;musicTriggeredByClimb=true;}}).catch(()=>{musicPrimed=false;});}else{musicPrimed=!accessMusic.paused;}}
+const MUSIC_START_SECONDS=105;
+function seekMusicStart(){if(!accessMusic)return;try{accessMusic.currentTime=MUSIC_START_SECONDS;}catch(e){accessMusic.addEventListener('loadedmetadata',()=>{try{accessMusic.currentTime=MUSIC_START_SECONDS;}catch(_){}},{once:true});}}
+function playAccessMusic(){if(!accessMusic)return;if(accessMusic.paused)seekMusicStart();accessMusic.muted=false;const attempt=accessMusic.play();if(attempt&&typeof attempt.then==='function'){attempt.then(()=>{musicTriggeredByClimb=true;}).catch(()=>{musicTriggeredByClimb=false;});}else{musicTriggeredByClimb=!accessMusic.paused;}}
+function primeAccessMusic(){if(!accessMusic||musicPrimed||musicTriggeredByClimb)return;seekMusicStart();accessMusic.muted=true;const attempt=accessMusic.play();if(attempt&&typeof attempt.then==='function'){attempt.then(()=>{musicPrimed=true;if(musicThresholdReached){accessMusic.muted=false;musicTriggeredByClimb=true;}}).catch(()=>{musicPrimed=false;});}else{musicPrimed=!accessMusic.paused;}}
 function activateMusicAtThreshold(){musicThresholdReached=true;if(musicPrimed&&!accessMusic.paused){accessMusic.muted=false;musicTriggeredByClimb=true;}}
 function resetSilentMusic(){if(!musicTriggeredByClimb&&musicPrimed){accessMusic.pause();try{accessMusic.currentTime=0;}catch(e){}accessMusic.muted=false;musicPrimed=false;}musicThresholdReached=false;}
 (()=> {
