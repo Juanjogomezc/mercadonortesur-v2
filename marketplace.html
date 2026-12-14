@@ -1839,5 +1839,51 @@ header .header-actions .icon-btn:hover{background:#F6F4EF!important;color:#B5461
     border-bottom-color:transparent!important;
   }
 }
+
+/* Correccion definitiva: menu desktop blanco, centrado y en orden natural */
+@media screen and (min-width:681px){
+  html body header nav#catNav.cat-nav{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:wrap!important;
+    justify-content:center!important;
+    align-items:center!important;
+    align-content:center!important;
+    gap:6px 12px!important;
+    width:100vw!important;
+    max-width:none!important;
+    margin-left:calc(50% - 50vw)!important;
+    margin-right:calc(50% - 50vw)!important;
+    padding:10px 24px!important;
+    box-sizing:border-box!important;
+    background:#FFFFFF!important;
+    background-color:#FFFFFF!important;
+    border-color:#E7E2D8!important;
+  }
+  html body header nav#catNav.cat-nav a,
+  html body header nav#catNav.cat-nav a[data-cat]{
+    color:#223B2C!important;
+    background:transparent!important;
+    background-color:transparent!important;
+    border:0!important;
+    border-radius:7px!important;
+    padding:10px 12px!important;
+    margin:0!important;
+    white-space:nowrap!important;
+    order:0!important;
+    float:none!important;
+  }
+  html body header nav#catNav.cat-nav a:hover{
+    color:#B5461A!important;
+    background:#F6F4EF!important;
+    background-color:#F6F4EF!important;
+  }
+  html body header nav#catNav.cat-nav a.active{
+    color:#D2551F!important;
+    background:#FBE9DE!important;
+    background-color:#FBE9DE!important;
+    border-bottom:0!important;
+  }
+}
 </style>\n</body>
 </html>
