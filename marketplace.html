@@ -1885,5 +1885,27 @@ header .header-actions .icon-btn:hover{background:#F6F4EF!important;color:#B5461
     border-bottom:0!important;
   }
 }
+
+/* Acentos verdes del banner: líneas más cortas y proporcionadas */
+.hero-carousel{
+  border-top:0!important;
+  border-bottom:0!important;
+  background:transparent!important;
+  padding:3px 0!important;
+}
+.hero-carousel::before,
+.hero-carousel::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(88%,1180px);
+  height:2px;
+  background:#233B2C;
+  z-index:5;
+  pointer-events:none;
+}
+.hero-carousel::before{top:0;}
+.hero-carousel::after{bottom:0;}
 </style>\n</body>
 </html>
