@@ -1521,10 +1521,9 @@ header{background:rgba(255,255,255,.97);box-shadow:0 3px 14px rgba(27,26,23,.045
 
   /* ---------- Mobile: expandable search ---------- */
   function toggleMobileSearch(){
-    document.getElementById('mobileSearchInline').classList.toggle('open');
-    if(document.getElementById('mobileSearchInline').classList.contains('open')){
-      document.getElementById('searchInputMobile').focus();
-    }
+    const search = document.getElementById('searchInputMobile');
+    search?.focus();
+    search?.scrollIntoView({behavior:'smooth',block:'nearest'});
   }
 
   /* ---------- Mobile: filter bottom sheet ---------- */
@@ -1626,6 +1625,7 @@ header{background:rgba(255,255,255,.97);box-shadow:0 3px 14px rgba(27,26,23,.045
     let adminLink = document.getElementById('hdrAdmin');
     const mobileAcc = document.getElementById('mobileAccount');
     const sell = document.getElementById('hdrSell');
+    const mobilePublish = document.getElementById('mobilePublish');
     const drawerSell = document.getElementById('drawerSell');
     const drawerRow = document.getElementById('drawerAccountRow');
     let desktopLogout = document.getElementById('hdrLogout');
@@ -1639,6 +1639,7 @@ header{background:rgba(255,255,255,.97);box-shadow:0 3px 14px rgba(27,26,23,.045
       mobileAcc.classList.remove('is-authenticated');
       document.getElementById('hdrAccountLbl').textContent = 'Iniciar sesión';
       sell.href = 'auth/login.html';
+      if (mobilePublish) mobilePublish.href = 'auth/login.html';
       drawerSell.href = 'auth/login.html';
       drawerRow.innerHTML =
         '<a href="auth/login.html" class="btn-ghost" style="flex:1; justify-content:center;">Iniciar sesión</a>' +
@@ -1679,6 +1680,7 @@ header{background:rgba(255,255,255,.97);box-shadow:0 3px 14px rgba(27,26,23,.045
     mobileAcc.classList.add('is-authenticated');
     document.getElementById('hdrAccountLbl').textContent = 'Mi cuenta';
     sell.href = 'cuenta/publicar.html';
+    if (mobilePublish) mobilePublish.href = 'cuenta/publicar.html';
     drawerSell.href = 'cuenta/publicar.html';
     drawerSell.textContent = 'Publicar un producto';
     drawerRow.innerHTML =
