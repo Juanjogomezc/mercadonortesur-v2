@@ -866,8 +866,8 @@ export async function saveSiteContent(content,user,profile){
  if(!user||profile?.role!=="admin")throw new Error("Solo un administrador puede editar el contenido del sitio.");
  const messages=(content.announcementMessages||[]).map(v=>String(v||"").trim().slice(0,180)).filter(Boolean).slice(0,8);
  if(!messages.length)throw new Error("Agrega al menos un mensaje para la barra superior.");
- const keys=["all","camping","escalada","trekking","surf","pesca","ciclismo","nieve","navegacion","servicios"],labels={};
- for(const key of keys){const value=String(content.categoryLabels?.[key]||"").trim().slice(0,40);if(!value)throw new Error("Completa el nombre de todas las categorías.");labels[key]=value;}
+ const baseKeys=["camping","escalada","trekking","surf","pesca","ciclismo","nieve","navegacion","vela","calzado","otros","servicios"],keys=[...new Set(["all",...(Array.isArray(content.categoryOrder)?content.categoryOrder:baseKeys),...baseKeys])].filter(key=>key==="all"||/^[a-z0-9_]{1,30}$/.test(key)),labels={};
+ for(const key of keys){const value=String(content.categoryLabels?.[key]||"").trim().slice(0,40);if(!value)throw new Error("Completa el nombre de la categoría: "+key);labels[key]=value;}
  const groups=(content.footerGroups||[]).slice(0,4).map(group=>({title:String(group.title||"").trim().slice(0,50),links:(group.links||[]).slice(0,8).map(link=>({label:String(link.label||"").trim().slice(0,70),url:String(link.url||"#").trim().slice(0,300),action:String(link.action||"").slice(0,30)}))}));
  if(groups.length!==4||groups.some(g=>!g.title||g.links.some(l=>!l.label||!l.url)))throw new Error("Revisa los títulos y enlaces del pie de página.");
  const categoryOrder=(Array.isArray(content.categoryOrder)?content.categoryOrder:keys.filter(k=>k!=="all")).filter((key,index,arr)=>keys.includes(key)&&key!=="all"&&arr.indexOf(key)===index);
