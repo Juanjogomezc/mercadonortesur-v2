@@ -839,7 +839,7 @@ export async function fetchFavoriteListings(uid) {
 /* ---------- Editor del contenido general del sitio ---------- */
 const DEFAULT_SITE_CONTENT = {
  announcementMessages:["🚚 Envío gratis en compras sobre $50.000 · Devolución fácil en 15 días"],
- categoryLabels:{all:"Todos",camping:"Camping",escalada:"Escalada",trekking:"Trekking",surf:"Surf",pesca:"Pesca",ciclismo:"Ciclismo",nieve:"Nieve",navegacion:"Navegación",servicios:"Servicios y arriendos"},
+ categoryLabels:{all:"Todos",camping:"Camping",escalada:"Escalada",trekking:"Trekking",surf:"Surf",pesca:"Pesca",ciclismo:"Ciclismo",nieve:"Nieve",navegacion:"Navegación",vela:"Vela",calzado:"Calzado",otros:"Otros",servicios:"Servicios y arriendos"},
  footerGroups:[
   {title:"Marketplace",links:[{label:"Explorar productos",url:"#",action:"all"},{label:"Categorías",url:"#catStrip"},{label:"Ofertas",url:"#productGrid"},{label:"Nuevos productos",url:"#productGrid"}]},
   {title:"Vendedores",links:[{label:"Comenzar a vender",url:"cuenta/publicar.html"},{label:"Centro de vendedores",url:"cuenta/dashboard.html"},{label:"Comisiones",url:"pagina.html?slug=comisiones"},{label:"Guía de envíos",url:"pagina.html?slug=guia-de-envios"}]},
@@ -866,8 +866,8 @@ export async function saveSiteContent(content,user,profile){
  if(!user||profile?.role!=="admin")throw new Error("Solo un administrador puede editar el contenido del sitio.");
  const messages=(content.announcementMessages||[]).map(v=>String(v||"").trim().slice(0,180)).filter(Boolean).slice(0,8);
  if(!messages.length)throw new Error("Agrega al menos un mensaje para la barra superior.");
- const baseKeys=["camping","escalada","trekking","surf","pesca","ciclismo","nieve","navegacion","vela","calzado","otros","servicios"],keys=[...new Set(["all",...(Array.isArray(content.categoryOrder)?content.categoryOrder:baseKeys),...baseKeys])].filter(key=>key==="all"||/^[a-z0-9_]{1,30}$/.test(key)),labels={};
- for(const key of keys){const value=String(content.categoryLabels?.[key]||"").trim().slice(0,40);if(!value)throw new Error("Completa el nombre de la categoría: "+key);labels[key]=value;}
+ const baseKeys=["camping","escalada","trekking","surf","pesca","ciclismo","nieve","navegacion","vela","calzado","otros","servicios"],keys=[...new Set([...(Array.isArray(content.categoryOrder)?content.categoryOrder:baseKeys),...baseKeys])].filter(key=>/^[a-z0-9_]{1,30}$/.test(key)),labels={all:"Todos"};
+ for(const key of keys){const value=String(content.categoryLabels?.[key]||DEFAULT_SITE_CONTENT.categoryLabels[key]||"").trim().slice(0,40);if(!value)throw new Error("Completa el nombre de la categoría: "+key);labels[key]=value;}
  const groups=(content.footerGroups||[]).slice(0,4).map(group=>({title:String(group.title||"").trim().slice(0,50),links:(group.links||[]).slice(0,8).map(link=>({label:String(link.label||"").trim().slice(0,70),url:String(link.url||"#").trim().slice(0,300),action:String(link.action||"").slice(0,30)}))}));
  if(groups.length!==4||groups.some(g=>!g.title||g.links.some(l=>!l.label||!l.url)))throw new Error("Revisa los títulos y enlaces del pie de página.");
  const categoryOrder=(Array.isArray(content.categoryOrder)?content.categoryOrder:keys.filter(k=>k!=="all")).filter((key,index,arr)=>keys.includes(key)&&key!=="all"&&arr.indexOf(key)===index);
