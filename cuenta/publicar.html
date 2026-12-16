@@ -762,7 +762,7 @@ body{font-size:15.5px;line-height:1.55}.form-card h2{font-size:21px}.form-card .
       }
     }
 
-    try{const config=await fetchPublicSiteContent();const select=$("f-categoria"),current=select.value,labels=config.categoryLabels||{},order=config.categoryOrder||Object.keys(labels).filter(key=>key!=="all"),hidden=new Set(config.hiddenCategories||[]);select.innerHTML=order.filter(key=>!hidden.has(key)).map(key=>'<option value="'+esc(key)+'">'+esc(labels[key]||key)+'</option>').join("");if([...select.options].some(option=>option.value===current))select.value=current;}catch(error){console.warn("No se pudo cargar la configuración de categorías",error);}
+    try{const config=await fetchPublicSiteContent();const select=$("f-categoria"),current=select.value,labels=config.categoryLabels||{},order=config.categoryOrder||Object.keys(labels).filter(key=>key!=="all"),hidden=new Set(config.hiddenCategories||[]);select.innerHTML=order.filter(key=>!hidden.has(key)).map(key=>'<option value="'+esc(key)+'">'+esc(labels[key]||key)+'</option>').join("");if(current&&![...select.options].some(option=>option.value===current)){const legacy=document.createElement("option");legacy.value=current;legacy.textContent=labels[current]||CAT_LABELS[current]||current;select.appendChild(legacy);}if(current)select.value=current;}catch(error){console.warn("No se pudo cargar la configuración de categorías",error);}
     syncCategoryUI();
     renderPhotos();
     $('gate').style.display = 'none';
