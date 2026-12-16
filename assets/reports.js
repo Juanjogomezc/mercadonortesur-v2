@@ -6,7 +6,7 @@
 
 export const CAT_LABELS = {
   camping: "Camping", escalada: "Escalada", trekking: "Trekking", surf: "Surf", pesca: "Pesca",
-  ciclismo: "Ciclismo", nieve: "Nieve", navegacion: "Navegación", servicios: "Servicios y arriendos"
+  ciclismo: "Ciclismo", nieve: "Nieve", navegacion: "Navegación", vela: "Vela", calzado: "Calzado", otros: "Otros", servicios: "Servicios y arriendos"
 };
 
 const MONTHS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
