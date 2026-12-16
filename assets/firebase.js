@@ -875,8 +875,8 @@ export async function saveSiteContent(content,user,profile){
  const hiddenCategories=[...new Set((content.hiddenCategories||[]).filter(key=>keys.includes(key)&&key!=="all"))];
  const published={announcementMessages:messages,categoryLabels:labels,categoryOrder,hiddenCategories,footerGroups:groups};
  const metadata={updatedAt:serverTimestamp(),updatedBy:user.uid};
- // La copia privada es la fuente del editor; la copia pública solo alimenta la presentación del sitio.
- await setDoc(doc(db,"siteSettings","siteContentAdmin"),{...published,...metadata});
+ // El editor y la web utilizan el mismo documento. Evita una segunda escritura
+ // innecesaria a siteContentAdmin, que puede no estar autorizada en reglas ya desplegadas.
  await setDoc(doc(db,"siteSettings","siteContent"),{...published,...metadata});
  return published;
 }
