@@ -730,7 +730,7 @@ body.admin-scrolled .admin-topbar .logo-mark{width:112px!important;height:38px!i
         </section>
         <section class="card" style="margin-bottom:16px">
           <div class="section-head"><h2>Nombres de categorías</h2><span class="card-sub">Se mantienen los identificadores y productos existentes</span></div>
-          <div id="siteCategoryFields" class="blog-fields-row"></div>
+          <div id="siteCategoryFields" class="blog-fields-row"></div><button class="btn-ghost" id="siteCategoryAdd" type="button" style="margin-top:12px">＋ Agregar categoría</button><p class="hint">Eliminar oculta la categoría para nuevas publicaciones. Las publicaciones antiguas no se borran.</p>
         </section>
         <section class="card" style="margin-bottom:16px">
           <div class="section-head"><h2>Pie de página</h2><span class="card-sub">Edita títulos, textos y destinos de cada enlace</span></div>
@@ -1179,7 +1179,8 @@ body.admin-scrolled .admin-topbar .logo-mark{width:112px!important;height:38px!i
       renderSiteCategories(labels);
     }
   });
-  const SITE_CATEGORY_KEYS=["all","camping","escalada","trekking","surf","pesca","ciclismo","nieve","navegacion","servicios"];
+  const SITE_CATEGORY_KEYS=["all","camping","escalada","trekking","surf","pesca","ciclismo","nieve","navegacion","vela","calzado","otros","servicios"];
+  $("siteCategoryAdd").addEventListener("click",()=>{const name=prompt("Nombre de la categoría:");if(!name||!name.trim())return;const key=name.trim().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,30);if(!key||key==="all"||siteCategoryOrder.includes(key)){showToast("Nombre no válido o categoría repetida");return;}const labels={};$("siteCategoryFields").querySelectorAll("[data-site-category]").forEach(input=>labels[input.dataset.siteCategory]=input.value);labels[key]=name.trim().slice(0,40);siteCategoryOrder.push(key);renderSiteCategories(labels);$("siteContentStatus").textContent="Categoría agregada. Guarda los cambios para aplicarla.";});
   async function loadSiteEditor(){
     const saveButton=$("siteContentSave");
     siteContentLoaded=false;
@@ -1190,7 +1191,7 @@ body.admin-scrolled .admin-topbar .logo-mark{width:112px!important;height:38px!i
       if(!config||!Array.isArray(config.footerGroups)||!config.categoryLabels)throw new Error("La configuración recibida está incompleta. Vuelve a cargarla.");
       siteContentDraft=config;
       $("siteMessages").value=(config.announcementMessages||[]).join("\n");
-      siteCategoryOrder=(Array.isArray(config.categoryOrder)?config.categoryOrder: SITE_CATEGORY_KEYS.filter(key=>key!=="all")).filter(key=>SITE_CATEGORY_KEYS.includes(key)&&key!=="all");
+      siteCategoryOrder=(Array.isArray(config.categoryOrder)?config.categoryOrder: SITE_CATEGORY_KEYS.filter(key=>key!=="all")).filter(key=>key!=="all"&&/^[a-z0-9_]{1,30}$/.test(key));
        SITE_CATEGORY_KEYS.filter(key=>key!=="all").forEach(key=>{if(!siteCategoryOrder.includes(key))siteCategoryOrder.push(key);});
        siteHiddenCategories=new Set(config.hiddenCategories||[]);
        renderSiteCategories(config.categoryLabels||{});
