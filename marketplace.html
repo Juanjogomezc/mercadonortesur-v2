@@ -1218,6 +1218,7 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
     Object.assign(CAT_LABELS,labels);
     const categoryOrder=Array.isArray(config.categoryOrder)?config.categoryOrder:["camping","escalada","trekking","surf","pesca","ciclismo","nieve","navegacion","servicios"];
     const hiddenCategories=new Set(config.hiddenCategories||[]);
+    categoryOrder.filter(key=>!document.querySelector('[data-cat="'+key+'"]')).forEach(key=>{const label=labels[key]||key;const nav=document.getElementById("catNav"),drawer=document.querySelector(".drawer-cats");if(nav){const link=document.createElement("a");link.href="#";link.dataset.cat=key;link.textContent=label;link.addEventListener("click",event=>{event.preventDefault();selectCategory(key);});nav.appendChild(link);}if(drawer){const link=document.createElement("a");link.href="#";link.className="drawer-cat-link";link.dataset.cat=key;link.textContent=label;link.addEventListener("click",event=>{event.preventDefault();selectCategory(key);closeDrawer();});drawer.appendChild(link);}});
     [".cat-nav a[data-cat]",".drawer-cats a[data-cat]","#catStrip .cat-chip[data-cat]"].forEach(selector=>{
       const parents=[...new Set([...document.querySelectorAll(selector)].map(node=>node.parentElement).filter(Boolean))];
       parents.forEach(parent=>{
