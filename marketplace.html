@@ -1469,8 +1469,8 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
     document.getElementById('gridSection').scrollIntoView({behavior:'smooth', block:'start'});
   }
 
-  // Comunidad siempre abre el blog, tanto en el menú principal como en el menú móvil.
-  // Se delega en document para cubrir enlaces que se agregan dinámicamente desde Firestore.
+  // Comunidad desplaza a la sección del blog integrada en el marketplace.
+  // Listener delegado para cubrir enlaces creados dinámicamente desde Firestore.
   document.addEventListener('click', event=>{
     const link=event.target.closest('#catNav a, .drawer-cats a');
     if(!link)return;
@@ -1480,6 +1480,7 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
       event.preventDefault();
       event.stopImmediatePropagation();
       const section=document.getElementById('blog-home');
+      if(link.closest('.drawer-cats')) closeDrawer();
       if(section){
         history.replaceState(null,'','#blog-home');
         section.scrollIntoView({behavior:'smooth',block:'start'});
@@ -1488,7 +1489,7 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
   },true);
 
   document.querySelectorAll('#catNav a[data-cat]').forEach(a=>{
-    if(a.dataset.cat==='comunidad'){a.href='https://mercadonortesur.cl/blog.html';return;}
+    if(a.dataset.cat==='comunidad'){a.href='#blog-home';return;}
     a.addEventListener('click', e=>{ e.preventDefault(); selectCategory(a.dataset.cat); });
   });
   document.querySelectorAll('#catStrip .cat-chip').forEach(c=>{
