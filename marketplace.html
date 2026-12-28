@@ -1125,6 +1125,110 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
 </div>
 
 
+
+<style>
+/* Aventura interactiva: extensión del diseño existente, sin alterar otras secciones */
+.mns-adventure{padding:34px 0 26px;background:#fff}
+.mns-adventure .adventure-banner{position:relative;display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.5fr);align-items:center;min-height:248px;overflow:hidden;border:1px solid #E7E2D8;border-radius:12px;background:#F6F4EF;box-shadow:0 1px 2px rgba(27,26,23,.04),0 8px 24px rgba(27,26,23,.05)}
+.mns-adventure .adventure-copy{position:relative;z-index:2;padding:30px 0 30px 34px;max-width:390px;pointer-events:none}
+.mns-adventure .adventure-copy .eyebrow{display:block;margin-bottom:9px;color:#D2551F}
+.mns-adventure .adventure-copy h2{font-size:clamp(23px,2.5vw,32px);line-height:1.08;color:#223B2C;margin:0 0 10px;letter-spacing:-.025em}
+.mns-adventure .adventure-copy p{font-size:13.5px;line-height:1.55;color:#635E55;margin:0;max-width:320px}
+.mns-adventure .adventure-scene{position:relative;align-self:stretch;min-width:0;min-height:248px;overflow:hidden}
+#mnsAdventureCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#mnsAdventureCanvas.dragging{cursor:grabbing;touch-action:none}
+.mns-adventure .adventure-hint{position:absolute;z-index:3;right:16px;bottom:13px;padding:7px 11px;border:1px solid #E7E2D8;border-radius:30px;background:rgba(255,255,255,.92);color:#223B2C;font-size:11px;font-weight:700;pointer-events:none}
+.mns-adventure .adventure-hint strong{color:#D2551F}
+.mns-adventure .adventure-progress{position:absolute;left:16px;right:16px;bottom:0;height:3px;background:#DCE6DD;overflow:hidden;pointer-events:none}
+.mns-adventure .adventure-progress span{display:block;width:0;height:100%;background:#D2551F;transition:width .12s linear}
+@media(max-width:680px){
+ .mns-adventure{padding:26px 0 18px}
+ .mns-adventure .adventure-banner{display:flex;flex-direction:column;align-items:stretch;min-height:0}
+ .mns-adventure .adventure-copy{padding:20px 20px 7px;max-width:none}
+ .mns-adventure .adventure-copy h2{font-size:24px}
+ .mns-adventure .adventure-copy p{font-size:12.5px;max-width:340px}
+ .mns-adventure .adventure-scene{min-height:190px;height:190px}
+ .mns-adventure .adventure-hint{right:10px;bottom:10px;font-size:10px}
+ .mns-adventure .adventure-progress{left:0;right:0}
+}
+@media(prefers-reduced-motion:reduce){.mns-adventure .adventure-progress span{transition:none}}
+</style>
+<section class="mns-adventure" aria-label="Aventura interactiva Mercado Norte Sur">
+ <div class="wrap">
+  <div class="adventure-banner">
+   <div class="adventure-copy">
+    <span class="eyebrow">Una aventura de norte a sur</span>
+    <h2>El camino nos conecta.</h2>
+    <p>Arrastra a nuestra exploradora por el sendero hasta la cima y acompáñala en su vuelo.</p>
+   </div>
+   <div class="adventure-scene">
+    <canvas id="mnsAdventureCanvas" aria-label="Arrastra a la exploradora por la montaña para verla despegar en parapente"></canvas>
+    <div class="adventure-hint" id="mnsAdventureHint">↗ <strong>Arrastra</strong> a la exploradora</div>
+    <div class="adventure-progress"><span id="mnsAdventureProgress"></span></div>
+   </div>
+  </div>
+ </div>
+</section>
+<script>
+(()=> {
+ const canvas=document.getElementById('mnsAdventureCanvas');
+ if(!canvas)return;
+ const ctx=canvas.getContext('2d');
+ const hint=document.getElementById('mnsAdventureHint');
+ const progressBar=document.getElementById('mnsAdventureProgress');
+ let W=0,H=0,DPR=1,progress=0,dragging=false,flying=false,flight=0,last=performance.now(),clouds=[];
+ const path=[{x:.08,y:.83},{x:.18,y:.77},{x:.27,y:.72},{x:.35,y:.74},{x:.44,y:.62},{x:.52,y:.58},{x:.60,y:.47},{x:.68,y:.40},{x:.75,y:.32},{x:.82,y:.24},{x:.88,y:.18}];
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function resize(){const r=canvas.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,2);W=Math.max(1,r.width);H=Math.max(1,r.height);canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);clouds=Array.from({length:5},(_,i)=>({x:(i*137+40)%W,y:14+(i*31)%(H*.42),s:.45+(i%3)*.16,v:.12+(i%3)*.09}));}
+ function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();}
+ function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h));}
+ function cloud(x,y,s){ctx.fillStyle='#fff';ctx.fillRect(x,y+6*s,38*s,9*s);ctx.fillRect(x+7*s,y,15*s,10*s);ctx.fillRect(x+20*s,y+2*s,14*s,10*s);}
+ function tree(x,y,s=1){rect(x-2*s,y-13*s,4*s,14*s,'#815b3b');rect(x-8*s,y-20*s,16*s,9*s,'#28754a');rect(x-5*s,y-27*s,11*s,9*s,'#3c9855');}
+ function scene(){
+  ctx.clearRect(0,0,W,H);
+  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#BFE2D9');sky.addColorStop(1,'#E8EED8');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#F3D78D';ctx.beginPath();ctx.arc(W*.82,H*.2,Math.min(20,H*.1),0,Math.PI*2);ctx.fill();
+  clouds.forEach(c=>{cloud(c.x,c.y,c.s);c.x+=c.v;if(c.x>W+50)c.x=-55;});
+  poly([[0,H*.76],[W*.18,H*.23],[W*.32,H*.57],[W*.49,H*.12],[W*.72,H*.7],[W*.86,H*.35],[W,H*.67],[W,H],[0,H]],'#A7C7A6');
+  poly([[W*.49,H*.12],[W*.43,H*.29],[W*.49,H*.25],[W*.55,H*.34],[W*.61,H*.27]],'#F5F3E6');
+  poly([[0,H*.72],[W*.24,H*.48],[W*.42,H*.72],[W*.65,H*.42],[W*.82,H*.7],[W,H*.51],[W,H],[0,H]],'#78A97C');
+  poly([[0,H*.84],[W*.2,H*.69],[W*.4,H*.83],[W*.62,H*.65],[W*.82,H*.82],[W,H*.7],[W,H],[0,H]],'#477F58');
+  poly([[0,H*.94],[W*.24,H*.8],[W*.47,H*.91],[W*.7,H*.77],[W,H*.9],[W,H],[0,H]],'#2F6344');
+  for(let i=0;i<Math.ceil(W/32);i++){const x=i*32;tree(x,H*(.79+(i%3)*.035),.65+(i%3)*.12);tree(x+15,H*(.87+(i%2)*.03),.5+(i%2)*.15);}
+  ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#D8C58C';ctx.lineWidth=Math.max(7,W*.012);ctx.beginPath();path.forEach((p,i)=>{const x=p.x*W,y=p.y*H;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+  ctx.strokeStyle='#F1E2B5';ctx.lineWidth=Math.max(2.5,W*.003);ctx.stroke();
+ }
+ function pointAt(t){const n=path.length-1,v=clamp(t,0,.9999)*n,i=Math.floor(v),f=v-i;return{x:(path[i].x+(path[i+1].x-path[i].x)*f)*W,y:(path[i].y+(path[i+1].y-path[i].y)*f)*H};}
+ function nearestProgress(x,y){let best=progress,dist=Infinity;for(let i=0;i<=500;i++){const t=i/500,p=pointAt(t),d=(p.x-x)**2+(p.y-y)**2;if(d<dist){dist=d;best=t;}}return best;}
+ function pixelPerson(x,y,scale,withCanopy){
+  const s=scale;ctx.save();ctx.translate(Math.round(x),Math.round(y));
+  if(withCanopy){
+   poly([[-31*s,-42*s],[-23*s,-57*s],[-10*s,-65*s],[0,-67*s],[13*s,-62*s],[26*s,-52*s],[32*s,-42*s],[20*s,-46*s],[8*s,-48*s],[0,-47*s],[-10*s,-48*s],[-23*s,-46*s]],'#D982AD');
+   poly([[-28*s,-49*s],[-17*s,-59*s],[-5*s,-64*s],[8*s,-64*s],[21*s,-55*s],[28*s,-47*s],[15*s,-49*s],[2*s,-51*s],[-12*s,-51*s]],'#E9A0C0');
+   poly([[-30*s,-45*s],[-22*s,-48*s],[-10*s,-50*s],[0,-50*s],[12*s,-49*s],[29*s,-44*s],[26*s,-40*s],[11*s,-44*s],[0,-45*s],[-13*s,-44*s],[-27*s,-41*s]],'#4F9BCB');
+   poly([[-31*s,-42*s],[-18*s,-43*s],[-4*s,-45*s],[0,-45*s],[12*s,-44*s],[32*s,-42*s],[20*s,-38*s],[0,-41*s],[-18*s,-39*s]],'#D982AD');
+   ctx.strokeStyle='#5c5140';ctx.lineWidth=1.5*s;ctx.beginPath();ctx.moveTo(-22*s,-43*s);ctx.lineTo(-2*s,-8*s);ctx.lineTo(22*s,-43*s);ctx.stroke();
+  }
+  rect(-8*s,-29*s,15*s,17*s,'#d88935');rect(-6*s,-31*s,10*s,8*s,'#f1b54b');rect(-5*s,-29*s,10*s,14*s,'#2d5d9b');rect(-9*s,-19*s,18*s,6*s,'#254c7b');
+  rect(-10*s,-44*s,20*s,15*s,'#493a32');rect(-10*s,-35*s,4*s,13*s,'#493a32');rect(6*s,-35*s,4*s,13*s,'#493a32');rect(-12*s,-33*s,3*s,9*s,'#493a32');rect(9*s,-33*s,3*s,9*s,'#493a32');
+  rect(-7*s,-39*s,14*s,11*s,'#f0bd83');rect(-8*s,-43*s,16*s,7*s,'#493a32');rect(-7*s,-37*s,4*s,3*s,'#493a32');rect(3*s,-37*s,4*s,3*s,'#493a32');rect(-3*s,-34*s,2*s,2*s,'#2a2924');rect(3*s,-34*s,2*s,2*s,'#2a2924');
+  rect(-8*s,-13*s,6*s,12*s,'#e9eee1');rect(2*s,-13*s,6*s,12*s,'#e9eee1');rect(-9*s,-2*s,8*s,4*s,'#6c4b35');rect(2*s,-2*s,9*s,4*s,'#6c4b35');
+  ctx.restore();
+ }
+ function render(now){const dt=Math.min((now-last)/1000,.04);last=now;scene();
+  if(flying){flight+=dt*.55;const p=pointAt(1);pixelPerson(p.x+W*(flight*.62),p.y-H*(flight*.55)+Math.sin(flight*7)*8,Math.max(.58,Math.min(.9,H/230)),true);if(flight>1.5){flying=false;flight=0;progress=0;hint.innerHTML='↗ <strong>Arrastra</strong> a la exploradora';}}
+  else{const p=pointAt(progress);pixelPerson(p.x,p.y,Math.max(.58,Math.min(.9,H/230)),progress>.82);if(progress>=.999){flying=true;hint.innerHTML='✦ <strong>¡Despegue!</strong> Sigue explorando';}}
+  progressBar.style.width=(progress*100)+'%';requestAnimationFrame(render);
+ }
+ function pointerPos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+ canvas.addEventListener('pointerdown',e=>{if(flying)return;const q=pointerPos(e),p=pointAt(progress),scale=Math.max(.58,Math.min(.9,H/230));if(Math.hypot(q.x-p.x,q.y-(p.y-19*scale))<42*scale){dragging=true;canvas.classList.add('dragging');canvas.setPointerCapture(e.pointerId);e.preventDefault();}});
+ canvas.addEventListener('pointermove',e=>{if(!dragging)return;const q=pointerPos(e);progress=Math.max(progress,clamp(nearestProgress(q.x,q.y),0,1));});
+ const stop=()=>{dragging=false;canvas.classList.remove('dragging');};canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
+ if('ResizeObserver'in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);
+ resize();requestAnimationFrame(render);
+})();
+</script>
+
 <style>
 .blog-home{padding:58px 0;background:#F6F4EF}.blog-home .section-head{align-items:flex-end;margin-bottom:24px}.blog-home h2{font-size:30px;margin:6px 0 8px}.blog-home .blog-lead{color:#635E55;font-size:14px;max-width:620px;margin:0}
 .blog-home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.blog-home-card{background:#fff;border:1px solid #E7E2D8;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .18s ease,box-shadow .18s ease}.blog-home-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(27,26,23,.08)}
