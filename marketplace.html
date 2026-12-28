@@ -1469,6 +1469,20 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
     document.getElementById('gridSection').scrollIntoView({behavior:'smooth', block:'start'});
   }
 
+  // Comunidad siempre abre el blog, tanto en el menú principal como en el menú móvil.
+  // Se delega en document para cubrir enlaces que se agregan dinámicamente desde Firestore.
+  document.addEventListener('click', event=>{
+    const link=event.target.closest('#catNav a, .drawer-cats a');
+    if(!link)return;
+    const key=String(link.dataset.cat||'').trim().toLowerCase();
+    const label=String(link.textContent||'').trim().toLowerCase();
+    if(key==='comunidad'||key==='blog'||label==='comunidad'){
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      window.location.assign('https://mercadonortesur.cl/blog.html');
+    }
+  },true);
+
   document.querySelectorAll('#catNav a[data-cat]').forEach(a=>{
     if(a.dataset.cat==='comunidad'){a.href='https://mercadonortesur.cl/blog.html';return;}
     a.addEventListener('click', e=>{ e.preventDefault(); selectCategory(a.dataset.cat); });
