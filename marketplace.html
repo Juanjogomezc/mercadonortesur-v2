@@ -1076,6 +1076,7 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
     </button>
   </div>
   <div class="product-grid" id="productGrid"></div>
+    <nav class="product-pagination" id="productPagination" aria-label="Paginación de productos"></nav>
 </section>
 
 </div>
@@ -1470,7 +1471,8 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
       currentCat === 'all' ? 'Recién publicados' : 'Productos en ' + CAT_LABELS[currentCat];
   }
 
-  document.getElementById('productPagination').addEventListener('click', event => {
+  const productPagination = document.getElementById('productPagination');
+  productPagination?.addEventListener('click', event => {
     const button = event.target.closest('button[data-page]');
     if(!button || button.disabled) return;
     currentPage = Number(button.dataset.page);
@@ -1546,7 +1548,7 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
     const q = value.toLowerCase().trim();
     const grid = document.getElementById('productGrid');
     if(!q){ renderGrid(); return; }
-    document.getElementById('productPagination').innerHTML = '';
+    if(productPagination) productPagination.innerHTML = '';
     const items = PRODUCTS.filter(p => p.name.toLowerCase().includes(q));
     grid.innerHTML = items.length
       ? items.map(cardHTML).join('')
