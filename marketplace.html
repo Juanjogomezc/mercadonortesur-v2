@@ -338,6 +338,12 @@
   .product-grid{
     display:grid; grid-template-columns:repeat(4,1fr); gap:18px;
   }
+  .product-pagination{display:flex;justify-content:center;align-items:center;gap:7px;margin:28px 0 8px;flex-wrap:wrap;}
+  .product-pagination:empty{display:none;}
+  .product-pagination button{min-width:38px;height:38px;padding:0 11px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--forest);font:600 13px 'Roboto',sans-serif;cursor:pointer;}
+  .product-pagination button:hover:not(:disabled),.product-pagination button.active{background:var(--forest);border-color:var(--forest);color:#fff;}
+  .product-pagination button:disabled{opacity:.4;cursor:not-allowed;}
+  .product-pagination .page-info{font-size:12px;color:var(--ink-soft);margin:0 8px;}
   .empty-state{
     border:1px dashed var(--line); border-radius:var(--radius);
     padding:50px 20px; text-align:center; color:var(--ink-soft);
@@ -1386,6 +1392,8 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
 
   let currentCat = 'all';
   let currentFilter = 'all';
+  let currentPage = 1;
+  const PRODUCTS_PER_PAGE = 16;
 
   function money(n){ return '$' + n.toLocaleString('es-CL'); }
 
@@ -1420,6 +1428,7 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
   // Reemplaza el catálogo (lo llama el módulo de Firebase al cargar las publicaciones aprobadas)
   function setProducts(list){
     PRODUCTS = list;
+    currentPage = 1;
     const counts = { all: list.length };
     list.forEach(p => { counts[p.cat] = (counts[p.cat] || 0) + 1; });
     document.querySelectorAll('#catStrip .cat-chip').forEach(chip => {
@@ -1441,14 +1450,33 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
     if(currentFilter === 'oferta') items = items.filter(p => p.oldPrice);
 
     const grid = document.getElementById('productGrid');
+    const totalPages = Math.ceil(items.length / PRODUCTS_PER_PAGE);
+    currentPage = Math.max(1, Math.min(currentPage, totalPages || 1));
+    const start = (currentPage - 1) * PRODUCTS_PER_PAGE;
+    const pageItems = items.slice(start, start + PRODUCTS_PER_PAGE);
     if(items.length === 0){
       grid.innerHTML = `<div class="empty-state">Aún no hay productos publicados en esta categoría.<br>¡Sé el primero en publicar!</div>`;
     } else {
-      grid.innerHTML = items.map(cardHTML).join('');
+      grid.innerHTML = pageItems.map(cardHTML).join('');
     }
+    const pagination = document.getElementById('productPagination');
+    pagination.innerHTML = totalPages > 1
+      ? `<button type="button" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''} aria-label="Página anterior">‹</button>
+         ${Array.from({length:totalPages},(_,i)=>i+1).map(page=>`<button type="button" data-page="${page}" class="${page === currentPage ? 'active' : ''}" aria-label="Página ${page}" aria-current="${page === currentPage ? 'page' : 'false'}">${page}</button>`).join('')}
+         <span class="page-info">Página ${currentPage} de ${totalPages}</span>
+         <button type="button" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''} aria-label="Página siguiente">›</button>`
+      : '';
     document.getElementById('gridTitle').textContent =
       currentCat === 'all' ? 'Recién publicados' : 'Productos en ' + CAT_LABELS[currentCat];
   }
+
+  document.getElementById('productPagination').addEventListener('click', event => {
+    const button = event.target.closest('button[data-page]');
+    if(!button || button.disabled) return;
+    currentPage = Number(button.dataset.page);
+    renderGrid();
+    document.getElementById('gridSection').scrollIntoView({behavior:'smooth', block:'start'});
+  });
 
   document.addEventListener('click', (event) => {
     const fav = event.target.closest('[data-favorite]');
@@ -1461,6 +1489,7 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
   });
   function selectCategory(cat){
     currentCat = cat;
+    currentPage = 1;
     document.querySelectorAll('#catNav a').forEach(a => a.classList.toggle('active', a.dataset.cat === cat));
     document.querySelectorAll('#catStrip .cat-chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
     document.querySelectorAll('.drawer-cat-link').forEach(a => a.classList.toggle('active', a.dataset.cat === cat));
@@ -1500,6 +1529,7 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
   document.querySelectorAll('.chip-filter').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       currentFilter = btn.dataset.filter;
+      currentPage = 1;
       document.querySelectorAll('.chip-filter').forEach(b=>b.classList.toggle('on', b === btn));
       renderGrid();
     });
@@ -1507,6 +1537,7 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
   document.querySelector('[data-filter-shortcut="oferta"]').addEventListener('click', e=>{
     e.preventDefault();
     currentFilter = 'oferta';
+    currentPage = 1;
     document.querySelectorAll('.chip-filter').forEach(b=>b.classList.toggle('on', b.dataset.filter==='oferta'));
     selectCategory('all');
   });
@@ -1515,6 +1546,7 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
     const q = value.toLowerCase().trim();
     const grid = document.getElementById('productGrid');
     if(!q){ renderGrid(); return; }
+    document.getElementById('productPagination').innerHTML = '';
     const items = PRODUCTS.filter(p => p.name.toLowerCase().includes(q));
     grid.innerHTML = items.length
       ? items.map(cardHTML).join('')
