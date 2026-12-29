@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#223B2C">
 <title>Mercado Norte Sur — Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261209-logo2">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
-
   :root{
     --bg: #FFFFFF;
     --bg-subtle: #F6F4EF;
@@ -1184,7 +1185,7 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
  const ctx=canvas.getContext('2d');
  const hint=document.getElementById('mnsAdventureHint');
  const progressBar=document.getElementById('mnsAdventureProgress');
- let W=0,H=0,DPR=1,progress=0,dragging=false,flying=false,flight=0,last=performance.now(),clouds=[];
+ let W=0,H=0,DPR=1,progress=0,dragging=false,flying=false,flight=0,last=performance.now(),clouds=[],animationFrame=0,canvasVisible=true,pageVisible=!document.hidden;
  const path=[{x:.08,y:.83},{x:.18,y:.77},{x:.27,y:.72},{x:.35,y:.74},{x:.44,y:.62},{x:.52,y:.58},{x:.60,y:.47},{x:.68,y:.40},{x:.75,y:.32},{x:.82,y:.24},{x:.88,y:.18}];
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  function resize(){const r=canvas.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,2);W=Math.max(1,r.width);H=Math.max(1,r.height);canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);clouds=Array.from({length:5},(_,i)=>({x:(i*137+40)%W,y:14+(i*31)%(H*.42),s:.45+(i%3)*.16,v:.12+(i%3)*.09}));}
@@ -1223,17 +1224,21 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
   rect(-8*s,-13*s,6*s,12*s,'#e9eee1');rect(2*s,-13*s,6*s,12*s,'#e9eee1');rect(-9*s,-2*s,8*s,4*s,'#6c4b35');rect(2*s,-2*s,9*s,4*s,'#6c4b35');
   ctx.restore();
  }
- function render(now){const dt=Math.min((now-last)/1000,.04);last=now;scene();
+ function scheduleRender(){if(!animationFrame&&canvasVisible&&pageVisible)animationFrame=requestAnimationFrame(render);}
+ function render(now){animationFrame=0;const dt=Math.min((now-last)/1000,.04);last=now;scene();
   if(flying){flight+=dt*.55;const p=pointAt(1);pixelPerson(p.x+W*(flight*.62),p.y-H*(flight*.55)+Math.sin(flight*7)*8,Math.max(.72,Math.min(1.08,H/190)),true);if(flight>1.5){flying=false;flight=0;progress=0;hint.innerHTML='↗ <strong>Arrastra</strong> a la exploradora';}}
   else{const p=pointAt(progress);pixelPerson(p.x,p.y,Math.max(.58,Math.min(.9,H/230)),progress>.82);if(progress>=.999){flying=true;hint.innerHTML='✦ <strong>¡Despegue!</strong> Sigue explorando';}}
-  progressBar.style.width=(progress*100)+'%';requestAnimationFrame(render);
+  progressBar.style.width=(progress*100)+'%';scheduleRender();
  }
  function pointerPos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
  canvas.addEventListener('pointerdown',e=>{if(flying)return;const q=pointerPos(e),p=pointAt(progress),scale=Math.max(.72,Math.min(1.08,H/190));if(Math.hypot(q.x-p.x,q.y-(p.y-19*scale))<42*scale){dragging=true;canvas.classList.add('dragging');canvas.setPointerCapture(e.pointerId);e.preventDefault();}});
  canvas.addEventListener('pointermove',e=>{if(!dragging)return;const q=pointerPos(e);progress=Math.max(progress,clamp(nearestProgress(q.x,q.y),0,1));});
  const stop=()=>{dragging=false;canvas.classList.remove('dragging');};canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
  if('ResizeObserver'in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);
- resize();requestAnimationFrame(render);
+ resize();
+ if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{canvasVisible=!!entries[0]?.isIntersecting;if(canvasVisible)scheduleRender();else if(animationFrame){cancelAnimationFrame(animationFrame);animationFrame=0;}},{rootMargin:'120px'});observer.observe(canvas);}
+ document.addEventListener('visibilitychange',()=>{pageVisible=!document.hidden;if(pageVisible){last=performance.now();scheduleRender();}else if(animationFrame){cancelAnimationFrame(animationFrame);animationFrame=0;}});
+ scheduleRender();
 })();
 </script>
 
@@ -1629,7 +1634,7 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
       if(item.imageMobile){const source=document.createElement("source");source.media="(max-width: 680px)";source.srcset=item.imageMobile;picture.append(source);}
       const img=document.createElement("img");
       img.src=item.image;img.alt=item.brand||"Mercado Norte Sur";
-      img.loading=i===0||i===1?"eager":"lazy";img.decoding="async";
+      img.loading=i===0?"eager":"lazy";img.decoding="async";
       if(i===0)img.setAttribute("fetchpriority","high");
       picture.append(img);wrap.append(picture);
       const copy=document.createElement("div");copy.className="hero-copy";
@@ -1651,7 +1656,6 @@ footer .social a{width:38px!important;height:38px!important;display:flex!importa
       firstImage.loading='eager';
       if(firstImage.decode)firstImage.decode().catch(()=>{});
     }
-    if(heroSlides.length>1)preloadHeroImage(1);
     resetHeroAutoplay();
   };
   refreshHeroNodes();resetHeroAutoplay();
