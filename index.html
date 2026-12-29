@@ -28,6 +28,8 @@ header{position:fixed;z-index:3;top:0;left:0;right:0;padding:20px clamp(18px,4vw
 h1{font-size:clamp(30px,4.8vw,62px);line-height:.98;letter-spacing:-.055em;color:#174b35;margin:0 0 13px;font-weight:900}
 .intro p{font-size:clamp(12px,1.25vw,16px);line-height:1.55;color:#285b3e;font-weight:700;margin:0;max-width:360px}
 .access{position:fixed;z-index:4;right:clamp(14px,3vw,38px);bottom:clamp(14px,3vw,34px);width:min(310px,calc(100vw - 28px));padding:20px 21px 17px;border-radius:18px;background:#fffef2f2;border:2px solid #fff;box-shadow:0 12px 40px #174b3530;backdrop-filter:blur(10px)}
+.access.start-only{display:flex;align-items:center;justify-content:center;min-height:88px}
+.access.start-only .start-button{margin:0;max-width:100%}
 .access .kicker{margin:0 0 4px;color:#398354;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
 .access h2{margin:0 0 5px;font-size:22px;line-height:1.1;color:#174b35;letter-spacing:-.04em}
 .access .helper{margin:0 0 14px;color:#607765;font-size:11px;line-height:1.45}
@@ -69,7 +71,7 @@ label{font-size:9px;margin-bottom:4px}input{height:38px;padding:0 34px 0 9px;fon
 <canvas id="world" aria-label="Paisaje pixel art interactivo: arrastra a la exploradora por el sendero hasta la cima para verla volar en parapente"></canvas>
 <header><div class="brand"><span class="brand-mark"><img src="assets/logo-mns.webp?v=20261211-logo" alt="Mercado Norte Sur"></span></div></header>
 <section class="intro"><p class="eyebrow">Una aventura de norte a sur</p><h1>El camino<br>nos conecta.</h1><p>Explora la montaña, encuentra tu camino y alcanza nuevas alturas.</p></section>
-<aside class="access">
+<aside class="access start-only">
 <button class="submit start-button" id="startMarketplace" type="button">START</button>
 </aside>
 <script>
