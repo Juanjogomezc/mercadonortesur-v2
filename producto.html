@@ -208,14 +208,14 @@ else {
    const isOwner=!!(user&&p&&p.sellerId===user.uid);
    const isAdmin=!!(profile&&profile.role==="admin");
    if(!p||(p.status!=="approved"&&!isOwner&&!isAdmin)){
-    root.innerHTML='<div class="empty-state"><h1>Esta publicación no está disponible</h1><p>Puede haber sido pausada o eliminada.</p><a class="btn-primary" href="index.html">Volver al catálogo</a></div>';
+    root.innerHTML='<div class="empty-state"><h1>Esta publicación no está disponible</h1><p>Puede haber sido pausada o eliminada.</p><a class="btn-primary" href="marketplace.html">Volver al marketplace</a></div>';
     return;
    }
    if(user){try{saved=(await fetchFavoriteIds(user.uid)).includes(id)}catch(e){}}
    render(p);
   }catch(e){
    console.error("Error al cargar la publicación:",e);
-   root.innerHTML='<div class="empty-state"><h1>No pudimos cargar el producto</h1><p>Revisa tu conexión e inténtalo nuevamente.</p><a class="btn-primary" href="index.html">Volver al catálogo</a></div>';
+   root.innerHTML='<div class="empty-state"><h1>No pudimos cargar el producto</h1><p>Revisa tu conexión e inténtalo nuevamente.</p><a class="btn-primary" href="marketplace.html">Volver al marketplace</a></div>';
   }
  });
 }
