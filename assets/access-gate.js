@@ -1,4 +1,5 @@
+/* Compatibilidad con páginas antiguas en caché.
+   El acceso al marketplace y a las fichas es público: nunca redirigir a index.html. */
 (function(){
-  const allowed=sessionStorage.getItem("mnsDevelopmentAccess")==="granted";
-  if(!allowed){location.replace(document.currentScript.dataset.entry||"index.html");}
+  // Intencionalmente sin bloqueo ni redirecciones.
 })();
