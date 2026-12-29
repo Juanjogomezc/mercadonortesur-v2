@@ -28,8 +28,6 @@ header{position:fixed;z-index:3;top:0;left:0;right:0;padding:20px clamp(18px,4vw
 h1{font-size:clamp(30px,4.8vw,62px);line-height:.98;letter-spacing:-.055em;color:#174b35;margin:0 0 13px;font-weight:900}
 .intro p{font-size:clamp(12px,1.25vw,16px);line-height:1.55;color:#285b3e;font-weight:700;margin:0;max-width:360px}
 .access{position:fixed;z-index:4;right:clamp(14px,3vw,38px);bottom:clamp(14px,3vw,34px);width:min(310px,calc(100vw - 28px));padding:20px 21px 17px;border-radius:18px;background:#fffef2f2;border:2px solid #fff;box-shadow:0 12px 40px #174b3530;backdrop-filter:blur(10px)}
-.access.start-only{display:flex;align-items:center;justify-content:center;min-height:88px}
-.access.start-only .start-button{margin:0;max-width:100%}
 .access .kicker{margin:0 0 4px;color:#398354;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
 .access h2{margin:0 0 5px;font-size:22px;line-height:1.1;color:#174b35;letter-spacing:-.04em}
 .access .helper{margin:0 0 14px;color:#607765;font-size:11px;line-height:1.45}
@@ -71,16 +69,35 @@ label{font-size:9px;margin-bottom:4px}input{height:38px;padding:0 34px 0 9px;fon
 <canvas id="world" aria-label="Paisaje pixel art interactivo: arrastra a la exploradora por el sendero hasta la cima para verla volar en parapente"></canvas>
 <header><div class="brand"><span class="brand-mark"><img src="assets/logo-mns.webp?v=20261211-logo" alt="Mercado Norte Sur"></span></div></header>
 <section class="intro"><p class="eyebrow">Una aventura de norte a sur</p><h1>El camino<br>nos conecta.</h1><p>Explora la montaña, encuentra tu camino y alcanza nuevas alturas.</p></section>
-<aside class="access start-only">
-<button class="submit start-button" id="startMarketplace" type="button">START</button>
+<aside class="access">
+<p class="kicker">Acceso exclusivo</p><h2>Explora el desarrollo</h2><p class="helper">Ingresa la contraseña para acceder a Mercado Norte Sur.</p>
+<form id="accessForm"><label for="accessPassword">Contraseña de acceso</label><div class="field"><input id="accessPassword" name="password" type="password" placeholder="Escribe tu contraseña" autocomplete="current-password" required><button class="toggle" type="button" id="togglePassword" aria-label="Mostrar contraseña">◉</button></div><button class="submit" type="submit">INGRESAR AL MARKETPLACE →</button><p class="error" id="errorMessage" role="alert" aria-live="polite"></p></form>
+<p class="privacy">Acceso de revisión para el equipo de desarrollo.</p>
+<div class="music-player" aria-label="Música de ambiente">
+<span class="music-label">♪ Música de ambiente</span>
+<div class="music-controls"><button type="button" id="musicPlay">PLAY</button><button type="button" id="musicStop">STOP</button></div>
+</div>
+<audio id="accessMusic" src="assets/musica-acceso.mp3" preload="auto" loop playsinline webkit-playsinline></audio>
 </aside>
 <script>
+const accessMusic=document.getElementById('accessMusic');
+let musicTriggeredByClimb=false;
+let musicPrimed=false,musicThresholdReached=false;
+const MUSIC_START_SECONDS=105;
+function seekMusicStart(){if(!accessMusic)return;try{accessMusic.currentTime=MUSIC_START_SECONDS;}catch(e){accessMusic.addEventListener('loadedmetadata',()=>{try{accessMusic.currentTime=MUSIC_START_SECONDS;}catch(_){}},{once:true});}}
+function playAccessMusic(){if(!accessMusic)return;if(accessMusic.paused)seekMusicStart();accessMusic.muted=false;const attempt=accessMusic.play();if(attempt&&typeof attempt.then==='function'){attempt.then(()=>{musicTriggeredByClimb=true;}).catch(()=>{musicTriggeredByClimb=false;});}else{musicTriggeredByClimb=!accessMusic.paused;}}
+function primeAccessMusic(){if(!accessMusic||musicPrimed||musicTriggeredByClimb)return;seekMusicStart();accessMusic.muted=true;const attempt=accessMusic.play();if(attempt&&typeof attempt.then==='function'){attempt.then(()=>{musicPrimed=true;if(musicThresholdReached){accessMusic.muted=false;musicTriggeredByClimb=true;}}).catch(()=>{musicPrimed=false;});}else{musicPrimed=!accessMusic.paused;}}
+function activateMusicAtThreshold(){musicThresholdReached=true;if(musicPrimed&&!accessMusic.paused){accessMusic.muted=false;musicTriggeredByClimb=true;}}
+function resetSilentMusic(){if(!musicTriggeredByClimb&&musicPrimed){accessMusic.pause();try{accessMusic.currentTime=0;}catch(e){}accessMusic.muted=false;musicPrimed=false;}musicThresholdReached=false;}
 (()=> {
 const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');
 let W=0,H=0,DPR=1,progress=0,dragging=false,flying=false,flight=0,last=performance.now(),clouds=[];
 const path=[{x:.08,y:.91},{x:.19,y:.84},{x:.27,y:.77},{x:.34,y:.79},{x:.41,y:.68},{x:.48,y:.64},{x:.54,y:.54},{x:.60,y:.48},{x:.63,y:.41},{x:.59,y:.35},{x:.56,y:.30},{x:.53,y:.27}];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);clouds=Array.from({length:7},(_,i)=>({x:(i*173+80)%W,y:35+(i*79)%(H*.43),s:.65+(i%3)*.22,v:.12+(i%3)*.1}));}
+let frozenMobileHeight=null;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;const mobile=matchMedia('(max-width:650px)').matches;const editing=mobile&&/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'');H=(editing&&frozenMobileHeight)?frozenMobileHeight:innerHeight;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);clouds=Array.from({length:7},(_,i)=>({x:(i*173+80)%W,y:35+(i*79)%(H*.43),s:.65+(i%3)*.22,v:.12+(i%3)*.1}));}
+document.getElementById('accessPassword').addEventListener('focus',()=>{if(matchMedia('(max-width:650px)').matches)frozenMobileHeight=H||innerHeight;});
+document.getElementById('accessPassword').addEventListener('blur',()=>{frozenMobileHeight=null;requestAnimationFrame(resize);});
 function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();}
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h));}
 function cloud(x,y,s){ctx.fillStyle='#f5fff0';ctx.fillRect(x,y+8*s,54*s,13*s);ctx.fillRect(x+10*s,y,20*s,15*s);ctx.fillRect(x+26*s,y+3*s,19*s,15*s);ctx.fillStyle='#d6f3d8';ctx.fillRect(x+5*s,y+18*s,42*s,4*s);}
@@ -134,9 +151,9 @@ if(flying){flight+=dt*.22;const start=pointAt(1);const x=start.x+W*(flight*.68),
 else{const p=pointAt(progress);pixelPerson(p.x,p.y,Math.max(.65,Math.min(1.15,W/1000)),progress>.82);if(progress>=.999){flying=true;}}
 requestAnimationFrame(draw);}
 function coords(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
-function startDrag(clientX,clientY,pointerId){const r=canvas.getBoundingClientRect(),p={x:clientX-r.left,y:clientY-r.top},c=pointAt(progress),scale=Math.max(.65,Math.min(1.15,W/1000));if(Math.hypot(p.x-c.x,p.y-(c.y-20*scale))<55*scale&&!flying){dragging=true;canvas.classList.add('dragging');if(pointerId!==undefined&&canvas.setPointerCapture){try{canvas.setPointerCapture(pointerId);}catch(e){}}}}
-function moveDrag(clientX,clientY){if(!dragging)return;const r=canvas.getBoundingClientRect(),next=nearestProgress(clientX-r.left,clientY-r.top);progress=Math.max(progress,clamp(next,0,1));}
-function stop(){dragging=false;canvas.classList.remove('dragging');}
+function startDrag(clientX,clientY,pointerId){const r=canvas.getBoundingClientRect(),p={x:clientX-r.left,y:clientY-r.top},c=pointAt(progress),scale=Math.max(.65,Math.min(1.15,W/1000));if(Math.hypot(p.x-c.x,p.y-(c.y-20*scale))<55*scale&&!flying){dragging=true;musicThresholdReached=false;primeAccessMusic();canvas.classList.add('dragging');if(pointerId!==undefined&&canvas.setPointerCapture){try{canvas.setPointerCapture(pointerId);}catch(e){}}}}
+function moveDrag(clientX,clientY){if(!dragging)return;const r=canvas.getBoundingClientRect(),next=nearestProgress(clientX-r.left,clientY-r.top);progress=Math.max(progress,clamp(next,0,1));if(progress>=.25&&!musicTriggeredByClimb)activateMusicAtThreshold();}
+function stop(allowMusic=true){const shouldPlay=dragging&&allowMusic&&progress>=.25&&!musicTriggeredByClimb;dragging=false;canvas.classList.remove('dragging');if(shouldPlay)playAccessMusic();else if(!musicTriggeredByClimb)resetSilentMusic();}
 if(window.PointerEvent){
 canvas.addEventListener('pointerdown',e=>startDrag(e.clientX,e.clientY,e.pointerId));
 canvas.addEventListener('pointermove',e=>moveDrag(e.clientX,e.clientY));
@@ -150,7 +167,12 @@ window.addEventListener('mousemove',e=>moveDrag(e.clientX,e.clientY));window.add
 }
 window.addEventListener('resize',resize);resize();requestAnimationFrame(draw);
 })();
-document.getElementById("startMarketplace").addEventListener("click",()=>{location.assign("marketplace.html");}); 
+const ACCESS_HASH="ea1ac7876fd875cc59ef149a43dbbb8c8ee3099e24ea04573d79e8e44e374894";
+if(sessionStorage.getItem("mnsDevelopmentAccess")==="granted")location.replace("marketplace.html");
+document.getElementById("musicPlay").addEventListener("click",playAccessMusic);
+document.getElementById("musicStop").addEventListener("click",()=>{accessMusic.pause();try{accessMusic.currentTime=0;}catch(e){}accessMusic.muted=false;musicTriggeredByClimb=false;musicPrimed=false;musicThresholdReached=false;document.getElementById("musicPlay").textContent="PLAY";});
+document.getElementById("togglePassword").addEventListener("click",()=>{const input=document.getElementById("accessPassword");input.type=input.type==="password"?"text":"password";});
+document.getElementById("accessForm").addEventListener("submit",async event=>{event.preventDefault();const input=document.getElementById("accessPassword"),error=document.getElementById("errorMessage");try{const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(input.value));const hash=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,"0")).join("");if(hash!==ACCESS_HASH){error.textContent="La contraseña no es correcta. Inténtalo nuevamente.";input.select();return;}sessionStorage.setItem("mnsDevelopmentAccess","granted");location.assign("marketplace.html");}catch(e){error.textContent="No pudimos validar el acceso. Recarga la página e inténtalo nuevamente.";}}); 
 </script>
 </body>
 </html>
